@@ -1,0 +1,340 @@
+"use client"
+
+import { useState, useMemo, useEffect, useRef } from "react"
+import { Button } from "@/components/ui/button"
+import { Plus, Bell, Command, Search, ShieldAlert } from "lucide-react"
+import LazyTicketCard from "@/components/it/lazy-ticket-card"
+import DashboardOverview from "@/components/it/dashboard-overview"
+import { getTickets } from "@/lib/ticket-data"
+import type { Ticket } from "@/lib/types"
+import { requestNotificationPermission } from "@/lib/notification"
+import { Spinner } from "@/components/ui/spinner"
+import AddCommonIssueModal from "@/components/it/add-common-issue-modal"
+import ITSidebar from "@/components/it/it-sidebar"
+import ITFilterPanel from "@/components/it/it-filter-panel"
+
+const OVERDUE_THRESHOLD = 15 * 60 * 1000
+
+export default function ITDashboard() {
+  const [tickets, setTickets] = useState<Ticket[]>([])
+  const [activeTab, setActiveTab] = useState("overview")
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [isInitialLoading, setIsInitialLoading] = useState(true)
+  const [hasNotificationPermission, setHasNotificationPermission] = useState(false)
+  const [showNotificationPrompt, setShowNotificationPrompt] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
+  const [showAddIssueModal, setShowAddIssueModal] = useState(false)
+
+  // Filter States
+  const [searchQuery, setSearchQuery] = useState("")
+  const [priorityFilter, setPriorityFilter] = useState("all")
+  const [categoryFilter, setCategoryFilter] = useState("all")
+  const [gradeFilter, setGradeFilter] = useState("all")
+  const [departmentFilter, setDepartmentFilter] = useState("all")
+  const [tagFilter, setTagFilter] = useState("all")
+  const [dateRange, setDateRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
+    from: undefined,
+    to: undefined,
+  })
+
+  const notifiedTicketIds = useRef<Set<string>>(new Set())
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  useEffect(() => {
+    const loadTickets = () => {
+      setTickets(getTickets())
+      setIsInitialLoading(false)
+    }
+    const timeout = setTimeout(loadTickets, 200)
+    return () => clearTimeout(timeout)
+  }, [])
+
+  useEffect(() => {
+    if (isInitialLoading) return
+
+    const checkOverdueAndNotify = (currentTickets: Ticket[]) => {
+      if (!("Notification" in window) || Notification.permission !== "granted") return
+
+      const now = Date.now()
+      const newOverdueTickets = currentTickets.filter(t => {
+        const startTime = (t.status === "reopened" && t.reopenedAt)
+          ? new Date(t.reopenedAt).getTime()
+          : new Date(t.createdAt).getTime();
+
+        const isOverdue = now - startTime > OVERDUE_THRESHOLD
+        const isActive = t.status === "open" || t.status === "reopened"
+        const notNotified = !notifiedTicketIds.current.has(t.id)
+        return isOverdue && isActive && notNotified
+      })
+
+      if (newOverdueTickets.length > 0) {
+        newOverdueTickets.forEach(t => {
+          new Notification("Overdue Ticket Alert", {
+            body: `Ticket ${t.id} has been waiting for more than 15 minutes!`,
+            icon: "/favicon.ico"
+          })
+          notifiedTicketIds.current.add(t.id)
+        })
+      }
+    }
+
+    const interval = setInterval(() => {
+      const currentTickets = getTickets()
+      setTickets(currentTickets)
+      setRefreshKey((prev) => prev + 1)
+      checkOverdueAndNotify(currentTickets)
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [isInitialLoading])
+
+  useEffect(() => {
+    if (isMounted && typeof window !== "undefined" && "Notification" in window) {
+      const permission = Notification.permission
+      setHasNotificationPermission(permission === "granted")
+      setShowNotificationPrompt(permission !== "granted")
+    }
+  }, [isMounted])
+
+  const handleEnableNotifications = async () => {
+    const granted = await requestNotificationPermission()
+    setHasNotificationPermission(granted)
+    setShowNotificationPrompt(false)
+  }
+
+  const isOverdue = (ticket: Ticket) => {
+    const startTime = (ticket.status === "reopened" && ticket.reopenedAt)
+      ? new Date(ticket.reopenedAt).getTime()
+      : new Date(ticket.createdAt).getTime();
+
+    return (
+      (Date.now() - startTime > OVERDUE_THRESHOLD) &&
+      (ticket.status === "open" || ticket.status === "reopened")
+    )
+  }
+
+  const filteredTickets = useMemo(() => {
+    let list = [...tickets]
+
+    // Tab Filtering
+    if (activeTab === "overdue") {
+      list = list.filter(isOverdue)
+    } else if (activeTab === "all") {
+      // Show all active and closed tickets
+      // User requirement: Open/New, Under Repair/In Progress, Resolved, Closed
+      // We also include 'assigned' and 'waiting-external' and 'reopened' as they are intermediate states.
+      const validStatuses = ["open", "in-progress", "waiting-external", "resolved", "closed", "reopened"]
+      list = list.filter(t => validStatuses.includes(t.status))
+    } else if (activeTab !== "overview") {
+      list = list.filter(t => t.status === activeTab)
+    }
+
+    // Advanced Filtering
+    if (searchQuery) {
+      const query = searchQuery.trim().toLowerCase()
+      list = list.filter(t =>
+        t.id.toLowerCase().includes(query) ||
+        t.studentName.toLowerCase().includes(query) ||
+        (t.studentEmail || '').toLowerCase().includes(query) ||
+        (t.issueDescription || '').toLowerCase().includes(query) ||
+        (t.deviceMacAddress || '').toLowerCase().includes(query) ||
+        (t.studentId || '').toLowerCase().includes(query) ||
+        (t.externalTrackingNumber || '').toLowerCase().includes(query)
+      )
+    }
+
+    if (priorityFilter !== "all") {
+      list = list.filter(t => t.priority === priorityFilter)
+    }
+
+    if (categoryFilter !== "all") {
+      list = list.filter(t => t.issueCategory === categoryFilter)
+    }
+
+    if (gradeFilter !== "all") {
+      list = list.filter(t => t.year === gradeFilter)
+    }
+
+    if (departmentFilter !== "all") {
+      list = list.filter(t => t.department === departmentFilter)
+    }
+
+    if (tagFilter !== "all") {
+      list = list.filter(t => (t.tags || []).some(tag => tag.toLowerCase().includes(tagFilter.toLowerCase())))
+    }
+
+    if (dateRange.from && dateRange.to) {
+      list = list.filter(t => {
+        const date = new Date(t.createdAt)
+        return date >= dateRange.from! && date <= dateRange.to!
+      })
+    } else if (dateRange.from) {
+      list = list.filter(t => new Date(t.createdAt) >= dateRange.from!)
+    }
+
+    return list
+  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, departmentFilter, tagFilter])
+
+  const handleTicketUpdate = () => {
+    setTickets(getTickets())
+    setRefreshKey((prev) => prev + 1)
+  }
+
+  const statusCounts = useMemo(() => {
+    if (!isMounted) return { all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0 }
+
+    const all = getTickets()
+    return {
+      all: all.length,
+      open: all.filter((t) => t.status === "open").length,
+      reopened: all.filter((t) => t.status === "reopened").length,
+      "in-progress": all.filter((t) => t.status === "in-progress").length,
+      "waiting-external": all.filter((t) => t.status === "waiting-external").length,
+      resolved: all.filter((t) => t.status === "resolved").length,
+      closed: all.filter((t) => t.status === "closed").length,
+      overdue: all.filter(isOverdue).length
+    }
+  }, [tickets, isMounted])
+
+  const resetFilters = () => {
+    setSearchQuery("")
+    setPriorityFilter("all")
+    setCategoryFilter("all")
+    setGradeFilter("all")
+    setDepartmentFilter("all")
+    setTagFilter("all")
+    setDateRange({ from: undefined, to: undefined })
+  }
+
+  return (
+    <div className="flex h-screen bg-[#09090b] text-white overflow-hidden">
+      {/* Sidebar Component */}
+      <ITSidebar
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        statusCounts={statusCounts}
+      />
+
+      {/* Main Command View */}
+      <main className="flex-1 flex flex-col min-w-0 bg-[#09090b] relative">
+        {/* Background Gradients */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none" />
+
+        {/* Top Header Section */}
+        <header className="px-8 py-6 border-b border-zinc-800/50 flex items-center justify-between gap-6 backdrop-blur-md bg-black/40 relative z-20">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-red-600/10 rounded-2xl border border-red-600/20">
+              <Command className="w-6 h-6 text-red-500" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-black tracking-tighter uppercase italic">{activeTab === 'overview' ? 'Operational Overview' : `${activeTab.replace('-', ' ')} Feed`}</h2>
+              <p className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                Live System Pulse / {tickets.length} Registered Nodes
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setShowAddIssueModal(true)}
+              className="h-12 px-6 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3"
+            >
+              <Plus className="w-5 h-5" />
+              Log Manual Issue
+            </Button>
+
+            {showNotificationPrompt && (
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handleEnableNotifications}
+                className="w-12 h-12 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 hover:bg-red-600 hover:border-red-600 text-zinc-400 hover:text-white transition-all"
+              >
+                <Bell className="w-5 h-5" />
+              </Button>
+            )}
+          </div>
+        </header>
+
+        {/* Content Area */}
+        <div className="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-10">
+          <div className="max-w-7xl mx-auto space-y-10">
+
+            {/* Conditional Filter Panel (Hide on Overview) */}
+            {activeTab !== "overview" && (
+              <div className="animate-in fade-in slide-in-from-top-4 duration-500">
+                <ITFilterPanel
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  priorityFilter={priorityFilter}
+                  onPriorityFilterChange={setPriorityFilter}
+                  categoryFilter={categoryFilter}
+                  onCategoryFilterChange={setCategoryFilter}
+                  gradeFilter={gradeFilter}
+                  onGradeFilterChange={setGradeFilter}
+                  departmentFilter={departmentFilter}
+                  onDepartmentFilterChange={setDepartmentFilter}
+                  tagFilter={tagFilter}
+                  onTagFilterChange={setTagFilter}
+                  dateRange={dateRange}
+                  onDateRangeChange={setDateRange}
+                  onReset={resetFilters}
+                />
+              </div>
+            )}
+
+            {/* Main Tabs Content */}
+            {activeTab === "overview" ? (
+              <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
+                <DashboardOverview />
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <ShieldAlert className="w-6 h-6 text-red-500" />
+                    <h3 className="text-xl font-black tracking-tight uppercase italic">{filteredTickets.length} Identified Signals</h3>
+                  </div>
+                </div>
+
+                {isInitialLoading ? (
+                  <div className="flex flex-col items-center justify-center py-32 gap-6">
+                    <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]" />
+                    <p className="font-black text-zinc-500 uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
+                  </div>
+                ) : filteredTickets.length === 0 ? (
+                  <div className="text-center py-32 bg-white/5 border-2 border-dashed border-zinc-800 rounded-[3rem] animate-pulse">
+                    <Search className="w-16 h-16 text-zinc-700 mx-auto mb-6" />
+                    <p className="text-2xl font-black text-zinc-500 uppercase tracking-tighter">No matching signatures found</p>
+                    <p className="text-sm font-bold text-zinc-600 mt-2 uppercase tracking-widest">Adjust your filters to scan broader sectors</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-6">
+                    {filteredTickets.map((ticket, index) => (
+                      <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                        <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <AddCommonIssueModal
+        isOpen={showAddIssueModal}
+        onClose={() => setShowAddIssueModal(false)}
+        onAdd={() => { }}
+      />
+    </div>
+  )
+}

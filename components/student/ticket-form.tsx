@@ -1,0 +1,1021 @@
+"use client"
+
+import type React from "react"
+import { useState, useRef, useMemo, useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { createTicket, getTags, addTag } from "@/lib/ticket-data"
+import {
+  CheckCircle, ChevronLeft, ChevronRight, HelpCircle, Monitor, Wifi,
+  Battery, MousePointer, X, Check, ChevronsUpDown, ShieldCheck, Lock,
+  Cpu, Tag, Search, Plus, Sparkles, MessageSquare, Info, Shield,
+  ArrowRight, User, Settings, Layers
+} from "lucide-react"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import { cn } from "@/lib/utils"
+
+// --- Zod Schema ---
+const ticketSchema = z.object({
+  studentName: z.string().min(2, "Name must be at least 2 characters"),
+  department: z.enum(["IS", "CS"]),
+  year: z.enum(["senior", "wheeler", "junior"]),
+  classYear: z.string().min(1, "Please select your class"),
+  instructorName: z.string().min(2, "Instructor name is required"),
+  deviceType: z.string().min(1, "Please select your device type"),
+  deviceMacAddress: z.string().regex(
+    /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/,
+    "Invalid MAC address (e.g., AA:BB:CC:DD:EE:FF)"
+  ),
+  priority: z.enum(["low", "medium", "high", "critical"]),
+  issueCategory: z.string().min(1, "Please select an issue category"),
+  issueDescription: z.string().min(10, "Please provide more details about the issue"),
+  tags: z.array(z.string()).min(1, "Please select at least one tag"),
+})
+
+type TicketValues = z.infer<typeof ticketSchema>
+
+const defaultValues: Partial<TicketValues> = {
+  department: "IS",
+  year: "senior",
+  deviceType: "HP Zbook G3",
+  priority: "low",
+  issueCategory: "software",
+  deviceMacAddress: "",
+  tags: [],
+}
+
+interface TicketFormProps {
+  onTicketCreated: () => void
+  initialData?: Partial<TicketValues>
+  editingTicketId?: string
+}
+
+const QUICK_PICKS = [
+  {
+    icon: <Wifi className="w-5 h-5" />,
+    label: "No Wi-Fi",
+    description: "I cannot connect to the school network.",
+    category: "software",
+    tags: ["No Wi-Fi", "Slow Wi-Fi"]
+  },
+  {
+    icon: <Monitor className="w-5 h-5" />,
+    label: "Broken Screen",
+    description: "My laptop screen is cracked or not turning on.",
+    category: "hardware",
+    tags: ["Black Screen", "Hardware Failure"]
+  },
+  {
+    icon: <Battery className="w-5 h-5" />,
+    label: "Battery Issue",
+    description: "My laptop battery drains very fast or doesn't charge.",
+    category: "hardware",
+    tags: ["No charging", "Overheating"]
+  },
+  {
+    icon: <MousePointer className="w-5 h-5" />,
+    label: "Trackpad/Mouse",
+    description: "My trackpad cursor is freezing or jumping around.",
+    category: "hardware",
+    tags: ["Broken Keyboard", "Hardware Failure"]
+  },
+]
+
+const INSTRUCTORS = [
+  {
+    label: "Engineers",
+    options: [
+      "Eng: Rawan", "Eng: Youssef", "Eng: Alaa(M)", "Eng: Alaa(F)", "Eng: Mai",
+      "Eng: Fadi", "Eng: Yara", "Eng: Mostafa", "Eng: Aya", "Eng: Dina",
+      "Eng: Abdallah", "Eng: Sarah", "Eng: Marwa"
+    ]
+  },
+  {
+    label: "Teachers",
+    options: [
+      "Sayed", "Ahmed Kamil", "Ahmed Othman", "Samir", "Hisham", "Saber", "Mohammed Khalil"
+    ]
+  }
+]
+
+export default function TicketForm({ onTicketCreated, initialData, editingTicketId }: TicketFormProps) {
+  const [currentStep, setCurrentStep] = useState(1)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [instructorOpen, setInstructorOpen] = useState(false)
+  const [isFetchingInfo, setIsFetchingInfo] = useState(false)
+  const [showMacHelper, setShowMacHelper] = useState(false)
+  const [showPermissionModal, setShowPermissionModal] = useState(false)
+
+  // Tag State
+  const [tagSearch, setTagSearch] = useState("")
+  const [allTags, setAllTags] = useState<string[]>([])
+
+  useEffect(() => {
+    setAllTags(getTags())
+  }, [])
+
+  const form = useForm<TicketValues>({
+    resolver: zodResolver(ticketSchema),
+    defaultValues: initialData || defaultValues,
+    mode: "onChange",
+  })
+
+  useEffect(() => {
+    if (initialData) {
+      Object.entries(initialData).forEach(([key, value]) => {
+        form.setValue(key as any, value, { shouldValidate: true })
+      })
+    }
+  }, [initialData, form])
+
+  const { watch, setValue, trigger } = form
+  const watchedValues = watch()
+  const watchedYear = watchedValues.year
+  const selectedTags = watchedValues.tags || []
+
+  // Filter tags based on search
+  const filteredTags = useMemo(() => {
+    return allTags.filter(tag =>
+      tag.toLowerCase().includes(tagSearch.toLowerCase())
+    )
+  }, [allTags, tagSearch])
+
+  // Audio utility for "clicky" digital sound effects
+  const playSelectionSound = (type: 'select' | 'deselect') => {
+    if (typeof window === 'undefined') return;
+    try {
+      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      oscillator.type = 'square';
+
+      if (type === 'select') {
+        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+        oscillator.frequency.linearRampToValueAtTime(1000, audioCtx.currentTime + 0.05);
+      } else {
+        oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+        oscillator.frequency.linearRampToValueAtTime(300, audioCtx.currentTime + 0.05);
+      }
+
+      gainNode.gain.setValueAtTime(0.02, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.05);
+    } catch (e) {
+      console.log('Audio error:', e);
+    }
+  }
+
+  // Calculate generic class options based on year
+  const getClassOptions = () => {
+    const yearNum = watchedYear === "senior" ? 4 : watchedYear === "wheeler" ? 5 : 3
+    const baseNum = 1
+    return Array.from({ length: 4 }, (_, i) => ({
+      value: `${watchedYear.charAt(0).toUpperCase() + watchedYear.slice(1)} ${baseNum + i}`,
+      label: `${watchedYear.charAt(0).toUpperCase() + watchedYear.slice(1)} ${baseNum + i}`,
+    }))
+  }
+
+  // --- Handlers ---
+  const handleMacChange = (e: React.ChangeEvent<HTMLInputElement>, fieldChange: (value: string) => void) => {
+    let value = e.target.value.toUpperCase()
+    value = value.replace(/[^0-9A-F:]/g, "")
+    const cleanValue = value.replace(/:/g, "")
+    let formattedValue = ""
+    for (let i = 0; i < cleanValue.length && i < 12; i++) {
+      if (i > 0 && i % 2 === 0) {
+        formattedValue += ":"
+      }
+      formattedValue += cleanValue[i]
+    }
+    fieldChange(formattedValue)
+  }
+
+  const handleGetDeviceInfo = () => {
+    setShowPermissionModal(true)
+  }
+
+  const confirmFetchMac = async () => {
+    setShowPermissionModal(false)
+    setIsFetchingInfo(true)
+
+    try {
+      const response = await fetch("/api/device-info");
+      const data = await response.json();
+
+      if (data.macAddress && data.macAddress !== "Not found") {
+        setValue("deviceMacAddress", data.macAddress, { shouldValidate: true });
+      } else {
+        alert("Could not detect MAC address automatically. Please enter it manually or click 'How to find' for instructions.");
+      }
+    } catch (e) {
+      console.error("Failed to fetch MAC info", e);
+      alert("An error occurred while fetching device info.");
+    } finally {
+      setIsFetchingInfo(false);
+    }
+  }
+
+  const toggleTag = (tag: string) => {
+    const current = selectedTags
+    const exists = current.includes(tag)
+    const next = exists
+      ? current.filter(t => t !== tag)
+      : [...current, tag]
+
+    setValue("tags", next, { shouldValidate: true })
+    playSelectionSound(exists ? 'deselect' : 'select');
+  }
+
+  const addNewTag = () => {
+    const trimmed = tagSearch.trim()
+    if (trimmed) {
+      addTag(trimmed)
+      setAllTags(getTags()) // Refresh tags from store
+      if (!selectedTags.includes(trimmed)) {
+        toggleTag(trimmed)
+      }
+      setTagSearch("")
+    }
+  }
+
+  const handleQuickPick = (pick: typeof QUICK_PICKS[0]) => {
+    setValue("issueCategory", pick.category)
+    setValue("issueDescription", pick.description)
+    const currentTags = [...selectedTags]
+    pick.tags.forEach(tag => {
+      if (!allTags.includes(tag)) {
+        addTag(tag)
+        setAllTags(getTags())
+      }
+      if (!currentTags.includes(tag)) currentTags.push(tag)
+    })
+    setValue("tags", currentTags, { shouldValidate: true })
+    playSelectionSound('select');
+  }
+
+  const handleNext = async () => {
+    let valid = false
+    if (currentStep === 1) {
+      valid = await trigger(["studentName", "department", "year", "classYear", "instructorName"])
+    } else if (currentStep === 2) {
+      valid = await trigger(["deviceType", "deviceMacAddress"])
+    }
+
+    if (valid) {
+      // Small settling delay to prevent state racing
+      await new Promise(r => setTimeout(r, 50));
+      setCurrentStep((prev) => prev + 1)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
+  const handleBack = () => {
+    setCurrentStep((prev) => prev - 1)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const isNavigating = useRef(false);
+
+  const onMainAction = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isNavigating.current || loading) return;
+    isNavigating.current = true;
+
+    if (currentStep < 3) {
+      await handleNext();
+      // Allow the next click after a small delay to prevent double-step jumps
+      setTimeout(() => {
+        isNavigating.current = false;
+      }, 400);
+    } else {
+      // Direct call to handleSubmit
+      await form.handleSubmit(onSubmit)(e as any);
+      isNavigating.current = false;
+    }
+  };
+
+  const onSubmit = async (data: TicketValues) => {
+    if (currentStep < 3) return; // Prevent premature submission
+    setLoading(true)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 800))
+
+      if (editingTicketId) {
+        // Update existing ticket
+        const { updateTicket } = await import("@/lib/ticket-data")
+        updateTicket(editingTicketId, {
+          studentName: data.studentName,
+          department: data.department as any,
+          year: data.year as any,
+          classYear: data.classYear,
+          instructorName: data.instructorName,
+          deviceType: data.deviceType as any,
+          deviceMacAddress: data.deviceMacAddress,
+          issueDescription: data.issueDescription,
+          issueType: data.issueCategory as any,
+          issueCategory: data.issueCategory as any,
+          priority: data.priority,
+          tags: data.tags,
+        })
+      } else {
+        // Create new ticket
+        const studentId = `STU-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
+
+        createTicket({
+          studentId,
+          studentName: data.studentName,
+          studentEmail: `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,
+          department: data.department as any,
+          year: data.year as any,
+          classYear: data.classYear,
+          instructorName: data.instructorName,
+          deviceType: data.deviceType as any,
+          deviceMacAddress: data.deviceMacAddress,
+          issueDescription: data.issueDescription,
+          issueType: data.issueCategory as any,
+          issueCategory: data.issueCategory as any,
+          priority: data.priority,
+          status: "open",
+          isExternal: false,
+          tags: data.tags,
+        } as any)
+      }
+
+      setShowSuccess(true)
+      setTimeout(() => {
+        onTicketCreated()
+      }, 2000)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const steps = [
+    { number: 1, title: "Identity", icon: <User className="w-5 h-5" /> },
+    { number: 2, title: "Hardware", icon: <Monitor className="w-5 h-5" /> },
+    { number: 3, title: "Issue Details", icon: <Tag className="w-5 h-5" /> },
+  ]
+
+  return (
+    <div className="flex flex-col lg:flex-row gap-8 items-start">
+      {showSuccess && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none animate-in fade-in duration-300 backdrop-blur-sm bg-black/10">
+          <div className="bg-card border-2 border-primary rounded-3xl shadow-[0_0_50px_rgba(239,68,68,0.3)] p-12 flex flex-col items-center gap-6 animate-in zoom-in-95 duration-300 pointer-events-auto">
+            <div className="w-24 h-24 rounded-full bg-green-100 dark:bg-green-500/10 flex items-center justify-center mb-2 shadow-inner">
+              <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
+            </div>
+            <div className="text-center">
+              <h3 className="text-3xl font-black text-foreground tracking-tight">{editingTicketId ? "UPDATE COMPLETE!" : "MISSION SUCCESS!"}</h3>
+              <p className="text-muted-foreground mt-2 text-lg font-bold">{editingTicketId ? "Your ticket has been updated successfully." : "Your ticket has been dispatched to IT COMMAND."}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showPermissionModal && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
+          <Card className="w-full max-w-sm border-2 border-primary/20 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
+            <CardHeader className="text-center pb-2">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary/20">
+                <ShieldCheck className="w-8 h-8 text-primary animate-pulse" />
+              </div>
+              <CardTitle className="text-xl font-bold tracking-tight">Access Required</CardTitle>
+              <CardDescription className="text-sm">Device Hardware Identification</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-4">
+              <div className="bg-muted/50 rounded-xl p-4 space-y-3 border border-border/50">
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1 bg-primary/20 rounded">
+                    <Cpu className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-semibold">What we fetch</h4>
+                    <p className="text-sm font-medium">Physical MAC Address</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1 bg-primary/20 rounded">
+                    <Lock className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-semibold">Why we need it</h4>
+                    <p className="text-sm font-medium">To uniquely identify your laptop and provide specific technical support.</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-2 pt-2">
+              <Button onClick={confirmFetchMac} className="w-full h-11 bg-primary hover:bg-primary/90 text-white font-bold text-sm">Allow & Get MAC</Button>
+              <Button variant="ghost" onClick={() => setShowPermissionModal(false)} className="w-full text-xs text-muted-foreground hover:text-foreground">Enter Manually Instead</Button>
+            </CardFooter>
+          </Card>
+        </div>
+      )}
+
+      {/* --- Sidebar: Progress & Summary --- */}
+      <aside className="lg:w-80 w-full shrink-0 flex flex-col gap-6 sticky top-24">
+        {/* Progress Tracker */}
+        <div className="bg-card/50 backdrop-blur-sm border-2 border-border/50 rounded-3xl p-6 space-y-6">
+          <div className="flex items-center gap-3 mb-2">
+            <Layers className="w-5 h-5 text-primary" />
+            <h2 className="font-black text-sm uppercase tracking-[0.2em] text-muted-foreground">Progress</h2>
+          </div>
+
+          <div className="space-y-4">
+            {steps.map((step) => (
+              <div key={step.number} className="relative">
+                <div className={cn(
+                  "flex items-center gap-4 p-3 rounded-2xl transition-all duration-300",
+                  currentStep === step.number ? "bg-primary/10 border-2 border-primary/20" : "opacity-50 grayscale"
+                )}>
+                  <div className={cn(
+                    "w-10 h-10 rounded-full flex items-center justify-center font-black transition-all",
+                    currentStep === step.number ? "bg-primary text-white shadow-lg" : "bg-muted text-muted-foreground"
+                  )}>
+                    {currentStep > step.number ? <Check className="w-5 h-5" /> : step.icon}
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-primary/60 uppercase tracking-widest">Step {step.number}</div>
+                    <div className="text-sm font-bold">{step.title}</div>
+                  </div>
+                </div>
+                {step.number < 3 && (
+                  <div className="absolute left-8 top-12 w-0.5 h-4 bg-border/50" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Live Summary Card */}
+        <div className="bg-primary/5 border-2 border-primary/10 rounded-3xl p-6 space-y-4 overflow-hidden relative">
+          <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl" />
+          <div className="flex items-center gap-3 relative z-10">
+            <Info className="w-5 h-5 text-primary" />
+            <h2 className="font-black text-sm uppercase tracking-[0.2em] text-primary">Live Summary</h2>
+          </div>
+
+          <div className="space-y-3 relative z-10">
+            <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider border-b border-primary/10 pb-1">STUDENT</div>
+            <p className="text-sm font-black truncate">{watchedValues.studentName || "---"}</p>
+
+            {currentStep > 1 && (
+              <>
+                <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider border-b border-primary/10 pb-1 pt-2">HARDWARE</div>
+                <p className="text-sm font-black">{watchedValues.deviceType}</p>
+              </>
+            )}
+
+            {currentStep > 2 && (
+              <>
+                <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider border-b border-primary/10 pb-1 pt-2">ISSUE</div>
+                <p className="text-sm font-black capitalize">{watchedValues.issueCategory}</p>
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {selectedTags.map(tag => (
+                    <span key={tag} className="px-2 py-0.5 bg-primary/20 text-primary rounded-md text-[10px] font-black">{tag}</span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+      </aside>
+
+      {/* --- Main Content Area --- */}
+      <main className="flex-1 space-y-8 animate-in fade-in slide-in-from-right-12 duration-500">
+        <Form {...form}>
+          <div
+            className="space-y-12"
+          >
+
+            {/* Step 1: Identity */}
+            {currentStep === 1 && (
+              <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
+                <div className="space-y-2">
+                  <h1 className="text-5xl font-black tracking-tighter">Who are you?</h1>
+                  <p className="text-xl text-muted-foreground font-bold">Verify your identity to proceed with support.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
+                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                    <User className="w-6 h-6" />
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="studentName"
+                    render={({ field }) => (
+                      <FormItem className="space-y-3">
+                        <FormLabel className="text-lg font-black tracking-tight">Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all shadow-inner bg-muted/20" {...field} />
+                        </FormControl>
+                        <FormMessage className="font-bold" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="instructorName"
+                    render={({ field }) => (
+                      <FormItem className="space-y-3">
+                        <FormLabel className="text-lg font-black tracking-tight">Session Instructor</FormLabel>
+                        <Popover open={instructorOpen} onOpenChange={setInstructorOpen}>
+                          <PopoverTrigger asChild>
+                            <FormControl>
+                              <Button
+                                variant="outline"
+                                className={cn("w-full h-16 justify-between text-lg font-bold rounded-2xl border-b-4 bg-muted/20 group", !field.value && "text-muted-foreground")}
+                              >
+                                {field.value || "Select instructor..."}
+                                <ChevronsUpDown className="ml-2 h-6 w-6 shrink-0 opacity-50 group-hover:text-primary transition-colors" />
+                              </Button>
+                            </FormControl>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-[--radix-popover-trigger-width] p-0 rounded-2xl border-2" align="start">
+                            <Command className="rounded-2xl">
+                              <CommandInput placeholder="Search staff..." className="h-12 font-bold" />
+                              <CommandList className="max-h-80 custom-scrollbar">
+                                <CommandEmpty className="font-bold py-6 text-muted-foreground">Technician not found</CommandEmpty>
+                                {INSTRUCTORS.map((group) => (
+                                  <CommandGroup key={group.label} heading={group.label} className="font-black p-2">
+                                    {group.options.map((name) => (
+                                      <CommandItem
+                                        value={name}
+                                        key={name}
+                                        className="py-4 px-4 rounded-xl font-bold cursor-pointer hover:bg-primary/5"
+                                        onSelect={() => {
+                                          form.setValue("instructorName", name, { shouldValidate: true })
+                                          setInstructorOpen(false)
+                                        }}
+                                      >
+                                        <Check className={cn("mr-3 h-5 w-5 text-primary", name === field.value ? "opacity-100" : "opacity-0")} />
+                                        {name}
+                                      </CommandItem>
+                                    ))}
+                                  </CommandGroup>
+                                ))}
+                              </CommandList>
+                            </Command>
+                          </PopoverContent>
+                        </Popover>
+                        <FormMessage className="font-bold" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:col-span-2">
+                    <FormField
+                      control={form.control}
+                      name="department"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Department</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="rounded-xl border-2">
+                              <SelectItem value="IS" className="font-black py-3">INFORMATION SYSTEMS</SelectItem>
+                              <SelectItem value="CS" className="font-black py-3">COMPUTER SCIENCE</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="year"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Grade Year</FormLabel>
+                          <Select onValueChange={(val) => { field.onChange(val); setValue("classYear", "") }} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="rounded-xl border-2">
+                              <SelectItem value="senior" className="font-black py-3">SENIOR</SelectItem>
+                              <SelectItem value="wheeler" className="font-black py-3">WHEELER</SelectItem>
+                              <SelectItem value="junior" className="font-black py-3">JUNIOR</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="classYear"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Specific Class</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value || ""}>
+                            <FormControl>
+                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
+                                <SelectValue placeholder="Select..." />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="rounded-xl border-2">
+                              {getClassOptions().map((opt) => (
+                                <SelectItem key={opt.value} value={opt.value} className="font-black py-3 uppercase">{opt.label}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Hardware */}
+            {currentStep === 2 && (
+              <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
+                <div className="space-y-2">
+                  <h1 className="text-5xl font-black tracking-tighter">Your Machine</h1>
+                  <p className="text-xl text-muted-foreground font-bold">We need to identify the exact hardware you're using.</p>
+                </div>
+
+                <div className="space-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
+                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                    <Settings className="w-6 h-6" />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="deviceType"
+                    render={({ field }) => (
+                      <FormItem className="space-y-4">
+                        <FormLabel className="text-lg font-black tracking-tight">Select Device Model</FormLabel>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
+                          {["HP Zbook G3", "HP Silver", "Dell Latitude"].map((device) => (
+                            <div
+                              key={device}
+                              onClick={() => field.onChange(device)}
+                              className={cn(
+                                "cursor-pointer border-3 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 transition-all duration-500 group",
+                                field.value === device
+                                  ? "border-primary bg-primary/5 shadow-2xl scale-[1.03] z-10"
+                                  : "border-border hover:border-primary/30 hover:bg-muted/50"
+                              )}
+                            >
+                              <div className={cn(
+                                "p-5 rounded-full transition-all duration-500 group-hover:rotate-12",
+                                field.value === device ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-muted text-muted-foreground"
+                              )}>
+                                <Monitor className="w-10 h-10" />
+                              </div>
+                              <span className="font-black text-lg tracking-tight">{device}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="pt-6 border-t border-border/50">
+                    <FormField
+                      control={form.control}
+                      name="deviceMacAddress"
+                      render={({ field }) => (
+                        <FormItem className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <FormLabel className="text-lg font-black tracking-tight">Hardware ID (MAC Address)</FormLabel>
+                            <button
+                              type="button"
+                              onClick={() => setShowMacHelper(true)}
+                              className="text-xs font-black text-primary hover:underline flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full transition-all"
+                            >
+                              <HelpCircle className="w-4 h-4" />
+                              MANUAL INSTRUCTIONS
+                            </button>
+                          </div>
+                          <FormControl>
+                            <div className="flex gap-6 items-center">
+                              <Input
+                                placeholder="AA:BB:CC:DD:EE:FF"
+                                {...field}
+                                onChange={(e) => handleMacChange(e, field.onChange)}
+                                maxLength={17}
+                                className="h-20 text-4xl font-black font-mono tracking-[0.2em] uppercase border-4 text-center rounded-2xl bg-muted/20 focus-visible:ring-primary/20 transition-all flex-1"
+                              />
+                              <Button
+                                type="button"
+                                className="h-20 px-12 font-black bg-primary text-white hover:bg-primary/90 text-2xl shadow-xl shadow-primary/20 border-b-8 border-primary-foreground/20 rounded-2xl transition-all active:translate-y-1 active:border-b-4 disabled:opacity-50"
+                                onClick={handleGetDeviceInfo}
+                                disabled={isFetchingInfo}
+                              >
+                                {isFetchingInfo ? <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" /> : "AUTO FETCH"}
+                              </Button>
+                            </div>
+                          </FormControl>
+                          <FormDescription className="text-sm font-bold text-muted-foreground italic flex items-center gap-2">
+                            <Shield className="w-4 h-4 text-green-500" /> Standard IT protocol for hardware audit and precise remote support.
+                          </FormDescription>
+                          <FormMessage className="font-bold" />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Issue Details */}
+            {currentStep === 3 && (
+              <div className="space-y-12 animate-in fade-in zoom-in-95 duration-500">
+                <div className="space-y-2">
+                  <h1 className="text-5xl font-black tracking-tighter">Issue Report</h1>
+                  <p className="text-xl text-muted-foreground font-bold">Describe the exact nature of the digital malfunction.</p>
+                </div>
+
+                {/* Quick Selection Hub */}
+                <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm space-y-8 relative">
+                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                    <Sparkles className="w-6 h-6" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h2 className="text-2xl font-black tracking-tight">Quick Assist Hub</h2>
+                    <p className="text-muted-foreground font-bold">Select a preset to auto-fill common issues.</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {QUICK_PICKS.map((pick) => (
+                      <button
+                        key={pick.label}
+                        type="button"
+                        onClick={() => handleQuickPick(pick)}
+                        className="text-left p-6 border-3 bg-muted/20 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group flex gap-5 items-center shadow-inner hover:shadow-xl"
+                      >
+                        <div className="p-4 bg-primary text-white rounded-2xl shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all">
+                          {pick.icon}
+                        </div>
+                        <div>
+                          <div className="font-black text-lg tracking-tight group-hover:text-primary transition-colors">{pick.label}</div>
+                          <div className="text-xs text-muted-foreground font-bold line-clamp-1">{pick.description}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Identity & Tags Section */}
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                  {/* Category & Severity */}
+                  <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-8">
+                    <div className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="issueCategory"
+                        render={({ field }) => (
+                          <FormItem className="space-y-2">
+                            <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Target Domain</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
+                                  <SelectValue />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl border-2">
+                                <SelectItem value="software" className="font-black py-4">SOFTWARE / OPERATING SYSTEM</SelectItem>
+                                <SelectItem value="hardware" className="font-black py-4">HARDWARE / PERIPHERAL</SelectItem>
+                                <SelectItem value="network" className="font-black py-4">NETWORK / ARCHITECTURE</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="priority"
+                        render={({ field }) => (
+                          <FormItem className="space-y-2">
+                            <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Impact Severity</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
+                                  <SelectValue />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl border-2">
+                                <SelectItem value="low" className="font-black py-4">LOW (NORMAL OPERATIONS)</SelectItem>
+                                <SelectItem value="medium" className="font-black py-4">MEDIUM (IMPEDED)</SelectItem>
+                                <SelectItem value="high" className="font-black py-4 text-primary">HIGH (NON-OPERATIONAL)</SelectItem>
+                                <SelectItem value="critical" className="font-black py-4 text-red-600 dark:text-red-500">CRITICAL (SYSTEM OUTAGE)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Dynamic Tags */}
+                  <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-6 flex flex-col">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-sm font-black text-muted-foreground tracking-widest uppercase">Global Issue Tags</Label>
+                      <span className="text-[10px] bg-primary text-white font-black px-3 py-1 rounded-full shadow-md">{selectedTags.length} SELECTED</span>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <div className="relative flex-1 group">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                        <Input
+                          placeholder="Find or type a name..."
+                          value={tagSearch}
+                          onChange={(e) => setTagSearch(e.target.value)}
+                          className="h-14 pl-12 text-base font-black border-2 rounded-xl bg-muted/20 focus-visible:ring-0 focus-visible:border-primary transition-all"
+                          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addNewTag(); } }}
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        onClick={addNewTag}
+                        disabled={!tagSearch.trim()}
+                        className="h-14 px-6 bg-primary text-white font-black rounded-xl border-b-4 border-primary-foreground/20 active:translate-y-0.5 active:border-b-2 transition-all uppercase text-xs tracking-tighter"
+                      >
+                        <Plus className="w-5 h-5" /> Save Global
+                      </Button>
+                    </div>
+
+                    <div className="flex-1 flex flex-wrap gap-2 overflow-y-auto max-h-[160px] p-3 border-2 border-dashed rounded-xl bg-muted/5 custom-scrollbar transition-all">
+                      {filteredTags.map(tag => {
+                        const isSelected = selectedTags.includes(tag)
+                        return (
+                          <button
+                            key={tag}
+                            type="button"
+                            onClick={() => toggleTag(tag)}
+                            className={cn(
+                              "relative px-5 py-2.5 rounded-full text-xs font-black transition-all border-2",
+                              isSelected
+                                ? "bg-primary border-primary text-white shadow-xl shadow-primary/20 scale-105 z-10"
+                                : "bg-card border-border hover:border-primary hover:text-primary active:scale-95"
+                            )}
+                          >
+                            {tag}
+                            {isSelected && <div className="absolute -top-1.5 -right-1.5 bg-white text-primary rounded-full p-0.5 shadow-md border border-primary"><Check className="w-2 h-2 stroke-[4]" /></div>}
+                          </button>
+                        )
+                      })}
+                      {filteredTags.length === 0 && <div className="w-full text-center py-6 text-muted-foreground text-xs font-black italic">No records. Use "Save Global" to contribute!</div>}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Final Description Area */}
+                <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative space-y-6">
+                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                    <MessageSquare className="w-6 h-6" />
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="issueDescription"
+                    render={({ field }) => (
+                      <FormItem className="space-y-4">
+                        <FormLabel className="text-2xl font-black tracking-tight">Technical Description</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="Provide as much detail as possible. What happened? When? What steps did you take?"
+                            className="min-h-[220px] text-xl font-bold border-2 rounded-3xl bg-muted/20 p-8 focus-visible:ring-primary/20 transition-all shadow-inner"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="font-bold" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="flex bg-yellow-50 dark:bg-yellow-500/10 border-2 border-yellow-200 dark:border-yellow-500/20 p-6 rounded-3xl gap-4 items-start">
+                    <Info className="w-6 h-6 text-yellow-600 dark:text-yellow-400 shrink-0 mt-1" />
+                    <p className="text-sm font-bold text-yellow-800 dark:text-yellow-200 leading-relaxed">
+                      By submitting this ticket, you certify that the described problem is inhibiting your academic work and that you will be available for device inspection if called.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* --- Action Bar --- */}
+            <div className="flex items-center justify-between pt-10 border-t-2 border-border/50">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleBack}
+                disabled={currentStep === 1 || loading}
+                className="h-16 px-8 text-xl font-black gap-3 group disabled:opacity-30"
+              >
+                <ChevronLeft className="w-8 h-8 group-hover:-translate-x-1 transition-transform" />
+                PREVIOUS
+              </Button>
+
+              <div className="flex items-center gap-6">
+                <span className="text-sm font-black text-muted-foreground tracking-widest hidden sm:block">
+                  AUTO-SAVED AT {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </span>
+                <Button
+                  key="primary-action"
+                  type="button"
+                  onClick={onMainAction}
+                  disabled={loading}
+                  className={cn(
+                    "h-20 px-16 text-2xl font-black bg-primary text-white hover:bg-primary/90 shadow-2xl border-b-10 border-primary-foreground/20 rounded-3xl transition-all active:translate-y-2 active:border-b-4 gap-6",
+                    currentStep === 3 ? "text-3xl rounded-4xl shadow-[0_20px_40px_rgba(239,68,68,0.4)] animate-pulse hover:animate-none" : "h-18 px-12"
+                  )}
+                >
+                  {currentStep < 3 ? (
+                    <>
+                      CONTINUE
+                      <ArrowRight className="w-8 h-8" />
+                    </>
+                  ) : (
+                    <>
+                      {loading ? (editingTicketId ? "UPDATING..." : "DISPATCHING...") : (editingTicketId ? "UPDATE DISPATCH" : "DISPATCH TICKET")}
+                      {!loading && <CheckCircle className="w-10 h-10" />}
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Form>
+      </main>
+
+      {/* Manual MAC Helper Dialog */}
+      {showMacHelper && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 backdrop-blur-md p-4 animate-in fade-in">
+          <Card className="w-full max-w-lg relative animate-in slide-in-from-bottom-8 shadow-[0_30px_60px_rgba(0,0,0,0.5)] rounded-[2.5rem] border-4 border-primary/20">
+            <button
+              onClick={() => setShowMacHelper(false)}
+              className="absolute right-8 top-8 text-muted-foreground hover:text-foreground transition-colors p-2 hover:bg-muted rounded-full"
+            >
+              <X className="w-8 h-8" />
+            </button>
+            <CardHeader className="p-10 pb-4">
+              <CardTitle className="text-4xl font-black tracking-tighter uppercase">Technician Guide</CardTitle>
+              <CardDescription className="text-lg font-bold">How to extract your hardware fingerprint</CardDescription>
+            </CardHeader>
+            <CardContent className="p-10 pt-6 space-y-8">
+              <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50">
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">1</div>
+                <p className="text-xl font-bold leading-tight">Search for <code className="bg-black text-white px-3 py-1 rounded-md font-mono text-sm">CMD</code> in the start menu.</p>
+              </div>
+              <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50 text-primary">
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">2</div>
+                <p className="text-xl font-bold leading-tight uppercase tracking-tighter">Enter command: <code className="bg-black text-white px-3 py-1 rounded-md font-mono text-sm ml-2">getmac /v</code></p>
+              </div>
+              <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50">
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">3</div>
+                <p className="text-xl font-bold leading-tight">Copy the <strong>Physical Address</strong> of your Wi-Fi device.</p>
+              </div>
+            </CardContent>
+            <CardFooter className="p-10 pt-0">
+              <Button
+                type="button"
+                onClick={() => setShowMacHelper(false)}
+                className="w-full h-16 text-2xl font-black bg-primary text-white rounded-2xl hover:scale-95 transition-all uppercase"
+              >
+                Acknowledged
+              </Button>
+            </CardFooter>
+          </Card>
+        </div>
+      )}
+    </div>
+  )
+}

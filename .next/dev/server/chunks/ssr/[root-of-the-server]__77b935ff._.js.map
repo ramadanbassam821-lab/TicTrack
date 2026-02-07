@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 28, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/hp/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/components/ui/fireworks-wrapper.tsx"],"sourcesContent":["\"use client\"\r\n\r\nimport dynamic from \"next/dynamic\"\r\n\r\nconst FireworksDisplay = dynamic(() => import(\"./fireworks-display\"), {\r\n    ssr: false\r\n})\r\n\r\nexport default function FireworksWrapper() {\r\n    return <FireworksDisplay />\r\n}\r\n"],"names":[],"mappings":";;;;;AAEA;;AAFA;;;AAIA,MAAM,mBAAmB,IAAA,2PAAO;;;;;;IAC5B,KAAK;;AAGM,SAAS;IACpB,qBAAO,+TAAC;;;;;AACZ"}}]
+}
