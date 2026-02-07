@@ -52,24 +52,20 @@ export default function AdminOverviewPage() {
 
         const pending = relevant.filter(t => !t.approvalStatus || t.approvalStatus === 'pending').length
         const approved = relevant.filter(t => t.approvalStatus === 'approved').length
-        const rejected = relevant.filter(t => t.approvalStatus === 'rejected').length
-
-        // Approved this Month logic
+        const rejected = relevant.filter(t => t.approvalStatus === 'rejected').length
         const approvedThisMonth = relevant.filter(t =>
             t.approvalStatus === 'approved' &&
             new Date(t.updatedAt).getMonth() === currentMonth
-        ).length
-
-        // Mock Total Cost (Sum of explicit repairCost if exists, else estimate)
+        ).length
         const totalCost = relevant.reduce((acc, t) => acc + (t.repairCost || 0), 0)
 
         return { pending, approved, rejected, approvedThisMonth, totalCost }
     }, [tickets])
 
     const approvalPieData = [
-        { name: "Approved", value: stats.approved, fill: "#22c55e" }, // Green
-        { name: "Rejected", value: stats.rejected, fill: "#dc2626" }, // Red
-        { name: "Pending", value: stats.pending, fill: "#52525b" },   // Zinc (Neutral)
+        { name: "Approved", value: stats.approved, fill: "#22c55e" }, 
+        { name: "Rejected", value: stats.rejected, fill: "#dc2626" }, 
+        { name: "Pending", value: stats.pending, fill: "#52525b" },   
     ].filter(d => d.value > 0)
 
     if (isInitialLoading) {
@@ -83,7 +79,7 @@ export default function AdminOverviewPage() {
 
     return (
         <div className="p-8 space-y-10 min-h-screen bg-[#09090b] text-white">
-            {/* Header */}
+            {}
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-3xl font-black tracking-tighter uppercase italic text-white">Financial Command</h2>
@@ -94,7 +90,7 @@ export default function AdminOverviewPage() {
                 </div>
             </div>
 
-            {/* Primary Metrics Grid */}
+            {}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <StatCard
                     label="Pending Review"
@@ -128,10 +124,10 @@ export default function AdminOverviewPage() {
                 />
             </div>
 
-            {/* Charts Grid */}
+            {}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                {/* Approval Distribution */}
+                {}
                 <Card className="lg:col-span-1 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
                     <CardHeader className="p-8 border-b border-zinc-800/50 flex flex-row items-center justify-between">
                         <div>
@@ -177,7 +173,7 @@ export default function AdminOverviewPage() {
                     </CardContent>
                 </Card>
 
-                {/* Placeholder for future financial trends or more detailed lists */}
+                {}
                 <Card className="lg:col-span-2 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500 flex flex-col justify-center items-center text-center p-12">
                     <div className="w-24 h-24 bg-zinc-800/50 rounded-full flex items-center justify-center mb-6">
                         <Activity className="w-12 h-12 text-zinc-600" />
@@ -195,8 +191,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent, isCurrency }: 
     const getColors = (c: string) => {
         switch (c) {
             case 'red': return { border: 'border-red-600/20', bg: 'bg-red-600/5', iconBg: 'bg-red-600', text: 'text-red-600', glow: 'bg-red-600' }
-            case 'green': return { border: 'border-green-600/20', bg: 'bg-green-600/5', iconBg: 'bg-green-600', text: 'text-green-600', glow: 'bg-green-600' }
-            // Changed Amber/Indigo to strict Zinc/White/Red as requested, but keeping Logic
+            case 'green': return { border: 'border-green-600/20', bg: 'bg-green-600/5', iconBg: 'bg-green-600', text: 'text-green-600', glow: 'bg-green-600' }
             case 'zinc': return { border: 'border-zinc-800', bg: 'bg-zinc-900', iconBg: 'bg-zinc-800', text: 'text-white', glow: 'bg-white' }
             case 'white': return { border: 'border-zinc-700', bg: 'bg-zinc-800/50', iconBg: 'bg-white', text: 'text-white', glow: 'bg-white' }
             default: return { border: 'border-zinc-800/50', bg: 'bg-zinc-900/40', iconBg: 'bg-zinc-800', text: 'text-zinc-200', glow: 'bg-white' }
@@ -211,7 +206,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent, isCurrency }: 
             styles.bg,
             styles.border
         )}>
-            {/* Glow Effect */}
+            {}
             <div className={cn(
                 "absolute -top-10 -right-10 w-32 h-32 rounded-full blur-3xl transition-opacity opacity-0 group-hover:opacity-20",
                 styles.glow

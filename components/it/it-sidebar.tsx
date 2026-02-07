@@ -79,10 +79,9 @@ interface ITSidebarProps {
 export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSidebarProps) {
     const [isOpen, setIsOpen] = useState(false)
 
-    const navItems = [
+    const mainItems = [
         { id: "overview", label: "Overview", icon: Zap },
         { id: "overdue", label: "Overdue", icon: AlertCircle, urgent: true, count: statusCounts.overdue },
-        { id: "all", label: "All Dispatch", icon: LayoutDashboard, count: statusCounts.all },
     ]
 
     const statusItems = [
@@ -92,6 +91,8 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
         { id: "resolved", label: "Resolved", icon: CheckCircle2, count: statusCounts.resolved },
         { id: "closed", label: "Archived", icon: Archive, count: statusCounts.closed },
     ]
+
+    const isAllDispatchActive = activeTab === "all" || statusItems.some(item => item.id === activeTab)
 
     return (
         <>
@@ -108,7 +109,6 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                 "fixed inset-y-0 left-0 z-40 w-72 bg-black border-r border-zinc-800/50 flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen",
                 isOpen ? "translate-x-0" : "-translate-x-full"
             )}>
-                {/* Logo Section */}
                 <div className="p-8">
                     <div className="flex items-center gap-3 mb-2">
                         <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg shadow-red-600/20 overflow-hidden">
@@ -121,45 +121,43 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                     </div>
                 </div>
 
-                {/* Navigation */}
-                <div className="flex-1 overflow-y-auto px-4 py-4 space-y-8 custom-scrollbar">
-                    <div>
-                        <h2 className="px-4 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Command Center</h2>
-                        <div className="space-y-1">
-                            {navItems.map(item => (
-                                <SidebarItem
-                                    key={item.id}
-                                    {...item}
-                                    active={activeTab === item.id}
-                                    onClick={onTabChange}
-                                />
-                            ))}
-                        </div>
-                    </div>
+                <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2 custom-scrollbar">
+                    <h2 className="px-4 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Command Center</h2>
 
-                    <div>
-                        <h2 className="px-4 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Field Status</h2>
-                        <div className="space-y-1">
-                            {statusItems.map(item => (
-                                <SidebarItem
-                                    key={item.id}
-                                    {...item}
-                                    active={activeTab === item.id}
-                                    onClick={onTabChange}
-                                />
-                            ))}
-                        </div>
-                    </div>
+                    <div className="space-y-1">
+                        {mainItems.map(item => (
+                            <SidebarItem
+                                key={item.id}
+                                {...item}
+                                active={activeTab === item.id}
+                                onClick={onTabChange}
+                            />
+                        ))}
 
-                    <div>
-                        <h2 className="px-4 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Operations</h2>
-                        <div className="space-y-1">
-                            {/* Removed Shift Schedule and System Settings as requested */}
-                        </div>
+                        <SidebarItem
+                            id="all"
+                            label="All Dispatch"
+                            icon={LayoutDashboard}
+                            active={isAllDispatchActive}
+                            onClick={() => onTabChange("all")}
+                            count={statusCounts.all}
+                        />
+
+                        {isAllDispatchActive && (
+                            <div className="ml-6 pl-4 border-l-2 border-zinc-800 space-y-1 mt-2 animate-in slide-in-from-left-2 duration-300">
+                                {statusItems.map(item => (
+                                    <SidebarItem
+                                        key={item.id}
+                                        {...item}
+                                        active={activeTab === item.id}
+                                        onClick={onTabChange}
+                                    />
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </div>
 
-                {/* Footer info / User block */}
                 <div className="p-4 border-t border-zinc-800/50">
                     <div className="bg-zinc-900/50 rounded-2xl p-4 flex items-center gap-3 border border-zinc-800/50">
                         <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center text-zinc-400">

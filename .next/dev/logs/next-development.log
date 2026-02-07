@@ -1,283 +1,451 @@
-[00:00:02.982] Server  LOG      ✓ Ready in 2.1s
-[00:00:07.212] Server  LOG      ○ Compiling / ...
-[00:00:13.029] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:13.745] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:13.745] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:13.745] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492262089}
-[00:00:18.878] Server  LOG      ○ Compiling /it ...
-[00:00:20.929] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:21.519] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:21.519] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
-[00:00:21.519] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492269863}
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:02.104] Server  LOG      ✓ Ready in 1418ms
+[00:00:09.150] Server  LOG      ○ Compiling / ...
+[00:00:14.604] Server  LOG      ○ Compiling /it ...
+[00:00:17.250] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:18.791] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:18.792] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:00:18.792] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498396859}
+[00:00:19.242] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.242] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.242] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.242] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.974] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:21.975] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:19.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:28.975] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492277232}
-[00:00:34.171] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492282452}
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:34.653] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:26.487] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:01.040] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492429282}
-[00:03:05.757] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492434047}
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:34.751] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:35.213] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ClientPageRoot Component={function StudentPortal} serverProvidedParams={{...}}>
+      <StudentPortal params={Promise} searchParams={Promise}>
+        <div className="flex h-scr...">
+          <StudentSidebar>
+          <main className="flex-1 ove...">
+            <header>
+            <div className="p-8 max-w-...">
+              <StudentOverview>
+                <div className="space-y-8 ...">
+                  <div className="grid grid-...">
+                    <StatCard title="Total Tickets" value={24} icon={{...}} description="Total requ..." ...>
+                      <Card className="overflow-h...">
+                        <div data-slot="card" className="bg-card te...">
+                          <CardContent className="p-6">
+                            <div data-slot="card-content" className="p-6">
+                              <div className="flex items...">
+                                <div>
+                                  <p>
+                                  <h3 className="text-3xl font-black tracking-tighter">
++                                   24
+-                                   0
+                                  ...
+                                ...
+                    ...
+                  ...
+
+[00:00:35.342] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:35.342] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:00:35.342] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:00:35.342] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498413402}
+[00:00:35.342] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498413402}
+[00:00:40.693] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498418718}
+[00:00:43.058] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498421128}
+[00:02:56.389] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:56.858] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:02:56.858] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:02:56.858] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498554897}
+[00:03:05.804] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:06.348] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ClientPageRoot Component={function StudentPortal} serverProvidedParams={{...}}>
+      <StudentPortal params={Promise} searchParams={Promise}>
+        <div className="flex h-scr...">
+          <StudentSidebar>
+          <main className="flex-1 ove...">
+            <header>
+            <div className="p-8 max-w-...">
+              <StudentOverview>
+                <div className="space-y-8 ...">
+                  <div className="grid grid-...">
+                    <StatCard title="Total Tickets" value={24} icon={{...}} description="Total requ..." ...>
+                      <Card className="overflow-h...">
+                        <div data-slot="card" className="bg-card te...">
+                          <CardContent className="p-6">
+                            <div data-slot="card-content" className="p-6">
+                              <div className="flex items...">
+                                <div>
+                                  <p>
+                                  <h3 className="text-3xl font-black tracking-tighter">
++                                   24
+-                                   0
+                                  ...
+                                ...
+                    ...
+                  ...
+
+[00:03:06.464] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:03:06.464] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:03:06.464] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:03:06.464] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498564526}
+[00:03:06.464] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498564526}
+[00:03:09.316] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498567294}
+[00:03:12.374] Browser ERROR   A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
+[00:03:38.214] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:40.126] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ClientPageRoot Component={function StudentPortal} serverProvidedParams={{...}}>
+      <StudentPortal params={Promise} searchParams={Promise}>
+        <div className="flex h-scr...">
+          <StudentSidebar>
+          <main className="flex-1 ove...">
+            <header>
+            <div className="p-8 max-w-...">
+              <StudentOverview>
+                <div className="space-y-8 ...">
+                  <div className="grid grid-...">
+                    <StatCard title="Total Tickets" value={25} icon={{...}} description="Total requ..." ...>
+                      <Card className="overflow-h...">
+                        <div data-slot="card" className="bg-card te...">
+                          <CardContent className="p-6">
+                            <div data-slot="card-content" className="p-6">
+                              <div className="flex items...">
+                                <div>
+                                  <p>
+                                  <h3 className="text-3xl font-black tracking-tighter">
++                                   25
+-                                   0
+                                  ...
+                                ...
+                    ...
+                  ...
+
+[00:03:40.239] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:03:40.239] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:03:40.239] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:03:40.239] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498598302}
+[00:03:40.239] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498598302}
+[00:03:50.844] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:51.341] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:03:51.342] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:03:51.342] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498609404}
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:03:06.193] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:51.842] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:06:41.674] Server  LOG      ✓ Compiled in 262ms
-[00:07:05.904] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492674141}
-[00:07:08.131] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492676422}
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:57.062] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-025 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-025","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498615054}
+[00:03:58.833] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498616858}
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:08.579] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:59.320] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:56.517] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492724776}
-[00:07:58.281] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492726585}
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:10.405] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-025 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-025","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498628404}
+[00:04:12.822] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498630860}
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:07:58.735] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:13.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:09:44.829] Server  LOG      ✓ Compiled in 288ms
-[00:10:46.016] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492894266}
-[00:10:48.549] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492896852}
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:21.411] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-024 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-024","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498639408}
+[00:04:24.403] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770498642440}
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:10:48.993] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:04:24.763] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:03.592] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-023 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-023","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492911860}
-[00:11:05.730] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492914038}
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:06:22.712] Server  LOG      ✓ Compiled in 460ms
+[00:06:30.378] Server  LOG      ✓ Compiled in 172ms
+[00:06:32.638] Server  LOG      ✓ Compiled in 209ms
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:06.165] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:32.711] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:22.880] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-023 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-023","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492931145}
-[00:11:25.299] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770492933591}
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:11:25.689] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:07:36.079] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.243] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.244] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.244] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.244] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:07:46.244] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.

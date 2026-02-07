@@ -18,7 +18,7 @@ export function CommonIssueCard({ issue, index }: { issue: CommonIssue; index: n
     <Card className="group overflow-hidden border-2 border-border/50 hover:border-primary/50 transition-all duration-300 rounded-3xl bg-card/50 backdrop-blur-sm">
       <CardContent className="p-0">
         <div className="flex flex-col md:flex-row">
-          {/* Index/Icon Section */}
+          {}
           <div className="md:w-20 bg-zinc-900 flex items-center justify-center p-6 md:p-0">
             <div className="relative">
               <div className="text-2xl font-black text-white/20 group-hover:text-primary transition-colors duration-500">

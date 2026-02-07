@@ -18,9 +18,7 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
-    setLoading(true)
-
-    // Simulate login delay
+    setLoading(true)
     setTimeout(() => {
       if (email === "student@it.com" && password === "student123") {
         window.location.href = `/student?email=${encodeURIComponent(email)}`

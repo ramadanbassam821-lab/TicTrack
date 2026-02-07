@@ -93,9 +93,7 @@ interface TicketListProps {
 
 export default function TicketList({ onEdit }: TicketListProps) {
   const [tickets, setTickets] = useState<Ticket[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-
-  // Filter States
+  const [isLoading, setIsLoading] = useState(true)
   const [searchId, setSearchId] = useState("")
   const [priorityFilter, setPriorityFilter] = useState<string>("all")
   const [categoryFilter, setCategoryFilter] = useState<string>("all")
@@ -117,9 +115,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
     loadTickets()
     const interval = setInterval(loadTickets, 2000)
     return () => clearInterval(interval)
-  }, [])
-
-  // Extract unique tags for the filter
+  }, [])
   const allTags = useMemo(() => {
     const tags = new Set<string>()
     tickets.forEach(t => {
@@ -129,23 +125,12 @@ export default function TicketList({ onEdit }: TicketListProps) {
   }, [tickets])
 
   const filteredTickets = useMemo(() => {
-    return tickets.filter(ticket => {
-      // ID Search
-      if (searchId && !ticket.id.toLowerCase().includes(searchId.toLowerCase())) return false
-
-      // Priority
-      if (priorityFilter !== "all" && ticket.priority !== priorityFilter) return false
-
-      // Category
-      if (categoryFilter !== "all" && ticket.issueCategory !== categoryFilter) return false
-
-      // Status
-      if (statusFilter !== "all" && ticket.status !== statusFilter) return false
-
-      // Tags
-      if (tagFilter !== "all" && (!ticket.tags || !ticket.tags.includes(tagFilter))) return false
-
-      // Date Range
+    return tickets.filter(ticket => {
+      if (searchId && !ticket.id.toLowerCase().includes(searchId.toLowerCase())) return false
+      if (priorityFilter !== "all" && ticket.priority !== priorityFilter) return false
+      if (categoryFilter !== "all" && ticket.issueCategory !== categoryFilter) return false
+      if (statusFilter !== "all" && ticket.status !== statusFilter) return false
+      if (tagFilter !== "all" && (!ticket.tags || !ticket.tags.includes(tagFilter))) return false
       const ticketDate = new Date(ticket.createdAt)
       if (dateFrom) {
         if (ticketDate < dateFrom) return false
@@ -185,7 +170,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
 
   return (
     <div className="space-y-10">
-      {/* Search & Filter Hub */}
+      {}
       <Card className="border-2 rounded-[2.5rem] bg-card overflow-hidden shadow-2xl border-b-8 border-primary/20">
         <CardContent className="p-8">
           <div className="flex flex-col gap-8">
@@ -211,7 +196,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
-              {/* Priority */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <ShieldAlert className="w-3 h-3" /> Priority
@@ -230,7 +215,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                 </Select>
               </div>
 
-              {/* Category */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <LayoutGrid className="w-3 h-3" /> Category
@@ -247,7 +232,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                 </Select>
               </div>
 
-              {/* Status */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <ListFilter className="w-3 h-3" /> Status
@@ -268,7 +253,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                 </Select>
               </div>
 
-              {/* Tags */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <Layers className="w-3 h-3" /> System Tags
@@ -286,7 +271,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                 </Select>
               </div>
 
-              {/* Date From */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <CalendarIcon className="w-3 h-3" /> From Date
@@ -315,7 +300,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                 </Popover>
               </div>
 
-              {/* Date To */}
+              {}
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">
                   <CalendarIcon className="w-3 h-3" /> To Date
@@ -382,9 +367,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
         </Card>
       ) : (
         filteredTickets.map((ticket, index) => {
-          let status = statusConfig[ticket.status] || statusConfig.open
-
-          // Override status label for pending approval
+          let status = statusConfig[ticket.status] || statusConfig.open
           if (ticket.status === "waiting-external" && ticket.approvalStatus !== 'approved') {
             status = {
               ...statusConfig["waiting-external"],
@@ -407,7 +390,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
               )}
               style={{ animationDelay: `${index * 50}ms` }}
             >
-              {/* Tag Overlay Background Effect */}
+              {}
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
               <CardContent className="p-10 relative z-10">
@@ -441,7 +424,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                       {ticket.priority} PRIORITY
                     </Badge>
 
-                    {/* Action Buttons */}
+                    {}
                     <div className="flex gap-2 ml-4">
                       {canEdit && (
                         <Button
@@ -469,7 +452,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   </div>
                 </div>
 
-                {/* Main Info Blocks */}
+                {}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                   <div className="bg-card p-6 rounded-3xl border-2 border-border/50 shadow-inner flex items-center gap-5">
                     <div className="p-4 bg-muted rounded-2xl">
@@ -502,7 +485,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   </div>
                 </div>
 
-                {/* Tags Section - NEW */}
+                {}
                 {ticket.tags && ticket.tags.length > 0 && (
                   <div className="mb-10 flex flex-wrap gap-2 items-center">
                     <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mr-2">System Tags:</span>
@@ -514,7 +497,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   </div>
                 )}
 
-                {/* Description & Notes */}
+                {}
                 <div className="space-y-6">
                   <div className="bg-white dark:bg-zinc-900 p-8 rounded-[2rem] border-2 border-border/50 shadow-md">
                     <div className="flex items-center gap-3 mb-4">
@@ -542,7 +525,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   )}
                 </div>
 
-                {/* External Repair Details - Only show if APPROVED */}
+                {}
                 {(ticket.status === "waiting-external" || ticket.isExternal) && ticket.approvalStatus === 'approved' && (
                   <div className="mb-10 animate-in fade-in slide-in-from-top-4">
                     <div className="bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/30 dark:to-black rounded-[2rem] border-2 border-amber-200 dark:border-amber-900/50 p-8 shadow-lg shadow-amber-900/10">
@@ -578,7 +561,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   </div>
                 )}
 
-                {/* WORKFLOW TRACKER */}
+                {}
                 <div className="bg-gradient-to-br from-zinc-50 to-white dark:from-zinc-900/60 dark:to-black/60 border border-zinc-200 dark:border-zinc-800/50 rounded-2xl p-8 mb-10">
                   <div className="flex items-center gap-2 mb-8">
                     <Monitor className="w-4 h-4 text-red-600" />
@@ -586,14 +569,14 @@ export default function TicketList({ onEdit }: TicketListProps) {
                   </div>
 
                   <div className="relative mx-4">
-                    {/* Progress Line */}
+                    {}
                     <div className="absolute top-5 left-0 right-0 h-0.5 bg-zinc-200 dark:bg-zinc-800" />
                     <div
                       className="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000 ease-out"
                       style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
                     />
 
-                    {/* Stages */}
+                    {}
                     <div className="relative flex justify-between">
                       {workflowStages.map((stage, index) => {
                         const isActive = index === currentStageIndex
@@ -602,7 +585,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
 
                         return (
                           <div key={stage.status} className="flex flex-col items-center gap-3 relative">
-                            {/* Stage Dot/Icon */}
+                            {}
                             <div className={cn(
                               "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 relative z-10",
                               isActive && "bg-red-600 text-white shadow-lg shadow-red-600/50 animate-pulse scale-110",
@@ -616,7 +599,7 @@ export default function TicketList({ onEdit }: TicketListProps) {
                               )}
                             </div>
 
-                            {/* Stage Label */}
+                            {}
                             <span className={cn(
                               "text-[10px] font-bold uppercase tracking-wide text-center whitespace-nowrap transition-colors",
                               isActive && "text-red-600 dark:text-red-500",

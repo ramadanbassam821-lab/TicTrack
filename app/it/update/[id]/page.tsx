@@ -41,17 +41,13 @@ export default function UpdateTicketPage() {
     const router = useRouter()
     const [ticket, setTicket] = useState<Ticket | null>(null)
     const [loading, setLoading] = useState(true)
-    const [saving, setSaving] = useState(false)
-
-    // Form State
+    const [saving, setSaving] = useState(false)
     const [status, setStatus] = useState<TicketStatus>("open")
     const [priority, setPriority] = useState<Priority>("low")
     const [notes, setNotes] = useState("")
     const [internalNotes, setInternalNotes] = useState("")
     const [tags, setTags] = useState<string[]>([])
-    const [tagInput, setTagInput] = useState("")
-
-    // External Repair State
+    const [tagInput, setTagInput] = useState("")
     const [isExternal, setIsExternal] = useState(false)
     const [externalCompany, setExternalCompany] = useState("")
     const [trackingNumber, setTrackingNumber] = useState("")
@@ -80,9 +76,7 @@ export default function UpdateTicketPage() {
 
     const handleSave = async () => {
         if (!ticket) return
-        setSaving(true)
-
-        // Perform Update
+        setSaving(true)
         updateTicket(ticket.id, {
             status,
             priority,
@@ -93,14 +87,11 @@ export default function UpdateTicketPage() {
             externalRepairCompany: externalCompany,
             externalTrackingNumber: trackingNumber,
             estimatedRepairTime,
-        })
-
-        // Check for Celebration Condition
+        })
         if (status === "resolved" || status === "closed") {
             useFireworksStore.getState().trigger(5000)
             router.push("/it")
-        } else {
-            // Normal delay simulation
+        } else {
             await new Promise(resolve => setTimeout(resolve, 800))
             router.push("/it")
         }
@@ -108,9 +99,7 @@ export default function UpdateTicketPage() {
         if (status !== "resolved" && status !== "closed") {
             setSaving(false)
         }
-    }
-
-    // Define newTag function to fix missing function error
+    }
     const addNewTag = () => {
         const trimmed = tagInput.trim()
         if (trimmed && !tags.includes(trimmed)) {
@@ -147,7 +136,7 @@ export default function UpdateTicketPage() {
 
 
 
-            {/* Background Ambience */}
+            {}
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[100px]" />
                 <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[100px]" />
@@ -214,10 +203,10 @@ export default function UpdateTicketPage() {
             <main className="container mx-auto px-6 py-8 pb-32 max-w-7xl">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                    {/* LEFT COLUMN - Primary Controls */}
+                    {}
                     <div className="lg:col-span-2 space-y-8">
 
-                        {/* Status Section */}
+                        {}
                         <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8">
                             <h2 className="text-zinc-400 text-xs font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                                 <CheckCircle2 className="w-4 h-4 text-red-500" />
@@ -267,9 +256,9 @@ export default function UpdateTicketPage() {
                             </div>
                         </div>
 
-                        {/* Notes Section */}
+                        {}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {/* Public Notes */}
+                            {}
                             <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8 flex flex-col h-full">
                                 <h2 className="text-zinc-400 text-xs font-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                     <FileText className="w-4 h-4 text-blue-500" />
@@ -288,9 +277,9 @@ export default function UpdateTicketPage() {
                                 </div>
                             </div>
 
-                            {/* Internal Notes */}
+                            {}
                             <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8 flex flex-col h-full relative overflow-hidden">
-                                {/* Warning Strips Background */}
+                                {}
                                 <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                                     <AlertTriangle className="w-32 h-32" />
                                 </div>
@@ -313,10 +302,10 @@ export default function UpdateTicketPage() {
                             </div>
                         </div>
 
-                        {/* External Repair Section (Conditional) */}
+                        {}
                         {(status === "waiting-external" || isExternal) && (
                             <div className="bg-gradient-to-br from-amber-950/30 to-black rounded-[2rem] border-2 border-amber-900/30 p-8 animate-in fade-in slide-in-from-top-4 relative overflow-hidden">
-                                {/* Status Badge */}
+                                {}
                                 <div className="absolute top-0 right-0 p-4">
                                     {ticket.approvalStatus === 'approved' ? (
                                         <Badge className="bg-green-600 hover:bg-green-700 text-white border-0 px-3 py-1 text-xs font-black uppercase tracking-wider">Approved</Badge>
@@ -373,10 +362,10 @@ export default function UpdateTicketPage() {
                             </div>
                         )}                    </div>
 
-                    {/* RIGHT COLUMN - Sidebar Controls */}
+                    {}
                     <div className="space-y-6">
 
-                        {/* Ticket Info Card */}
+                        {}
                         <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-6 space-y-6">
                             <h3 className="text-xs font-black text-zinc-500 uppercase tracking-widest border-b border-zinc-800 pb-4">
                                 Ticket Details
@@ -414,7 +403,7 @@ export default function UpdateTicketPage() {
                             </div>
                         </div>
 
-                        {/* Tag Management */}
+                        {}
                         <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-6">
                             <h3 className="text-xs font-black text-zinc-500 uppercase tracking-widest border-b border-zinc-800 pb-4 mb-4">
                                 Smart Tags
@@ -453,7 +442,7 @@ export default function UpdateTicketPage() {
                             </div>
                         </div>
 
-                        {/* Student Info Compact */}
+                        {}
                         <div className="bg-zinc-900/80 rounded-[2rem] border border-zinc-800 p-6">
                             <div className="flex items-center gap-4 mb-4">
                                 <div className="w-12 h-12 bg-gradient-to-br from-zinc-800 to-black rounded-full flex items-center justify-center border border-zinc-700 shadow-inner">

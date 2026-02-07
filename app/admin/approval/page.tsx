@@ -31,13 +31,9 @@ import AdminFilterPanel from "@/components/admin/admin-filter-panel"
 
 export default function AwaitingApprovalPage() {
     const [tickets, setTickets] = useState<Ticket[]>([])
-    const [loading, setLoading] = useState(true)
-
-    // Filters
+    const [loading, setLoading] = useState(true)
     const [searchQuery, setSearchQuery] = useState("")
-    const [deviceFilter, setDeviceFilter] = useState("all")
-
-    // Modal States
+    const [deviceFilter, setDeviceFilter] = useState("all")
     const [rejectingTicket, setRejectingTicket] = useState<Ticket | null>(null)
     const [rejectionReason, setRejectionReason] = useState(
         "Due to unavailable student financials, this repair request cannot be approved at this time. Please contact the Bursar's office."
@@ -48,8 +44,7 @@ export default function AwaitingApprovalPage() {
 
     useEffect(() => {
         const loadData = () => {
-            const allTickets = getTickets()
-            // Filter for tickets awaiting external approval
+            const allTickets = getTickets()
             const relevant = allTickets.filter(
                 t => (t.status === "waiting-external" || t.isExternal) &&
                     t.status !== "closed" &&
@@ -139,12 +134,12 @@ export default function AwaitingApprovalPage() {
                     filteredTickets.map(ticket => (
                         <Card key={ticket.id} className="overflow-hidden border-2 border-zinc-800 bg-[#09090b] rounded-[2rem] hover:border-red-600/30 transition-all duration-300 group">
                             <div className="flex flex-col lg:flex-row">
-                                {/* Status Indicator (Neutral/White for Pending) */}
+                                {}
                                 <div className="w-full lg:w-4 bg-zinc-800 group-hover:bg-white/20 transition-colors" />
 
                                 <div className="p-8 flex-1 flex flex-col lg:flex-row gap-8">
 
-                                    {/* Ticket Info */}
+                                    {}
                                     <div className="flex-1 space-y-6">
                                         <div className="flex items-start justify-between">
                                             <div className="flex items-center gap-4">
@@ -190,7 +185,7 @@ export default function AwaitingApprovalPage() {
                                         </div>
                                     </div>
 
-                                    {/* Actions */}
+                                    {}
                                     <div className="flex flex-col justify-center gap-4 min-w-[240px] border-l border-zinc-800 lg:pl-8">
                                         <Button
                                             onClick={() => setApprovingTicket(ticket)}
@@ -215,7 +210,7 @@ export default function AwaitingApprovalPage() {
                 )}
             </main>
 
-            {/* Reject Modal */}
+            {}
             <Dialog open={!!rejectingTicket} onOpenChange={(open) => !open && setRejectingTicket(null)}>
                 <DialogContent className="sm:max-w-md bg-zinc-900 border-2 border-zinc-800 text-white p-0 overflow-hidden">
                     <DialogHeader className="p-6 bg-red-950/20 border-b border-red-900/20">
@@ -246,7 +241,7 @@ export default function AwaitingApprovalPage() {
                 </DialogContent>
             </Dialog>
 
-            {/* Approve/Cost Modal */}
+            {}
             <Dialog open={!!approvingTicket} onOpenChange={(open) => !open && setApprovingTicket(null)}>
                 <DialogContent className="sm:max-w-md bg-zinc-900 border-2 border-zinc-800 text-white p-0 overflow-hidden">
                     <DialogHeader className="p-6 bg-green-950/20 border-b border-green-900/20">

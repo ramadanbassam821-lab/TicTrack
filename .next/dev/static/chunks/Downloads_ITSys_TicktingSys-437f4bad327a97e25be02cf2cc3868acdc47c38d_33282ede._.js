@@ -54,7 +54,6 @@ function Fireworks() {
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$TicktingSys$2d$437f4bad327a97e25be02cf2cc3868acdc47c38d$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Fireworks.useEffect": ()=>{
             if (("TURBOPACK compile-time value", "object") === 'undefined' || !isActive) return;
-            // --- Configuration ---
             const IS_MOBILE = window.innerWidth <= 640;
             const IS_DESKTOP = window.innerWidth > 800;
             const IS_HIGH_END_DEVICE = ({
@@ -81,7 +80,6 @@ function Fireworks() {
             const INVISIBLE = '_INVISIBLE_';
             const PI_2 = Math.PI * 2;
             const PI_HALF = Math.PI * 0.5;
-            // Stage Class
             class Stage {
                 canvas;
                 ctx;
@@ -104,21 +102,17 @@ function Fireworks() {
                     this.ctx.scale(this.dpr, this.dpr);
                 }
             }
-            // --- State & Globals ---
             let width = window.innerWidth;
             let height = window.innerHeight;
             let stageW = width;
             let stageH = height;
-            // Create canvases
             const trailsCanvas = document.createElement('canvas');
             const mainCanvas = document.createElement('canvas');
-            // Add to container
             if (canvasContainerRef.current) {
                 canvasContainerRef.current.innerHTML = '';
                 canvasContainerRef.current.appendChild(trailsCanvas);
                 canvasContainerRef.current.appendChild(mainCanvas);
             }
-            // Styles for canvases
             const setCanvasStyle = {
                 "Fireworks.useEffect.setCanvasStyle": (c)=>{
                     c.style.position = 'absolute';
@@ -126,14 +120,12 @@ function Fireworks() {
                     c.style.top = '0';
                     c.style.width = '100%';
                     c.style.height = '100%';
-                // mix-blend-mode: lighten handled in render
                 }
             }["Fireworks.useEffect.setCanvasStyle"];
             setCanvasStyle(trailsCanvas);
             setCanvasStyle(mainCanvas);
             const trailsStage = new Stage(trailsCanvas);
             const mainStage = new Stage(mainCanvas);
-            // Shell Types
             const crysanthemumShell = {
                 "Fireworks.useEffect.crysanthemumShell": (size = 1)=>{
                     const glitter = Math.random() < 0.25;
@@ -207,7 +199,6 @@ function Fireworks() {
                 'Palm': palmShell,
                 'Ring': ringShell
             };
-            // Helpers
             function randomColorSimple() {
                 return Object.values(COLOR)[Math.floor(Math.random() * Object.keys(COLOR).length)];
             }
@@ -240,7 +231,6 @@ function Fireworks() {
                     notColor: shellColor
                 }) : whiteOrGold();
             }
-            // Classes
             class Shell {
                 shellSize;
                 spreadSize;
@@ -452,7 +442,6 @@ function Fireworks() {
                     this._pool.push(instance);
                 }
             };
-            // Helper Functions
             function createParticleArc(start, arcLength, count, randomness, particleFactory) {
                 const angleDelta = arcLength / count;
                 const end = start + arcLength - angleDelta * 0.5;
@@ -485,7 +474,6 @@ function Fireworks() {
                     }
                 }
             }
-            // --- Main Loop ---
             let currentFrame = 0;
             let lastTime = 0;
             function update(time) {
@@ -501,7 +489,6 @@ function Fireworks() {
                 const starDragHeavy = 1 - (1 - Star.airDragHeavy) * speed;
                 const sparkDrag = 1 - (1 - Spark.airDrag) * speed;
                 const gAcc = timeStep / 1000 * GRAVITY;
-                // Update Stars
                 Object.keys(Star.active).forEach({
                     "Fireworks.useEffect.update": (color)=>{
                         const stars = Star.active[color];
@@ -539,7 +526,6 @@ function Fireworks() {
                         }
                     }
                 }["Fireworks.useEffect.update"]);
-                // Update Sparks
                 Object.keys(Spark.active).forEach({
                     "Fireworks.useEffect.update": (color)=>{
                         const sparks = Spark.active[color];
@@ -620,37 +606,30 @@ function Fireworks() {
                 trailsCtx.setTransform(1, 0, 0, 1, 0, 0);
                 mainCtx.setTransform(1, 0, 0, 1, 0, 0);
             }
-            // Launch Logic
             function launchShell(x, y) {
                 const shell = new Shell(crysanthemumShell(1.2));
                 shell.launch(x, y);
             }
-            // Converging Sequence Logic
             let sequenceStep = 0;
             let autoLaunchTimer;
             function startConvergingSequence() {
                 const runSequence = {
                     "Fireworks.useEffect.startConvergingSequence.runSequence": ()=>{
                         if (sequenceStep === 0) {
-                            // Far sides
                             launchShell(0, 0.5);
                             launchShell(1, 0.5);
                             autoLaunchTimer = setTimeout(runSequence, 800);
                         } else if (sequenceStep === 1) {
-                            // Mid-way
                             launchShell(0.25, 0.6);
                             launchShell(0.75, 0.6);
                             autoLaunchTimer = setTimeout(runSequence, 800);
                         } else if (sequenceStep === 2) {
-                            // Inner
                             launchShell(0.4, 0.7);
                             launchShell(0.6, 0.7);
                             autoLaunchTimer = setTimeout(runSequence, 800);
                         } else if (sequenceStep === 3) {
-                            // Center Finale
-                            const shell = new Shell(crysanthemumShell(2)) // Bigger shell
-                            ;
-                            shell.launch(0.5, 0.9); // Higher
+                            const shell = new Shell(crysanthemumShell(2));
+                            shell.launch(0.5, 0.9);
                             autoLaunchTimer = setTimeout(runSequence, 1500);
                         }
                         sequenceStep = (sequenceStep + 1) % 4;
@@ -660,7 +639,6 @@ function Fireworks() {
             }
             requestAnimationFrame(update);
             startConvergingSequence();
-            // Screen resize
             const handleResize = {
                 "Fireworks.useEffect.handleResize": ()=>{
                     width = window.innerWidth;
@@ -693,7 +671,7 @@ function Fireworks() {
         }
     }, void 0, false, {
         fileName: "[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/components/ui/fireworks.tsx",
-        lineNumber: 699,
+        lineNumber: 682,
         columnNumber: 9
     }, this), document.body);
 }

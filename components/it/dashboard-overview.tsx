@@ -77,9 +77,7 @@ export default function DashboardOverview() {
         )
       }).length
     }
-  }, [tickets])
-
-  // Grade Distribution Data
+  }, [tickets])
   const gradeData = useMemo(() => {
     const grades = { senior: 0, wheeler: 0, junior: 0 }
     tickets.forEach(t => {
@@ -92,9 +90,7 @@ export default function DashboardOverview() {
       { subject: 'Wheelers', A: grades.wheeler, fullMark: Math.max(grades.senior, grades.wheeler, grades.junior) + 2 },
       { subject: 'Juniors', A: grades.junior, fullMark: Math.max(grades.senior, grades.wheeler, grades.junior) + 2 },
     ]
-  }, [tickets])
-
-  // Common Tags Data
+  }, [tickets])
   const tagData = useMemo(() => {
     const tagMap: Record<string, number> = {}
     tickets.forEach(t => {
@@ -130,7 +126,7 @@ export default function DashboardOverview() {
 
   return (
     <div className="space-y-10 pb-20">
-      {/* Top Overdue / Critical Alert Banner */}
+      {}
       {stats.overdue > 0 && (
         <div className="relative group overflow-hidden rounded-[2.5rem] animate-in fade-in slide-in-from-top-4 duration-500">
           <div className="absolute inset-0 bg-red-600 animate-pulse opacity-10 group-hover:opacity-20 transition-opacity rounded-[2.5rem]" />
@@ -148,7 +144,7 @@ export default function DashboardOverview() {
         </div>
       )}
 
-      {/* Primary Metrics Grid */}
+      {}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <StatCard
           label="Total Signal Load"
@@ -181,10 +177,10 @@ export default function DashboardOverview() {
         />
       </div>
 
-      {/* Advanced Data Visualization Grid */}
+      {}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-        {/* Grade Malfunction Heatmap (Radar) */}
+        {}
         <Card className="lg:col-span-1 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-zinc-800/50 flex flex-row items-center justify-between">
             <div>
@@ -229,7 +225,7 @@ export default function DashboardOverview() {
           </CardContent>
         </Card>
 
-        {/* Symptom Frequency (Horizontal Bar) */}
+        {}
         <Card className="lg:col-span-2 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-zinc-800/50 flex flex-row items-center justify-between">
             <div>
@@ -276,7 +272,7 @@ export default function DashboardOverview() {
           </CardContent>
         </Card>
 
-        {/* Repair Efficiency (Area) - Moved to span 2 cols */}
+        {}
         <Card className="lg:col-span-2 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-zinc-800/50 flex flex-row items-center justify-between">
             <div>
@@ -323,7 +319,7 @@ export default function DashboardOverview() {
           </CardContent>
         </Card>
 
-        {/* External Approval Distribution (New) */}
+        {}
         <Card className="lg:col-span-1 bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-zinc-800/50 flex flex-row items-center justify-between">
             <div>
@@ -370,7 +366,7 @@ export default function DashboardOverview() {
                 </PieChart>
               </ResponsiveContainer>
 
-              {/* Center Metric */}
+              {}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center -mt-6">
                 <p className="text-3xl font-black text-white">{tickets.filter(t => t.isExternal || t.status === "waiting-external").length}</p>
                 <p className="text-[9px] font-black text-zinc-500 uppercase tracking-wider">Total Ext.</p>
@@ -390,7 +386,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent }: any) {
       "relative group overflow-hidden bg-zinc-900/40 border-2 border-zinc-800/50 rounded-[2.5rem] p-8 backdrop-blur-md transition-all duration-500 hover:border-red-500/50 hover:scale-[1.02]",
       color === 'red' && "border-red-600/20 bg-red-600/5"
     )}>
-      {/* Glow Effect */}
+      {}
       <div className={cn(
         "absolute -top-10 -right-10 w-32 h-32 rounded-full blur-3xl transition-opacity opacity-0 group-hover:opacity-20",
         color === 'red' ? "bg-red-600" : "bg-white"

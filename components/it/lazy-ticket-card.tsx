@@ -25,7 +25,7 @@ export default function LazyTicketCard({ ticket, onUpdate }: LazyTicketCardProps
         })
       },
       {
-        rootMargin: "100px", // Start loading 100px before the card enters viewport
+        rootMargin: "100px", 
         threshold: 0.1,
       }
     )

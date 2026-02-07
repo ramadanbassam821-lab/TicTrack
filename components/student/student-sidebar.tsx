@@ -58,7 +58,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
 
     return (
         <aside className="fixed inset-y-0 left-0 z-40 w-72 bg-card border-r border-border flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen">
-            {/* Logo Section */}
+            {}
             <div className="p-8">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg border border-border overflow-hidden">
@@ -71,7 +71,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                 </div>
             </div>
 
-            {/* Navigation */}
+            {}
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-8">
                 <div>
                     <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Main Menu</h2>
@@ -88,7 +88,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                 </div>
             </div>
 
-            {/* Footer / User Block */}
+            {}
             <div className="p-4 border-t border-border">
                 <div className="bg-muted/50 rounded-2xl p-4 flex items-center gap-3 border border-border/50">
                     <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">

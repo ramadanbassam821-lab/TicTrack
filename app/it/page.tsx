@@ -25,7 +25,6 @@ export default function ITDashboard() {
   const [isMounted, setIsMounted] = useState(false)
   const [showAddIssueModal, setShowAddIssueModal] = useState(false)
 
-  // Filter States
   const [searchQuery, setSearchQuery] = useState("")
   const [priorityFilter, setPriorityFilter] = useState("all")
   const [categoryFilter, setCategoryFilter] = useState("all")
@@ -119,20 +118,18 @@ export default function ITDashboard() {
   const filteredTickets = useMemo(() => {
     let list = [...tickets]
 
-    // Tab Filtering
     if (activeTab === "overdue") {
       list = list.filter(isOverdue)
     } else if (activeTab === "all") {
-      // Show all active and closed tickets
-      // User requirement: Open/New, Under Repair/In Progress, Resolved, Closed
-      // We also include 'assigned' and 'waiting-external' and 'reopened' as they are intermediate states.
+
+
+
       const validStatuses = ["open", "in-progress", "waiting-external", "resolved", "closed", "reopened"]
       list = list.filter(t => validStatuses.includes(t.status))
     } else if (activeTab !== "overview") {
       list = list.filter(t => t.status === activeTab)
     }
 
-    // Advanced Filtering
     if (searchQuery) {
       const query = searchQuery.trim().toLowerCase()
       list = list.filter(t =>
@@ -211,27 +208,32 @@ export default function ITDashboard() {
 
   return (
     <div className="flex h-screen bg-[#09090b] text-white overflow-hidden">
-      {/* Sidebar Component */}
+      { }
       <ITSidebar
         activeTab={activeTab}
         onTabChange={setActiveTab}
         statusCounts={statusCounts}
       />
 
-      {/* Main Command View */}
+      { }
       <main className="flex-1 flex flex-col min-w-0 bg-[#09090b] relative">
-        {/* Background Gradients */}
+        { }
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none" />
 
-        {/* Top Header Section */}
+        { }
         <header className="px-8 py-6 border-b border-zinc-800/50 flex items-center justify-between gap-6 backdrop-blur-md bg-black/40 relative z-20">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-red-600/10 rounded-2xl border border-red-600/20">
               <Command className="w-6 h-6 text-red-500" />
             </div>
             <div>
-              <h2 className="text-2xl font-black tracking-tighter uppercase italic">{activeTab === 'overview' ? 'Operational Overview' : `${activeTab.replace('-', ' ')} Feed`}</h2>
+              <h2 className="text-2xl font-black tracking-tighter uppercase italic">
+                {activeTab === 'overview' ? 'Operational Overview' :
+                  activeTab === 'overdue' ? 'Overdue Feed' :
+                    activeTab === 'all' ? 'All Dispatch Feed' :
+                      `All Dispatch / ${activeTab.replace('-', ' ')}`}
+              </h2>
               <p className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
                 Live System Pulse / {tickets.length} Registered Nodes
@@ -263,11 +265,11 @@ export default function ITDashboard() {
           </div>
         </header>
 
-        {/* Content Area */}
+        { }
         <div className="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-10">
           <div className="max-w-7xl mx-auto space-y-10">
 
-            {/* Conditional Filter Panel (Hide on Overview) */}
+            { }
             {activeTab !== "overview" && (
               <div className="animate-in fade-in slide-in-from-top-4 duration-500">
                 <ITFilterPanel
@@ -290,7 +292,7 @@ export default function ITDashboard() {
               </div>
             )}
 
-            {/* Main Tabs Content */}
+            { }
             {activeTab === "overview" ? (
               <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
                 <DashboardOverview />

@@ -31,7 +31,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { cn } from "@/lib/utils"
 
-// --- Zod Schema ---
 const ticketSchema = z.object({
   studentName: z.string().min(2, "Name must be at least 2 characters"),
   department: z.enum(["IS", "CS"]),
@@ -46,7 +45,7 @@ const ticketSchema = z.object({
   priority: z.enum(["low", "medium", "high", "critical"]),
   issueCategory: z.string().min(1, "Please select an issue category"),
   issueDescription: z.string().min(10, "Please provide more details about the issue"),
-  tags: z.array(z.string()).min(1, "Please select at least one tag"),
+  tags: z.array(z.string()),
 })
 
 type TicketValues = z.infer<typeof ticketSchema>
@@ -124,7 +123,6 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const [showMacHelper, setShowMacHelper] = useState(false)
   const [showPermissionModal, setShowPermissionModal] = useState(false)
 
-  // Tag State
   const [tagSearch, setTagSearch] = useState("")
   const [allTags, setAllTags] = useState<string[]>([])
 
@@ -151,14 +149,12 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const watchedYear = watchedValues.year
   const selectedTags = watchedValues.tags || []
 
-  // Filter tags based on search
   const filteredTags = useMemo(() => {
     return allTags.filter(tag =>
       tag.toLowerCase().includes(tagSearch.toLowerCase())
     )
   }, [allTags, tagSearch])
 
-  // Audio utility for "clicky" digital sound effects
   const playSelectionSound = (type: 'select' | 'deselect') => {
     if (typeof window === 'undefined') return;
     try {
@@ -189,7 +185,6 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     }
   }
 
-  // Calculate generic class options based on year
   const getClassOptions = () => {
     const yearNum = watchedYear === "senior" ? 4 : watchedYear === "wheeler" ? 5 : 3
     const baseNum = 1
@@ -199,7 +194,6 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     }))
   }
 
-  // --- Handlers ---
   const handleMacChange = (e: React.ChangeEvent<HTMLInputElement>, fieldChange: (value: string) => void) => {
     let value = e.target.value.toUpperCase()
     value = value.replace(/[^0-9A-F:]/g, "")
@@ -254,7 +248,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     const trimmed = tagSearch.trim()
     if (trimmed) {
       addTag(trimmed)
-      setAllTags(getTags()) // Refresh tags from store
+      setAllTags(getTags())
       if (!selectedTags.includes(trimmed)) {
         toggleTag(trimmed)
       }
@@ -286,7 +280,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     }
 
     if (valid) {
-      // Small settling delay to prevent state racing
+
       await new Promise(r => setTimeout(r, 50));
       setCurrentStep((prev) => prev + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -309,25 +303,25 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
 
     if (currentStep < 3) {
       await handleNext();
-      // Allow the next click after a small delay to prevent double-step jumps
+
       setTimeout(() => {
         isNavigating.current = false;
       }, 400);
     } else {
-      // Direct call to handleSubmit
+
       await form.handleSubmit(onSubmit)(e as any);
       isNavigating.current = false;
     }
   };
 
   const onSubmit = async (data: TicketValues) => {
-    if (currentStep < 3) return; // Prevent premature submission
+    if (currentStep < 3) return;
     setLoading(true)
     try {
       await new Promise((resolve) => setTimeout(resolve, 800))
 
       if (editingTicketId) {
-        // Update existing ticket
+
         const { updateTicket } = await import("@/lib/ticket-data")
         updateTicket(editingTicketId, {
           studentName: data.studentName,
@@ -344,7 +338,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           tags: data.tags,
         })
       } else {
-        // Create new ticket
+
         const studentId = `STU-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
 
         createTicket({
@@ -438,9 +432,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         </div>
       )}
 
-      {/* --- Sidebar: Progress & Summary --- */}
+      { }
       <aside className="lg:w-80 w-full shrink-0 flex flex-col gap-6 sticky top-24">
-        {/* Progress Tracker */}
+        { }
         <div className="bg-card/50 backdrop-blur-sm border-2 border-border/50 rounded-3xl p-6 space-y-6">
           <div className="flex items-center gap-3 mb-2">
             <Layers className="w-5 h-5 text-primary" />
@@ -473,7 +467,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           </div>
         </div>
 
-        {/* Live Summary Card */}
+        { }
         <div className="bg-primary/5 border-2 border-primary/10 rounded-3xl p-6 space-y-4 overflow-hidden relative">
           <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl" />
           <div className="flex items-center gap-3 relative z-10">
@@ -508,14 +502,14 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
 
       </aside>
 
-      {/* --- Main Content Area --- */}
+      { }
       <main className="flex-1 space-y-8 animate-in fade-in slide-in-from-right-12 duration-500">
         <Form {...form}>
           <div
             className="space-y-12"
           >
 
-            {/* Step 1: Identity */}
+            { }
             {currentStep === 1 && (
               <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
                 <div className="space-y-2">
@@ -661,7 +655,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
               </div>
             )}
 
-            {/* Step 2: Hardware */}
+            { }
             {currentStep === 2 && (
               <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
                 <div className="space-y-2">
@@ -754,7 +748,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
               </div>
             )}
 
-            {/* Step 3: Issue Details */}
+            { }
             {currentStep === 3 && (
               <div className="space-y-12 animate-in fade-in zoom-in-95 duration-500">
                 <div className="space-y-2">
@@ -762,7 +756,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   <p className="text-xl text-muted-foreground font-bold">Describe the exact nature of the digital malfunction.</p>
                 </div>
 
-                {/* Quick Selection Hub */}
+                { }
                 <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm space-y-8 relative">
                   <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
                     <Sparkles className="w-6 h-6" />
@@ -793,9 +787,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   </div>
                 </div>
 
-                {/* Identity & Tags Section */}
+                { }
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                  {/* Category & Severity */}
+                  { }
                   <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-8">
                     <div className="space-y-6">
                       <FormField
@@ -845,7 +839,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                     </div>
                   </div>
 
-                  {/* Dynamic Tags */}
+                  { }
                   <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-6 flex flex-col">
                     <div className="flex items-center justify-between">
                       <Label className="text-sm font-black text-muted-foreground tracking-widest uppercase">Global Issue Tags</Label>
@@ -898,7 +892,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   </div>
                 </div>
 
-                {/* Final Description Area */}
+                { }
                 <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative space-y-6">
                   <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
                     <MessageSquare className="w-6 h-6" />
@@ -931,7 +925,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
               </div>
             )}
 
-            {/* --- Action Bar --- */}
+            { }
             <div className="flex items-center justify-between pt-10 border-t-2 border-border/50">
               <Button
                 type="button"
@@ -976,7 +970,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         </Form>
       </main>
 
-      {/* Manual MAC Helper Dialog */}
+      { }
       {showMacHelper && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 backdrop-blur-md p-4 animate-in fade-in">
           <Card className="w-full max-w-lg relative animate-in slide-in-from-bottom-8 shadow-[0_30px_60px_rgba(0,0,0,0.5)] rounded-[2.5rem] border-4 border-primary/20">

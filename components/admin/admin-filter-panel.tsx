@@ -37,7 +37,7 @@ export default function AdminFilterPanel({
         <div className="bg-[#09090b] border-b border-zinc-800 sticky top-0 z-30 p-6">
             <div className="flex flex-col lg:flex-row gap-6">
 
-                {/* Search Bar - Big & Prominent */}
+                {}
                 <div className="flex-1 relative group">
                     <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                         <Search className="h-6 w-6 text-zinc-500 group-focus-within:text-red-600 transition-colors" />
@@ -50,10 +50,10 @@ export default function AdminFilterPanel({
                     />
                 </div>
 
-                {/* Filters Grid */}
+                {}
                 <div className="flex items-center gap-4">
 
-                    {/* Status Tabs (Optional) */}
+                    {}
                     {showStatusFilter && (
                         <div className="h-14 bg-zinc-900 p-1.5 rounded-2xl border-2 border-zinc-800 flex items-center">
                             <button
@@ -77,7 +77,7 @@ export default function AdminFilterPanel({
                         </div>
                     )}
 
-                    {/* Device Type Select */}
+                    {}
                     <Select value={deviceFilter} onValueChange={onDeviceFilterChange}>
                         <SelectTrigger className="h-14 w-[180px] bg-zinc-900 border-2 border-zinc-800 text-white rounded-2xl font-bold focus:ring-red-600/20 focus:border-red-600">
                             <div className="flex items-center gap-2">
@@ -93,13 +93,13 @@ export default function AdminFilterPanel({
                         </SelectContent>
                     </Select>
 
-                    {/* Date Range (Mock for UI) */}
+                    {}
                     <Button variant="outline" className="h-14 px-6 border-2 border-zinc-800 rounded-2xl font-bold bg-zinc-900 text-zinc-400 gap-2 hover:bg-zinc-800 hover:text-white hover:border-red-600/50">
                         <Calendar className="w-4 h-4" />
                         <span className="hidden xl:inline">Filter Date</span>
                     </Button>
 
-                    {/* Clear Filters */}
+                    {}
                     {(searchQuery || deviceFilter !== "all" || (showStatusFilter && statusFilter !== "all")) && (
                         <Button
                             variant="ghost"

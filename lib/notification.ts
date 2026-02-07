@@ -1,6 +1,4 @@
-let hasPermission = false
-
-// Sync local permission flag when the module loads (client-only).
+let hasPermission = false
 if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
   hasPermission = true
 }
@@ -55,12 +53,8 @@ export function showNotification(title: string, body: string) {
       badge: "/favicon.ico",
       tag: "ticket-notification",
       requireInteraction: false,
-    })
-
-    // Play sound
-    playNotificationSound()
-
-    // Auto-close after 5 seconds
+    })
+    playNotificationSound()
     setTimeout(() => notification.close(), 5000)
   } catch (error) {
     console.log("Notification error:", error)

@@ -79,11 +79,11 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="max-w-6xl bg-black border-4 border-zinc-800 p-0 overflow-hidden">
-                {/* Animated Background */}
+                {}
                 <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-black to-zinc-900 opacity-90" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,0,0,0.1),transparent_50%)] animate-pulse" />
 
-                {/* Floating Particles */}
+                {}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     {[...Array(20)].map((_, i) => (
                         <div
@@ -99,7 +99,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                     ))}
                 </div>
 
-                {/* Header */}
+                {}
                 <div className="relative bg-gradient-to-r from-red-950/60 via-purple-950/60 to-blue-950/60 border-b-4 border-zinc-800 p-8">
                     <div className="flex items-center gap-4">
                         <div className="relative">
@@ -120,7 +120,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                     </div>
                 </div>
 
-                {/* Main Content */}
+                {}
                 <div className="relative p-12">
                     <div className="grid grid-cols-5 gap-6">
                         {workflowStages.map((stage, index) => {
@@ -130,20 +130,20 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
 
                             return (
                                 <div key={stage.status} className="relative">
-                                    {/* Stage Card */}
+                                    {}
                                     <div className={cn(
                                         "relative p-6 rounded-3xl border-4 transition-all duration-700 group",
                                         isActive && "scale-110 border-white shadow-2xl",
                                         isCompleted && "border-zinc-700 opacity-80 hover:opacity-100",
                                         !isActive && !isCompleted && "border-zinc-800 opacity-50"
                                     )}>
-                                        {/* Background Gradient */}
+                                        {}
                                         <div className={cn(
                                             "absolute inset-0 rounded-3xl transition-all duration-700",
                                             isActive ? `bg-gradient-to-br ${stage.color} animate-pulse` : "bg-zinc-900"
                                         )} />
 
-                                        {/* Glow Effect */}
+                                        {}
                                         {isActive && (
                                             <div className={cn(
                                                 "absolute inset-0 rounded-3xl blur-2xl -z-10 animate-pulse",
@@ -151,9 +151,9 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                             )} />
                                         )}
 
-                                        {/* Content */}
+                                        {}
                                         <div className="relative z-10 flex flex-col items-center gap-4">
-                                            {/* Icon Circle */}
+                                            {}
                                             <div className={cn(
                                                 "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-700",
                                                 isActive && "bg-white text-black scale-110 shadow-2xl",
@@ -167,7 +167,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                                 )}
                                             </div>
 
-                                            {/* Label */}
+                                            {}
                                             <div className="text-center">
                                                 <h3 className={cn(
                                                     "text-lg font-black tracking-tight transition-colors mb-1",
@@ -187,7 +187,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                                 </p>
                                             </div>
 
-                                            {/* Status Badge */}
+                                            {}
                                             {isActive && (
                                                 <Badge className="bg-white text-black font-black text-[10px] px-3 py-1 rounded-full animate-pulse">
                                                     ACTIVE NOW
@@ -200,7 +200,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                             )}
                                         </div>
 
-                                        {/* Connecting Line */}
+                                        {}
                                         {index < workflowStages.length - 1 && (
                                             <div className="absolute top-1/2 -right-3 w-6 h-1 -translate-y-1/2 z-20">
                                                 <div className={cn(
@@ -211,7 +211,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                         )}
                                     </div>
 
-                                    {/* Particle Effect for Active */}
+                                    {}
                                     {isActive && (
                                         <div className="absolute inset-0 pointer-events-none">
                                             {[...Array(8)].map((_, i) => (
@@ -236,7 +236,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                         })}
                     </div>
 
-                    {/* Progress Bar */}
+                    {}
                     <div className="mt-12 bg-zinc-900/50 backdrop-blur-xl border-4 border-zinc-800 rounded-3xl p-8">
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-400 uppercase tracking-wider">
@@ -248,20 +248,20 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                         </div>
 
                         <div className="relative h-6 bg-zinc-800 rounded-full overflow-hidden shadow-inner">
-                            {/* Animated Background */}
+                            {}
                             <div className="absolute inset-0 bg-gradient-to-r from-zinc-700 via-zinc-600 to-zinc-700 bg-[length:200%_100%] animate-shimmer" />
 
-                            {/* Progress Fill */}
+                            {}
                             <div
                                 className="relative h-full bg-gradient-to-r from-pink-500 via-purple-500 via-blue-500 via-emerald-500 to-amber-500 transition-all duration-1000 ease-out rounded-full shadow-2xl bg-[length:200%_100%] animate-shimmer"
                                 style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
                             />
 
-                            {/* Shine Effect */}
+                            {}
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent bg-[length:200%_100%] animate-shimmer" />
                         </div>
 
-                        {/* Stats */}
+                        {}
                         <div className="grid grid-cols-3 gap-4 mt-6">
                             <div className="bg-zinc-800/50 rounded-2xl p-4 border-2 border-zinc-700">
                                 <div className="flex items-center gap-2 text-zinc-500 mb-1">
@@ -294,9 +294,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
             </DialogContent>
         </Dialog>
     )
-}
-
-// Teaser Component
+}
 interface WorkflowTeaserProps {
     currentStatus: TicketStatus
     onClick: () => void
@@ -312,13 +310,13 @@ export function WorkflowTeaser({ currentStatus, onClick }: WorkflowTeaserProps) 
             onClick={onClick}
             className="relative bg-gradient-to-br from-zinc-900 via-black to-zinc-900 border-2 border-zinc-800 rounded-3xl p-6 cursor-pointer transition-all duration-500 hover:border-red-500/50 hover:shadow-2xl hover:shadow-red-600/20 hover:scale-[1.02] group overflow-hidden"
         >
-            {/* Animated Background */}
+            {}
             <div className="absolute inset-0 bg-gradient-to-br from-red-950/20 via-purple-950/20 to-blue-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,0,0,0.1),transparent_70%)] animate-pulse" />
 
             <div className="relative z-10 flex items-center justify-between">
                 <div className="flex items-center gap-5">
-                    {/* Current Stage Icon */}
+                    {}
                     <div className="relative">
                         <div className={cn(
                             "w-16 h-16 rounded-2xl flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all duration-500",
@@ -342,7 +340,7 @@ export function WorkflowTeaser({ currentStatus, onClick }: WorkflowTeaserProps) 
                     </div>
                 </div>
 
-                {/* Mini Progress */}
+                {}
                 <div className="flex flex-col items-end gap-3">
                     <div className="flex items-center gap-2">
                         {workflowStages.map((stage, i) => (

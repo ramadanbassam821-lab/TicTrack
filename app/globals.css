@@ -3,46 +3,46 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Professional color palette inspired by modern design systems - optimized for long-term use */
+
 :root {
-  /* Clean neutral backgrounds */
+  
   --background: oklch(1 0 0);
   --foreground: oklch(0.1 0 0);
 
-  /* Crisp card surfaces */
+  
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.1 0 0);
 
-  /* Popover surfaces */
+  
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1 0 0);
 
-  /* Vibrant Red primary */
+  
   --primary: oklch(0.55 0.22 25);
   --primary-foreground: oklch(1 0 0);
 
-  /* Black secondary */
+  
   --secondary: oklch(0.2 0 0);
   --secondary-foreground: oklch(1 0 0);
 
-  /* Subtle gray muted tones */
+  
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.45 0 0);
 
-  /* Alert/Accent Red */
+  
   --accent: oklch(0.55 0.22 25);
   --accent-foreground: oklch(1 0 0);
 
-  /* Destructive red */
+  
   --destructive: oklch(0.5 0.25 25);
   --destructive-foreground: oklch(1 0 0);
 
-  /* Delicate borders */
+  
   --border: oklch(0.9 0 0);
   --input: oklch(0.98 0 0);
   --ring: oklch(0.55 0.22 25);
 
-  /* Chart colors - shades of red and black */
+  
   --chart-1: oklch(0.55 0.22 25);
   --chart-2: oklch(0.2 0 0);
   --chart-3: oklch(0.45 0.15 25);
@@ -61,7 +61,7 @@
   --sidebar-ring: oklch(0.55 0.22 25);
 }
 
-/* Professional dark mode - easy on the eyes */
+
 .dark {
   --background: oklch(0.1 0 0);
   --foreground: oklch(0.98 0 0);
@@ -108,7 +108,7 @@
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -157,13 +157,13 @@
   }
 }
 
-/* Modern utility classes with smooth interactions */
+
 @layer utilities {
   .input-modern {
     @apply h-11 px-4 py-2.5 border-2 border-border bg-input text-foreground placeholder:text-muted-foreground rounded-xl transition-all duration-300 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 hover:border-primary/60 shadow-sm;
   }
 
-  /* Enhanced select dropdown with better styling */
+  
   .select-modern {
     @apply h-11 px-4 py-2.5 border-2 border-border bg-input text-foreground rounded-xl transition-all duration-300 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 hover:border-primary/60 appearance-none cursor-pointer font-medium shadow-sm;
     padding-right: 40px;
@@ -181,7 +181,7 @@
     @apply px-4 py-3 border-2 border-border bg-input text-foreground placeholder:text-muted-foreground rounded-xl transition-all duration-300 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 hover:border-primary/60 min-h-28 resize-none font-medium shadow-sm;
   }
 
-  /* Clean upload zone */
+  
   .upload-zone {
     @apply border-2 border-dashed border-border rounded-xl p-8 text-center transition-all duration-300 bg-muted/30 hover:border-primary/60 hover:bg-primary/5 cursor-pointer;
   }
@@ -194,7 +194,7 @@
     @apply transition-all duration-300 hover:shadow-xl hover:border-primary/40 hover:scale-[1.01];
   }
 
-  /* Status badge with updated colors */
+  
   .status-badge-open {
     @apply bg-accent/15 text-accent border border-accent/30;
   }
@@ -216,7 +216,7 @@
   }
 }
 
-/* Enhanced animations */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -265,7 +265,7 @@
   }
 }
 
-/* Added bounce-in animation for success messages */
+
 @keyframes bounceIn {
   0% {
     opacity: 0;
@@ -302,12 +302,12 @@
   animation: pulseGlow 2s ease-in-out infinite;
 }
 
-/* Added bounce-in class for success messages */
+
 .animate-bounce-in {
   animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-/* Celebration confetti - shooting from left and right edges */
+
 @keyframes confetti-left {
   from {
     transform: translateX(0) translateY(0) rotate(0deg);

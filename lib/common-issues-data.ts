@@ -148,9 +148,7 @@ const initializeIssues = () => {
     } catch (e) {
       console.error("Error parsing stored common issues:", e)
     }
-  }
-
-  // Use default issues if no localStorage data
+  }
   commonIssuesList = DEFAULT_ISSUES
   saveIssues()
 }

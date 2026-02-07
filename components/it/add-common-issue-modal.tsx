@@ -99,7 +99,7 @@ export default function AddCommonIssueModal({ isOpen, onClose, onAdd }: AddCommo
         )}
 
         <div className="flex flex-col h-[90vh]">
-          {/* Header */}
+          {}
           <div className="p-10 border-b border-zinc-800/50 bg-zinc-900/20">
             <div className="flex items-center gap-6">
               <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20">
@@ -113,7 +113,7 @@ export default function AddCommonIssueModal({ isOpen, onClose, onAdd }: AddCommo
           </div>
 
           <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-10 space-y-12 custom-scrollbar">
-            {/* Sector 1: Signature Definition */}
+            {}
             <div className="space-y-8">
               <HeaderSection icon={Terminal} title="Operational Signature" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -142,7 +142,7 @@ export default function AddCommonIssueModal({ isOpen, onClose, onAdd }: AddCommo
               </div>
             </div>
 
-            {/* Sector 2: Restoration Steps */}
+            {}
             <div className="space-y-8">
               <div className="flex items-center justify-between">
                 <HeaderSection icon={Wrench} title="Restoration Sequence" />

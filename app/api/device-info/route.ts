@@ -4,10 +4,7 @@ import os from "os";
 export async function GET() {
     try {
         const interfaces = os.networkInterfaces();
-        let macAddress = "Not found";
-
-        // Most users will be on Wi-Fi or Ethernet
-        // We look for the first non-internal interface with a MAC
+        let macAddress = "Not found";
         for (const name of Object.keys(interfaces)) {
             const networkInterface = interfaces[name];
             if (networkInterface) {

@@ -62,8 +62,6 @@ async function GET() {
     try {
         const interfaces = __TURBOPACK__imported__module__$5b$externals$5d2f$os__$5b$external$5d$__$28$os$2c$__cjs$29$__["default"].networkInterfaces();
         let macAddress = "Not found";
-        // Most users will be on Wi-Fi or Ethernet
-        // We look for the first non-internal interface with a MAC
         for (const name of Object.keys(interfaces)){
             const networkInterface = interfaces[name];
             if (networkInterface) {

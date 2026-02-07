@@ -42,8 +42,7 @@ function StatCard({ title, value, icon: Icon, description, color }: StatCardProp
     )
 }
 
-export default function StudentOverview() {
-    // In a real app, we'd filter by the current logged-in student's ID
+export default function StudentOverview() {
     const tickets = useMemo(() => getTickets(), [])
 
     const stats = useMemo(() => {
@@ -101,7 +100,7 @@ export default function StudentOverview() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Issue Distribution vs / Analysis */}
+                {}
                 <Card className="lg:col-span-2 border-2 rounded-[2rem] overflow-hidden">
                     <CardHeader className="p-8 border-b">
                         <div className="flex items-center justify-between">
@@ -180,7 +179,7 @@ export default function StudentOverview() {
                     </CardContent>
                 </Card>
 
-                {/* Quick Actions / Activity Feed */}
+                {}
                 <Card className="border-2 rounded-[2rem] overflow-hidden">
                     <CardHeader className="p-8 border-b">
                         <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">

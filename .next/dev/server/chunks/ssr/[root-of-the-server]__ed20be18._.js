@@ -72,7 +72,6 @@ function Fireworks() {
         if ("TURBOPACK compile-time truthy", 1) return;
         //TURBOPACK unreachable
         ;
-        // --- Configuration ---
         const IS_MOBILE = undefined;
         const IS_DESKTOP = undefined;
         const IS_HIGH_END_DEVICE = undefined;
@@ -85,24 +84,19 @@ function Fireworks() {
         const PI_2 = undefined;
         const PI_HALF = undefined;
         let Stage;
-        // --- State & Globals ---
         let width;
         let height;
         let stageW;
         let stageH;
-        // Create canvases
         const trailsCanvas = undefined;
         const mainCanvas = undefined;
-        // Styles for canvases
         const setCanvasStyle = undefined;
         const trailsStage = undefined;
         const mainStage = undefined;
-        // Shell Types
         const crysanthemumShell = undefined;
         const palmShell = undefined;
         const ringShell = undefined;
         const shellTypes = undefined;
-        // Helpers
         function randomColorSimple() {
             return Object.values(COLOR)[Math.floor(Math.random() * Object.keys(COLOR).length)];
         }
@@ -138,7 +132,6 @@ function Fireworks() {
         let Shell;
         const Star = undefined;
         const Spark = undefined;
-        // Helper Functions
         function createParticleArc(start, arcLength, count, randomness, particleFactory) {
             const angleDelta = arcLength / count;
             const end = start + arcLength - angleDelta * 0.5;
@@ -171,7 +164,6 @@ function Fireworks() {
                 }
             }
         }
-        // --- Main Loop ---
         let currentFrame;
         let lastTime;
         function update(time) {
@@ -187,7 +179,6 @@ function Fireworks() {
             const starDragHeavy = 1 - (1 - Star.airDragHeavy) * speed;
             const sparkDrag = 1 - (1 - Spark.airDrag) * speed;
             const gAcc = timeStep / 1000 * GRAVITY;
-            // Update Stars
             Object.keys(Star.active).forEach((color)=>{
                 const stars = Star.active[color];
                 for(let i = stars.length - 1; i >= 0; i--){
@@ -223,7 +214,6 @@ function Fireworks() {
                     }
                 }
             });
-            // Update Sparks
             Object.keys(Spark.active).forEach((color)=>{
                 const sparks = Spark.active[color];
                 for(let i = sparks.length - 1; i >= 0; i--){
@@ -294,43 +284,35 @@ function Fireworks() {
             trailsCtx.setTransform(1, 0, 0, 1, 0, 0);
             mainCtx.setTransform(1, 0, 0, 1, 0, 0);
         }
-        // Launch Logic
         function launchShell(x, y) {
             const shell = new Shell(crysanthemumShell(1.2));
             shell.launch(x, y);
         }
-        // Converging Sequence Logic
         let sequenceStep;
         let autoLaunchTimer;
         function startConvergingSequence() {
             const runSequence = ()=>{
                 if (sequenceStep === 0) {
-                    // Far sides
                     launchShell(0, 0.5);
                     launchShell(1, 0.5);
                     autoLaunchTimer = setTimeout(runSequence, 800);
                 } else if (sequenceStep === 1) {
-                    // Mid-way
                     launchShell(0.25, 0.6);
                     launchShell(0.75, 0.6);
                     autoLaunchTimer = setTimeout(runSequence, 800);
                 } else if (sequenceStep === 2) {
-                    // Inner
                     launchShell(0.4, 0.7);
                     launchShell(0.6, 0.7);
                     autoLaunchTimer = setTimeout(runSequence, 800);
                 } else if (sequenceStep === 3) {
-                    // Center Finale
-                    const shell = new Shell(crysanthemumShell(2)) // Bigger shell
-                    ;
-                    shell.launch(0.5, 0.9); // Higher
+                    const shell = new Shell(crysanthemumShell(2));
+                    shell.launch(0.5, 0.9);
                     autoLaunchTimer = setTimeout(runSequence, 1500);
                 }
                 sequenceStep = (sequenceStep + 1) % 4;
             };
             runSequence();
         }
-        // Screen resize
         const handleResize = undefined;
     }, [
         isActive

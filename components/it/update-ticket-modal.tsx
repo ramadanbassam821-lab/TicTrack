@@ -128,7 +128,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl bg-[#09090b] border-2 border-zinc-800 rounded-[3rem] p-0 overflow-hidden shadow-2xl">
         <div className="flex flex-col h-[90vh]">
-          {/* Custom Header */}
+          {}
           <div className="p-10 border-b border-zinc-800/50 bg-zinc-900/20">
             <div className="flex items-center gap-6">
               <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20">
@@ -142,7 +142,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
           </div>
 
           <div className="flex-1 overflow-y-auto p-10 space-y-12 custom-scrollbar">
-            {/* Sector 1: Core Logistics */}
+            {}
             <div className="space-y-6">
               <HeaderSection icon={ShieldAlert} title="Status & Priority Control" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -186,7 +186,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
               </div>
             </div>
 
-            {/* Sector 2: Restoration Metrics */}
+            {}
             <div className="space-y-6">
               <HeaderSection icon={Settings} title="Restoration Logistics" />
               <div className="space-y-3">
@@ -200,7 +200,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
               </div>
             </div>
 
-            {/* Sector 3: Communication Hub */}
+            {}
             <div className="space-y-6">
               <HeaderSection icon={MessageSquare} title="Incident Reporting" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -225,7 +225,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
               </div>
             </div>
 
-            {/* Sector 4: Data Extraction Upload */}
+            {}
             <div className="space-y-6">
               <HeaderSection icon={Upload} title="Data Extraction Logs (CSV Only)" />
               <div
@@ -281,7 +281,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
               </div>
             </div>
 
-            {/* Sector 5: External Operations */}
+            {}
             <div className="space-y-6">
               <HeaderSection icon={Globe} title="External Outsource Control" />
               <div className="bg-zinc-900 border-2 border-zinc-800 rounded-[2.5rem] p-8 space-y-8">

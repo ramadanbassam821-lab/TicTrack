@@ -83,11 +83,11 @@ export default function ITFilterPanel({
 
     return (
         <div className="bg-zinc-900/40 backdrop-blur-xl border-2 border-zinc-800/50 rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden group">
-            {/* Background decoration */}
+            {}
             <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 group-hover:bg-red-600/10 transition-colors duration-700 pointer-events-none" />
 
             <div className="space-y-8 relative z-10">
-                {/* Search Bar - Full Width */}
+                {}
                 <div className="w-full space-y-3">
                     <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                         <Search className="w-3 h-3 text-red-500" />
@@ -104,10 +104,10 @@ export default function ITFilterPanel({
                     </div>
                 </div>
 
-                {/* Filter Grid */}
+                {}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
 
-                    {/* Priority Filter */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <AlertCircle className="w-3 h-3 text-red-500" />
@@ -127,7 +127,7 @@ export default function ITFilterPanel({
                         </Select>
                     </div>
 
-                    {/* Category Filter */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <Laptop className="w-3 h-3 text-red-500" />
@@ -145,7 +145,7 @@ export default function ITFilterPanel({
                         </Select>
                     </div>
 
-                    {/* Grade Filter */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <GraduationCap className="w-3 h-3 text-red-500" />
@@ -164,7 +164,7 @@ export default function ITFilterPanel({
                         </Select>
                     </div>
 
-                    {/* Department Filter */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <Hash className="w-3 h-3 text-red-500" />
@@ -182,7 +182,7 @@ export default function ITFilterPanel({
                         </Select>
                     </div>
 
-                    {/* Tag Filter - Searchable Combobox */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <Tag className="w-3 h-3 text-red-500" />
@@ -249,7 +249,7 @@ export default function ITFilterPanel({
                         </Popover>
                     </div>
 
-                    {/* Date Range Picker */}
+                    {}
                     <div className="space-y-3">
                         <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
                             <CalendarIcon className="w-3 h-3 text-red-500" />
@@ -293,7 +293,7 @@ export default function ITFilterPanel({
                         </Popover>
                     </div>
 
-                    {/* Reset Button */}
+                    {}
                     <div className="flex flex-col justify-end">
                         <Button
                             variant="outline"

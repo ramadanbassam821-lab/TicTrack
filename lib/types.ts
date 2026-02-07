@@ -30,8 +30,7 @@ export interface Ticket {
   estimatedRepairTime?: string
   priority?: Priority
   notes?: string
-  internalNotes?: string
-  // External Repair & Approval
+  internalNotes?: string
   isExternal: boolean
   externalRepairCompany?: string
   externalTrackingNumber?: string

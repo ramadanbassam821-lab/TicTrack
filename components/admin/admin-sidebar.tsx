@@ -39,7 +39,7 @@ export function AdminSidebar() {
 
     return (
         <aside className="fixed left-0 top-0 bottom-0 w-80 bg-[#09090b] border-r border-zinc-800 z-50 flex flex-col">
-            {/* Header */}
+            {}
             <div className="h-24 flex items-center px-8 border-b border-zinc-800">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg shadow-red-600/20 overflow-hidden">
@@ -52,7 +52,7 @@ export function AdminSidebar() {
                 </div>
             </div>
 
-            {/* Navigation */}
+            {}
             <nav className="flex-1 px-4 py-8 space-y-2">
                 {sidebarItems.map((item) => {
                     const isActive = pathname === item.href
@@ -83,7 +83,7 @@ export function AdminSidebar() {
                 })}
             </nav>
 
-            {/* Footer */}
+            {}
             <div className="p-4 border-t border-zinc-800">
                 <Button
                     variant="ghost"

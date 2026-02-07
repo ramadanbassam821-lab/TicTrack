@@ -9,9 +9,7 @@ export default function Fireworks() {
     const isActive = useFireworksStore((state) => state.isActive)
 
     useEffect(() => {
-        if (typeof window === 'undefined' || !isActive) return
-
-        // --- Configuration ---
+        if (typeof window === 'undefined' || !isActive) return
         const IS_MOBILE = window.innerWidth <= 640
         const IS_DESKTOP = window.innerWidth > 800
         const IS_HIGH_END_DEVICE = (() => {
@@ -38,9 +36,7 @@ export default function Fireworks() {
 
         const INVISIBLE = '_INVISIBLE_'
         const PI_2 = Math.PI * 2
-        const PI_HALF = Math.PI * 0.5
-
-        // Stage Class
+        const PI_HALF = Math.PI * 0.5
         class Stage {
             canvas: HTMLCanvasElement
             ctx: CanvasRenderingContext2D
@@ -64,42 +60,31 @@ export default function Fireworks() {
                 this.canvas.style.height = this.height + 'px'
                 this.ctx.scale(this.dpr, this.dpr)
             }
-        }
-
-        // --- State & Globals ---
+        }
         let width = window.innerWidth
         let height = window.innerHeight
         let stageW = width
-        let stageH = height
-
-        // Create canvases
+        let stageH = height
         const trailsCanvas = document.createElement('canvas')
-        const mainCanvas = document.createElement('canvas')
-
-        // Add to container
+        const mainCanvas = document.createElement('canvas')
         if (canvasContainerRef.current) {
             canvasContainerRef.current.innerHTML = ''
             canvasContainerRef.current.appendChild(trailsCanvas)
             canvasContainerRef.current.appendChild(mainCanvas)
-        }
-
-        // Styles for canvases
+        }
         const setCanvasStyle = (c: HTMLCanvasElement) => {
             c.style.position = 'absolute'
             c.style.left = '0'
             c.style.top = '0'
             c.style.width = '100%'
-            c.style.height = '100%'
-            // mix-blend-mode: lighten handled in render
+            c.style.height = '100%'
         }
         setCanvasStyle(trailsCanvas)
         setCanvasStyle(mainCanvas)
 
 
         const trailsStage = new Stage(trailsCanvas)
-        const mainStage = new Stage(mainCanvas)
-
-        // Shell Types
+        const mainStage = new Stage(mainCanvas)
         const crysanthemumShell = (size = 1) => {
             const glitter = Math.random() < 0.25
             const singleColor = Math.random() < 0.72
@@ -159,9 +144,7 @@ export default function Fireworks() {
             'Crysanthemum': crysanthemumShell,
             'Palm': palmShell,
             'Ring': ringShell,
-        }
-
-        // Helpers
+        }
         function randomColorSimple() {
             return Object.values(COLOR)[Math.floor(Math.random() * Object.keys(COLOR).length)]
         }
@@ -198,10 +181,7 @@ export default function Fireworks() {
 
         function makePistilColor(shellColor: string) {
             return (shellColor === COLOR.White || shellColor === COLOR.Gold) ? randomColor({ notColor: shellColor }) : whiteOrGold()
-        }
-
-
-        // Classes
+        }
 
         class Shell {
             shellSize!: number
@@ -441,9 +421,7 @@ export default function Fireworks() {
             returnInstance(instance: any) {
                 this._pool.push(instance)
             }
-        }
-
-        // Helper Functions
+        }
         function createParticleArc(start: number, arcLength: number, count: number, randomness: number, particleFactory: (angle: number) => void) {
             const angleDelta = arcLength / count
             const end = start + arcLength - (angleDelta * 0.5)
@@ -480,9 +458,7 @@ export default function Fireworks() {
                     particleFactory(angle, ringSize)
                 }
             }
-        }
-
-        // --- Main Loop ---
+        }
         let currentFrame = 0
         let lastTime = 0
 
@@ -501,9 +477,7 @@ export default function Fireworks() {
             const starDrag = 1 - (1 - Star.airDrag) * speed
             const starDragHeavy = 1 - (1 - Star.airDragHeavy) * speed
             const sparkDrag = 1 - (1 - Spark.airDrag) * speed
-            const gAcc = timeStep / 1000 * GRAVITY
-
-            // Update Stars
+            const gAcc = timeStep / 1000 * GRAVITY
             Object.keys(Star.active).forEach(color => {
                 const stars = Star.active[color]
                 for (let i = stars.length - 1; i >= 0; i--) {
@@ -547,9 +521,7 @@ export default function Fireworks() {
                         }
                     }
                 }
-            })
-
-            // Update Sparks
+            })
             Object.keys(Spark.active).forEach(color => {
                 const sparks = Spark.active[color]
                 for (let i = sparks.length - 1; i >= 0; i--) {
@@ -629,39 +601,31 @@ export default function Fireworks() {
 
             trailsCtx.setTransform(1, 0, 0, 1, 0, 0)
             mainCtx.setTransform(1, 0, 0, 1, 0, 0)
-        }
-
-        // Launch Logic
+        }
         function launchShell(x: number, y: number) {
             const shell = new Shell(crysanthemumShell(1.2))
             shell.launch(x, y)
-        }
-
-        // Converging Sequence Logic
+        }
         let sequenceStep = 0
         let autoLaunchTimer: any
 
         function startConvergingSequence() {
             const runSequence = () => {
-                if (sequenceStep === 0) {
-                    // Far sides
+                if (sequenceStep === 0) {
                     launchShell(0, 0.5)
                     launchShell(1, 0.5)
                     autoLaunchTimer = setTimeout(runSequence, 800)
-                } else if (sequenceStep === 1) {
-                    // Mid-way
+                } else if (sequenceStep === 1) {
                     launchShell(0.25, 0.6)
                     launchShell(0.75, 0.6)
                     autoLaunchTimer = setTimeout(runSequence, 800)
-                } else if (sequenceStep === 2) {
-                    // Inner
+                } else if (sequenceStep === 2) {
                     launchShell(0.4, 0.7)
                     launchShell(0.6, 0.7)
                     autoLaunchTimer = setTimeout(runSequence, 800)
-                } else if (sequenceStep === 3) {
-                    // Center Finale
-                    const shell = new Shell(crysanthemumShell(2)) // Bigger shell
-                    shell.launch(0.5, 0.9) // Higher
+                } else if (sequenceStep === 3) {
+                    const shell = new Shell(crysanthemumShell(2)) 
+                    shell.launch(0.5, 0.9) 
                     autoLaunchTimer = setTimeout(runSequence, 1500)
                 }
 
@@ -671,9 +635,7 @@ export default function Fireworks() {
         }
 
         requestAnimationFrame(update)
-        startConvergingSequence()
-
-        // Screen resize
+        startConvergingSequence()
         const handleResize = () => {
             width = window.innerWidth
             height = window.innerHeight

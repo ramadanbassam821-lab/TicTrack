@@ -2,9 +2,7 @@ import type { Ticket } from "./types"
 import { showNotification } from "./notification"
 
 let mockTickets: Ticket[] = []
-let globalTags: string[] = []
-
-// Use stable timestamps to avoid SSR/CSR hydration mismatches.
+let globalTags: string[] = []
 const DEFAULT_CREATED_AT = new Date("2024-11-14T00:00:00Z")
 const ONE_HOUR_MS = 60 * 60 * 1000
 const ONE_DAY_MS = 24 * 60 * 60 * 1000
@@ -25,9 +23,7 @@ const DEFAULT_TAGS = [
 const initializeData = () => {
   if (typeof window === "undefined") {
     return
-  }
-
-  // Initialize Tickets
+  }
   const storedTickets = localStorage.getItem("tickets")
   if (storedTickets) {
     try {
@@ -40,8 +36,7 @@ const initializeData = () => {
     } catch (e) {
       console.error("Error parsing stored tickets:", e)
     }
-  } else {
-    // Default mock data only if no localStorage
+  } else {
     mockTickets = [
       {
         id: "TKT-001",
@@ -110,9 +105,7 @@ const initializeData = () => {
     saveTickets()
   }
 
-  mockTickets.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-
-  // Initialize Tags
+  mockTickets.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   const storedTags = localStorage.getItem("globalTags")
   if (storedTags) {
     try {
@@ -162,24 +155,17 @@ export function updateTicket(id: string, updates: Partial<Ticket>): Ticket | und
   const index = mockTickets.findIndex((ticket) => ticket.id === id)
   if (index === -1) return undefined
 
-  let finalUpdates = { ...updates }
-
-  // Status Change Logic
-  if (updates.status === "waiting-external") {
-    // If moving to waiting-external, ensure we have an approval status
+  let finalUpdates = { ...updates }
+  if (updates.status === "waiting-external") {
     if (!mockTickets[index].approvalStatus && !finalUpdates.approvalStatus) {
       finalUpdates.approvalStatus = "pending"
-    }
-
-    // Auto-generate Unique Tracking Number if missing
+    }
     if (!mockTickets[index].externalTrackingNumber && !finalUpdates.externalTrackingNumber) {
       const timestamp = Date.now().toString(36).toUpperCase().slice(-4)
       const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0')
       finalUpdates.externalTrackingNumber = `EXT-${timestamp}${random}`
     }
-  }
-
-  // Handle Reopened Status
+  }
   if (updates.status === "reopened") {
     finalUpdates.reopenedAt = new Date()
   }

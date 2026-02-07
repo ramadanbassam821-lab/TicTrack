@@ -19,9 +19,7 @@ import {
   Archive
 } from "lucide-react"
 import Link from "next/link"
-import { cn } from "@/lib/utils"
-
-// Workflow stages for the tracker (5 stages)
+import { cn } from "@/lib/utils"
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
   { status: "reopened", label: "Reopened", icon: RotateCcw },
@@ -29,9 +27,7 @@ const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "waiting-external", label: "Waiting External", icon: Clock },
   { status: "resolved", label: "Resolved", icon: CheckCircle2 },
   { status: "closed", label: "Closed", icon: Archive },
-]
-
-// Simple icon placeholders - icons are now in the workflow modal
+]
 const StatusIcon = AlertCircle
 const AssignedIcon = User
 const ProgressIcon = Monitor
@@ -97,9 +93,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
   }
 
   const status = statusConfig[ticket.status] || statusConfig.open
-  const priority = (ticket.priority && priorityConfig[ticket.priority]) || priorityConfig.medium
-
-  // Get current stage index
+  const priority = (ticket.priority && priorityConfig[ticket.priority]) || priorityConfig.medium
   const currentStageIndex = workflowStages.findIndex(stage => stage.status === ticket.status)
 
   return (
@@ -115,9 +109,9 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
         <CardHeader className="p-6 pb-5" onClick={() => setExpanded(!expanded)}>
           <div className="flex items-start justify-between gap-4">
 
-            {/* Left: Main Info */}
+            {}
             <div className="flex-1 space-y-3">
-              {/* ID & Status Badges */}
+              {}
               <div className="flex items-center gap-2 flex-wrap">
                 {isLatePickup && (
                   <Badge className="px-3 py-1 bg-amber-600 text-white rounded-lg font-bold text-[10px] tracking-wide animate-pulse">
@@ -137,12 +131,12 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                 )}
               </div>
 
-              {/* Student Name - HERO */}
+              {}
               <h3 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-none group-hover:text-red-500 transition-colors">
                 {ticket.studentName}
               </h3>
 
-              {/* Student Details */}
+              {}
               <div className="flex items-center gap-3 text-zinc-500 text-xs font-medium">
                 <div className="flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
@@ -153,7 +147,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </div>
             </div>
 
-            {/* Right: Priority & Expand */}
+            {}
             <div className="flex items-center gap-3">
               <div className={cn(
                 "hidden md:flex flex-col items-end px-4 py-2 border-2 rounded-xl",
@@ -173,11 +167,11 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
           </div>
         </CardHeader>
 
-        {/* Expanded Content */}
+        {}
         {expanded && (
           <CardContent className="px-6 pb-6 space-y-6 animate-in fade-in slide-in-from-top-2 duration-500">
 
-            {/* Quick Info Grid */}
+            {}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <InfoBox icon={GraduationCap} label="Grade" value={ticket.year} />
               <InfoBox icon={Monitor} label="Device" value={ticket.deviceType} />
@@ -185,7 +179,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               <InfoBox icon={Clock} label="Created" value={new Date(ticket.createdAt).toLocaleDateString()} />
             </div>
 
-            {/* Issue Description */}
+            {}
             <div className="bg-black/40 border border-zinc-800/50 rounded-2xl p-5">
               <div className="flex items-center gap-2 mb-3">
                 <AlertCircle className="w-4 h-4 text-red-500" />
@@ -194,7 +188,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               <p className="text-white text-sm leading-relaxed">{ticket.issueDescription}</p>
             </div>
 
-            {/* Tags */}
+            {}
             {ticket.tags && ticket.tags.length > 0 && (
               <div className="flex items-center gap-2 flex-wrap">
                 <Tag className="w-4 h-4 text-zinc-600" />
@@ -206,7 +200,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </div>
             )}
 
-            {/* Action Buttons */}
+            {}
             <div className="grid grid-cols-2 gap-3 pt-2">
               {ticket.reportFile && (
                 <Button
@@ -229,7 +223,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </Link>
             </div>
 
-            {/* WORKFLOW STATUS TRACKER */}
+            {}
             <div className="bg-gradient-to-br from-zinc-900/60 to-black/60 border border-zinc-800/50 rounded-2xl p-6 mt-4">
               <div className="flex items-center gap-2 mb-6">
                 <Monitor className="w-4 h-4 text-red-500" />
@@ -237,14 +231,14 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </div>
 
               <div className="relative">
-                {/* Progress Line */}
+                {}
                 <div className="absolute top-5 left-0 right-0 h-0.5 bg-zinc-800" />
                 <div
                   className="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000 ease-out"
                   style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
                 />
 
-                {/* Stages */}
+                {}
                 <div className="relative flex justify-between">
                   {workflowStages.map((stage, index) => {
                     const isActive = index === currentStageIndex
@@ -253,7 +247,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
 
                     return (
                       <div key={stage.status} className="flex flex-col items-center gap-3 relative">
-                        {/* Stage Dot/Icon */}
+                        {}
                         <div className={cn(
                           "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 relative z-10",
                           isActive && "bg-red-600 text-white shadow-lg shadow-red-600/50 animate-pulse scale-110",
@@ -267,7 +261,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                           )}
                         </div>
 
-                        {/* Stage Label */}
+                        {}
                         <span className={cn(
                           "text-[10px] font-bold uppercase tracking-wide text-center whitespace-nowrap transition-colors",
                           isActive && "text-red-500",
@@ -290,9 +284,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
 
     </>
   )
-}
-
-// Helper component for info boxes
+}
 function InfoBox({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
     <div className="bg-zinc-800/30 border border-zinc-800/50 rounded-xl p-3">
