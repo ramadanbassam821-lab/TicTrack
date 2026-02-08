@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button"
 import { Plus, Bell, Command, Search, ShieldAlert } from "lucide-react"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
 import DashboardOverview from "@/components/it/dashboard-overview"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets, generateRandomTickets } from "@/lib/ticket-data"
 import type { Ticket } from "@/lib/types"
 import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
 import AddCommonIssueModal from "@/components/it/add-common-issue-modal"
 import ITSidebar from "@/components/it/it-sidebar"
 import ITFilterPanel from "@/components/it/it-filter-panel"
+import { RefreshCcw } from "lucide-react"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -242,6 +243,19 @@ export default function ITDashboard() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => {
+                generateRandomTickets(20)
+                handleTicketUpdate()
+              }}
+              className="h-12 px-6 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all gap-3"
+            >
+              <RefreshCcw className="w-5 h-5" />
+              Simulate Traffic
+            </Button>
+
             <Button
               variant="outline"
               size="lg"

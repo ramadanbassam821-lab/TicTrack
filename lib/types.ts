@@ -19,6 +19,7 @@ export interface Ticket {
   deviceType: DeviceType
   deviceIpAddress?: string
   deviceMacAddress: string
+  hostName?: string
   issueDescription: string
   issueType: IssueType
   issueCategory: IssueCategory
@@ -30,7 +31,8 @@ export interface Ticket {
   estimatedRepairTime?: string
   priority?: Priority
   notes?: string
-  internalNotes?: string
+  internalNotes?: string
+
   isExternal: boolean
   externalRepairCompany?: string
   externalTrackingNumber?: string

@@ -1,6 +1,6 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/device-info/route.js")
-R.c("server/chunks/dbdbd_next_b734c36c._.js")
-R.c("server/chunks/[root-of-the-server]__099f38ce._.js")
-R.c("server/chunks/43760__next-internal_server_app_api_device-info_route_actions_0645c178.js")
-R.m("[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/app/api/device-info/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
-module.exports=R.m("[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/app/api/device-info/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports
+R.c("server/chunks/node_modules_next_8e6c9317._.js")
+R.c("server/chunks/[root-of-the-server]__ee325674._.js")
+R.c("server/chunks/_next-internal_server_app_api_device-info_route_actions_ac927621.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/device-info/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/device-info/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

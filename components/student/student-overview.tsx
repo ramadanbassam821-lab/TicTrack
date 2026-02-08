@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
     TicketIcon,
@@ -42,8 +42,19 @@ function StatCard({ title, value, icon: Icon, description, color }: StatCardProp
     )
 }
 
-export default function StudentOverview() {
-    const tickets = useMemo(() => getTickets(), [])
+export default function StudentOverview() {
+    const [tickets, setTickets] = useState<Ticket[]>([])
+
+    useEffect(() => {
+        setTickets(getTickets())
+
+        const handleStorage = () => {
+            setTickets(getTickets())
+        }
+
+        window.addEventListener("storage", handleStorage)
+        return () => window.removeEventListener("storage", handleStorage)
+    }, [])
 
     const stats = useMemo(() => {
         const total = tickets.length
@@ -100,7 +111,7 @@ export default function StudentOverview() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {}
+                { }
                 <Card className="lg:col-span-2 border-2 rounded-[2rem] overflow-hidden">
                     <CardHeader className="p-8 border-b">
                         <div className="flex items-center justify-between">
@@ -179,7 +190,7 @@ export default function StudentOverview() {
                     </CardContent>
                 </Card>
 
-                {}
+                { }
                 <Card className="border-2 rounded-[2rem] overflow-hidden">
                     <CardHeader className="p-8 border-b">
                         <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">

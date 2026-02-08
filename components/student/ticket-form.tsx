@@ -45,6 +45,7 @@ const ticketSchema = z.object({
   priority: z.enum(["low", "medium", "high", "critical"]),
   issueCategory: z.string().min(1, "Please select an issue category"),
   issueDescription: z.string().min(10, "Please provide more details about the issue"),
+  hostName: z.string().optional(),
   tags: z.array(z.string()),
 })
 
@@ -57,6 +58,7 @@ const defaultValues: Partial<TicketValues> = {
   priority: "low",
   issueCategory: "software",
   deviceMacAddress: "",
+  hostName: "",
   tags: [],
 }
 
@@ -220,13 +222,18 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
       const response = await fetch("/api/device-info");
       const data = await response.json();
 
-      if (data.macAddress && data.macAddress !== "Not found") {
+      if (data.macAddress) {
         setValue("deviceMacAddress", data.macAddress, { shouldValidate: true });
-      } else {
-        alert("Could not detect MAC address automatically. Please enter it manually or click 'How to find' for instructions.");
+      }
+      if (data.hostName) {
+        setValue("hostName", data.hostName, { shouldValidate: true });
+      }
+
+      if (!data.macAddress && !data.hostName) {
+        alert("Could not detect device info automatically.");
       }
     } catch (e) {
-      console.error("Failed to fetch MAC info", e);
+      console.error("Failed to fetch device info", e);
       alert("An error occurred while fetching device info.");
     } finally {
       setIsFetchingInfo(false);
@@ -331,6 +338,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           instructorName: data.instructorName,
           deviceType: data.deviceType as any,
           deviceMacAddress: data.deviceMacAddress,
+          hostName: data.hostName,
           issueDescription: data.issueDescription,
           issueType: data.issueCategory as any,
           issueCategory: data.issueCategory as any,
@@ -351,6 +359,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           instructorName: data.instructorName,
           deviceType: data.deviceType as any,
           deviceMacAddress: data.deviceMacAddress,
+          hostName: data.hostName,
           issueDescription: data.issueDescription,
           issueType: data.issueCategory as any,
           issueCategory: data.issueCategory as any,
@@ -740,6 +749,30 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                             <Shield className="w-4 h-4 text-green-500" /> Standard IT protocol for hardware audit and precise remote support.
                           </FormDescription>
                           <FormMessage className="font-bold" />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <div className="pt-6 border-t border-border/50">
+                    <FormField
+                      control={form.control}
+                      name="hostName"
+                      render={({ field }) => (
+                        <FormItem className="space-y-4">
+                          <FormLabel className="text-lg font-black tracking-tight">Host Name</FormLabel>
+                          <FormControl>
+                            <Input
+                              {...field}
+                              readOnly
+                              placeholder="Not fetched yet"
+                              className="h-16 text-2xl font-black rounded-2xl bg-muted/40 border-2"
+                            />
+                          </FormControl>
+                          <FormDescription className="text-sm font-bold text-muted-foreground italic">
+                            Automatically detected computer name.
+                          </FormDescription>
+                          <FormMessage />
                         </FormItem>
                       )}
                     />
