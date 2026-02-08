@@ -1,106 +1,210 @@
-[00:00:02.207] Server  LOG      ✓ Ready in 1411ms
-[00:00:05.911] Server  LOG      ○ Compiling / ...
-[00:00:13.114] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:15.064] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770581643180}
-[00:03:07.764] Server  LOG      ✓ Compiled in 545ms
-[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:449:9
+[00:00:01.987] Server  LOG      ✓ Ready in 1315ms
+[00:00:09.892] Server  LOG      ○ Compiling / ...
+[00:00:13.448] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:14.905] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:14.905] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:14.905] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770582499128}
+[00:00:56.371] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
 Parsing ecmascript source code failed
-  447 |                   </div>
-  448 |                 </div>
-> 449 |         </>
-      |         ^
-  450 |       )}
-  451 |         </div>
-  452 |       )
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
 
-Expression expected
+Expected '</', got 'jsx text (
 
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+            )'
 
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:442:15
+
+[00:00:56.505] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
 Parsing ecmascript source code failed
-  440 |                   </Card>
-  441 |                   )
-> 442 |             })}
-      |               ^
-  443 |
-  444 |                   {/* Infinite Scroll Loading & Sentinel */}
-  445 |                   <div id="scroll-sentinel" className="h-20 flex items-center justify-center w-full">
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
 
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+Expected '</', got 'jsx text (
 
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:449:10
+            )'
+[00:00:57.367] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
 Parsing ecmascript source code failed
-  447 |                   </div>
-  448 |                 </div>
-> 449 |         </>
-      |          ^^
-  450 |       )}
-  451 |         </div>
-  452 |       )
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
 
-Unterminated regexp literal
+Expected '</', got 'jsx text (
 
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+            )'
+[00:00:57.367] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
 
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-[00:04:34.851] Server  LOG      ✓ Compiled in 656ms
+Expected '</', got 'jsx text (
+
+            )'
+[00:00:57.935] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
+
+Expected '</', got 'jsx text (
+
+            )'
+[00:00:57.978] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
+
+Expected '</', got 'jsx text (
+
+            )'
+
+
+[00:00:58.329] Browser ERROR   uncaughtError: Error: ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
+
+Expected '</', got 'jsx text (
+
+            )'
+
+
+[00:00:58.702] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
+
+Expected '</', got 'jsx text (
+
+            )'
+[00:00:58.702] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/page.tsx:266:22
+Parsing ecmascript source code failed
+  264 |
+  265 |               Log Manual Issue
+> 266 |             </Button>
+      |                      ^
+> 267 |
+      | ^
+> 268 |             <Button
+      | ^^^^^^^^^^^^^
+  269 |               variant="outline"
+  270 |               size="lg"
+  271 |               onClick={() => setShowExportModal(true)}
+
+Expected '</', got 'jsx text (
+
+            )'
+[00:01:25.665] Server  LOG      ✓ Compiled in 3s
+[00:01:27.015] Server  ERROR   C:\Users\hp\Downloads\ITSys\ITSystem\.next\dev\server\chunks\ssr\Downloads_ITSys_ITSystem_7dbb7430._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:27.018] Server  ERROR    ⨯ ReferenceError: ITFilterPanel is not defined
+[00:01:27.416] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:28.902] Browser ERROR   uncaughtError: ReferenceError: ITFilterPanel is not defined
+[00:01:38.376] Server  LOG      ✓ Compiled in 1101ms
+[00:01:38.555] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:01:39.828] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:41.905] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:01:41.905] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:01:41.905] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770582586035}
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:41.905] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:48.625] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:01:48.625] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.

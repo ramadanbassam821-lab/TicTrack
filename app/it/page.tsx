@@ -11,8 +11,9 @@ import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
 import AddCommonIssueModal from "@/components/it/add-common-issue-modal"
 import ITSidebar from "@/components/it/it-sidebar"
+import ExportTicketsModal from "@/components/it/export-tickets-modal"
 import ITFilterPanel from "@/components/it/it-filter-panel"
-import { RefreshCcw } from "lucide-react"
+import { RefreshCcw, Download } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
@@ -26,6 +27,7 @@ export default function ITDashboard() {
   const [showNotificationPrompt, setShowNotificationPrompt] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
   const [showAddIssueModal, setShowAddIssueModal] = useState(false)
+  const [showExportModal, setShowExportModal] = useState(false)
 
   const [searchQuery, setSearchQuery] = useState("")
   const [priorityFilter, setPriorityFilter] = useState("all")
@@ -38,6 +40,7 @@ export default function ITDashboard() {
     to: undefined,
   })
   const [groupBy, setGroupBy] = useState("none")
+  const [sortOrder, setSortOrder] = useState("newest")
 
   const notifiedTicketIds = useRef<Set<string>>(new Set())
 
@@ -172,8 +175,12 @@ export default function ITDashboard() {
       })
     }
 
-    return list
-  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange])
+    return list.sort((a, b) => {
+      const dateA = new Date(a.createdAt).getTime()
+      const dateB = new Date(b.createdAt).getTime()
+      return sortOrder === "newest" ? dateB - dateA : dateA - dateB
+    })
+  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange, sortOrder])
 
   const handleTicketUpdate = () => {
     setTickets(getTickets())
@@ -204,6 +211,7 @@ export default function ITDashboard() {
     setTagFilter("all")
     setDateRange({ from: undefined, to: undefined })
     setGroupBy("none")
+    setSortOrder("newest")
   }
 
   return (
@@ -265,6 +273,16 @@ export default function ITDashboard() {
               Log Manual Issue
             </Button>
 
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setShowExportModal(true)}
+              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-green-600 hover:border-green-600 hover:text-white transition-all gap-3"
+            >
+              <Download className="w-5 h-5" />
+              Export Data
+            </Button>
+
             {showNotificationPrompt && (
               <Button
                 variant="outline"
@@ -302,6 +320,8 @@ export default function ITDashboard() {
                 onReset={resetFilters}
                 groupBy={groupBy}
                 onGroupByChange={setGroupBy}
+                sortOrder={sortOrder}
+                onSortOrderChange={setSortOrder}
               />
             </div>
 
@@ -384,6 +404,12 @@ export default function ITDashboard() {
         onClose={() => setShowAddIssueModal(false)}
         onAdd={() => { }}
       />
-    </div>
+
+      <ExportTicketsModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        tickets={filteredTickets}
+      />
+    </div >
   )
 }

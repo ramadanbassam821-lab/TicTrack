@@ -8028,7 +8028,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSyst
 ;
 ;
 ;
-function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPriorityFilterChange, categoryFilter, onCategoryFilterChange, statusFilter, onStatusFilterChange, tagFilter, onTagFilterChange, dateRange, onDateRangeChange, allTags, onReset, filteredCount, totalCount, groupBy, onGroupByChange }) {
+function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPriorityFilterChange, categoryFilter, onCategoryFilterChange, statusFilter, onStatusFilterChange, tagFilter, onTagFilterChange, dateRange, onDateRangeChange, allTags, onReset, filteredCount, totalCount, groupBy, onGroupByChange, sortOrder, onSortOrderChange }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "relative mb-12 group",
         children: [
@@ -8036,7 +8036,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                 className: "absolute -inset-1 bg-gradient-to-r from-primary/20 via-primary/5 to-primary/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                lineNumber: 64,
+                lineNumber: 68,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8056,12 +8056,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                 className: "w-6 h-6 text-primary animate-pulse"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                lineNumber: 73,
+                                                lineNumber: 77,
                                                 columnNumber: 33
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 72,
+                                            lineNumber: 76,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -8071,13 +8071,13 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                             className: "h-16 pl-16 pr-8 bg-white/50 dark:bg-black/50 border-2 border-transparent focus:border-primary/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 shadow-inner"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 75,
+                                            lineNumber: 79,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 71,
+                                    lineNumber: 75,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -8089,20 +8089,20 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 88,
+                                            lineNumber: 92,
                                             columnNumber: 29
                                         }, this),
                                         "System Reset"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 83,
+                                    lineNumber: 87,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                            lineNumber: 70,
+                            lineNumber: 74,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8118,14 +8118,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 98,
+                                                    lineNumber: 102,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Priority"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 97,
+                                            lineNumber: 101,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -8138,12 +8138,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "ALL LEVELS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 102,
+                                                        lineNumber: 106,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 101,
+                                                    lineNumber: 105,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -8155,7 +8155,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "ALL LEVELS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 105,
+                                                            lineNumber: 109,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8168,19 +8168,19 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                         className: "w-2 h-2 rounded-full bg-red-600 animate-pulse"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                        lineNumber: 108,
+                                                                        lineNumber: 112,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "CRITICAL"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 107,
+                                                                lineNumber: 111,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 106,
+                                                            lineNumber: 110,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8193,19 +8193,19 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                         className: "w-2 h-2 rounded-full bg-orange-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                        lineNumber: 114,
+                                                                        lineNumber: 118,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "HIGH"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 113,
+                                                                lineNumber: 117,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 112,
+                                                            lineNumber: 116,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8218,19 +8218,19 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                         className: "w-2 h-2 rounded-full bg-amber-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                        lineNumber: 120,
+                                                                        lineNumber: 124,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "MEDIUM"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 119,
+                                                                lineNumber: 123,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 118,
+                                                            lineNumber: 122,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8243,37 +8243,37 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                         className: "w-2 h-2 rounded-full bg-emerald-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                        lineNumber: 126,
+                                                                        lineNumber: 130,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "LOW"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 125,
+                                                                lineNumber: 129,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 124,
+                                                            lineNumber: 128,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 104,
+                                                    lineNumber: 108,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 100,
+                                            lineNumber: 104,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 96,
+                                    lineNumber: 100,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8286,14 +8286,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 137,
+                                                    lineNumber: 141,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Category"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 136,
+                                            lineNumber: 140,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -8306,12 +8306,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "ALL SECTORS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 141,
+                                                        lineNumber: 145,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 140,
+                                                    lineNumber: 144,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -8322,7 +8322,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "ALL SECTORS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 144,
+                                                            lineNumber: 148,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8330,7 +8330,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "SOFTWARE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 145,
+                                                            lineNumber: 149,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8338,7 +8338,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "HARDWARE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 146,
+                                                            lineNumber: 150,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8346,7 +8346,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "NETWORK"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 147,
+                                                            lineNumber: 151,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8354,25 +8354,25 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "OTHER"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 148,
+                                                            lineNumber: 152,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 143,
+                                                    lineNumber: 147,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 139,
+                                            lineNumber: 143,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 135,
+                                    lineNumber: 139,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8385,14 +8385,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 156,
+                                                    lineNumber: 160,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Status"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 155,
+                                            lineNumber: 159,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -8405,12 +8405,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "ALL STATUS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 160,
+                                                        lineNumber: 164,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 159,
+                                                    lineNumber: 163,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -8421,7 +8421,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "ALL STATUS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 163,
+                                                            lineNumber: 167,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8429,7 +8429,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "OPEN"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 164,
+                                                            lineNumber: 168,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8437,7 +8437,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "UNDER REPAIR"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 165,
+                                                            lineNumber: 169,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8445,7 +8445,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "EXTERNAL LAB"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 166,
+                                                            lineNumber: 170,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8453,7 +8453,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "RESOLVED"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 167,
+                                                            lineNumber: 171,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8461,25 +8461,25 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "ARCHIVED"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 168,
+                                                            lineNumber: 172,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 162,
+                                                    lineNumber: 166,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 158,
+                                            lineNumber: 162,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 154,
+                                    lineNumber: 158,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8492,14 +8492,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 176,
+                                                    lineNumber: 180,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Tags"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 175,
+                                            lineNumber: 179,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -8512,12 +8512,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "ALL TAGS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 184,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 179,
+                                                    lineNumber: 183,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -8528,7 +8528,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "ALL TAGS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 183,
+                                                            lineNumber: 187,
                                                             columnNumber: 37
                                                         }, this),
                                                         allTags.map((tag)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8536,25 +8536,25 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                 children: tag.toUpperCase()
                                                             }, tag, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 185,
+                                                                lineNumber: 189,
                                                                 columnNumber: 41
                                                             }, this))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 182,
+                                                    lineNumber: 186,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 178,
+                                            lineNumber: 182,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 174,
+                                    lineNumber: 178,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8567,14 +8567,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 194,
+                                                    lineNumber: 198,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Group By"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 193,
+                                            lineNumber: 197,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -8587,12 +8587,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "NONE"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 198,
+                                                        lineNumber: 202,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 197,
+                                                    lineNumber: 201,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -8603,7 +8603,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "NONE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 201,
+                                                            lineNumber: 205,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8611,7 +8611,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "STATUS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 202,
+                                                            lineNumber: 206,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8619,7 +8619,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "PRIORITY"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 203,
+                                                            lineNumber: 207,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -8627,25 +8627,100 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "CATEGORY"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 204,
+                                                            lineNumber: 208,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 200,
+                                                    lineNumber: 204,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 196,
+                                            lineNumber: 200,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 192,
+                                    lineNumber: 196,
+                                    columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-2",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest px-2 flex items-center gap-2",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$list$2d$filter$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ListFilter$3e$__["ListFilter"], {
+                                                    className: "w-3 h-3 text-primary"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                    lineNumber: 216,
+                                                    columnNumber: 33
+                                                }, this),
+                                                " Sort Order"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                            lineNumber: 215,
+                                            columnNumber: 29
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
+                                            value: sortOrder,
+                                            onValueChange: onSortOrderChange,
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectTrigger"], {
+                                                    className: "h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {
+                                                        placeholder: "NEWEST FIRST"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                        lineNumber: 220,
+                                                        columnNumber: 37
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                    lineNumber: 219,
+                                                    columnNumber: 33
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
+                                                    className: "rounded-xl border-2 shadow-2xl backdrop-blur-2xl",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "newest",
+                                                            children: "NEWEST FIRST"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                            lineNumber: 223,
+                                                            columnNumber: 37
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "oldest",
+                                                            children: "OLDEST FIRST"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                            lineNumber: 224,
+                                                            columnNumber: 37
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                    lineNumber: 222,
+                                                    columnNumber: 33
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                            lineNumber: 218,
+                                            columnNumber: 29
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                    lineNumber: 214,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8658,14 +8733,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 212,
+                                                    lineNumber: 232,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Period"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 211,
+                                            lineNumber: 231,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Popover"], {
@@ -8680,7 +8755,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                 className: "mr-2 h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 223,
+                                                                lineNumber: 243,
                                                                 columnNumber: 41
                                                             }, this),
                                                             dateRange.from ? dateRange.to ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8692,24 +8767,24 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 226,
+                                                                lineNumber: 246,
                                                                 columnNumber: 49
                                                             }, this) : (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$date$2d$fns$2f$format$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["format"])(dateRange.from, "dd/MM") : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "TIME RANGE"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 233,
+                                                                lineNumber: 253,
                                                                 columnNumber: 45
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 216,
+                                                        lineNumber: 236,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 215,
+                                                    lineNumber: 235,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PopoverContent"], {
@@ -8729,30 +8804,30 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         className: "rounded-2xl"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 238,
+                                                        lineNumber: 258,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 237,
+                                                    lineNumber: 257,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 214,
+                                            lineNumber: 234,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 210,
+                                    lineNumber: 230,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                            lineNumber: 94,
+                            lineNumber: 98,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8768,20 +8843,20 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-2 h-2 rounded-full bg-primary animate-ping"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 254,
+                                                    lineNumber: 274,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "w-2 h-2 rounded-full bg-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 255,
+                                                    lineNumber: 275,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 253,
+                                            lineNumber: 273,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8795,13 +8870,13 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 257,
+                                            lineNumber: 277,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 252,
+                                    lineNumber: 272,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8809,30 +8884,30 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                     children: "READY FOR INPUT"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 261,
+                                    lineNumber: 281,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                            lineNumber: 251,
+                            lineNumber: 271,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                    lineNumber: 68,
+                    lineNumber: 72,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                lineNumber: 67,
+                lineNumber: 71,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-        lineNumber: 62,
+        lineNumber: 66,
         columnNumber: 9
     }, this);
 }
@@ -9031,6 +9106,7 @@ function StudentPortal() {
     const [statusFilter, setStatusFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("all");
     const [tagFilter, setTagFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("all");
     const [groupBy, setGroupBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("none");
+    const [sortOrder, setSortOrder] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("newest");
     const [dateRange, setDateRange] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({
         from: undefined,
         to: undefined
@@ -9054,7 +9130,7 @@ function StudentPortal() {
         tickets
     ]);
     const filteredTickets = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>{
-        return tickets.filter((ticket)=>{
+        let result = tickets.filter((ticket)=>{
             if (searchId) {
                 const query = searchId.toLowerCase();
                 const matchesId = ticket.id.toLowerCase().includes(query);
@@ -9075,6 +9151,11 @@ function StudentPortal() {
             }
             return true;
         });
+        return result.sort((a, b)=>{
+            const dateA = new Date(a.createdAt).getTime();
+            const dateB = new Date(b.createdAt).getTime();
+            return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+        });
     }, [
         tickets,
         searchId,
@@ -9082,7 +9163,8 @@ function StudentPortal() {
         categoryFilter,
         statusFilter,
         tagFilter,
-        dateRange
+        dateRange,
+        sortOrder
     ]);
     const clearFilters = ()=>{
         setSearchId("");
@@ -9095,6 +9177,7 @@ function StudentPortal() {
             to: undefined
         });
         setGroupBy("none");
+        setSortOrder("newest");
     };
     const handleLogout = ()=>{
         window.location.href = "/";
@@ -9130,20 +9213,20 @@ function StudentPortal() {
                             className: "absolute top-0 left-1/4 w-96 h-96 bg-red-600/5 rounded-full blur-3xl opacity-50 translate-y-[-50%]"
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                            lineNumber: 124,
+                            lineNumber: 132,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "absolute bottom-0 right-1/4 w-96 h-96 bg-red-900/10 rounded-full blur-3xl opacity-50 translate-y-[50%]"
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                            lineNumber: 125,
+                            lineNumber: 133,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                    lineNumber: 123,
+                    lineNumber: 131,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
@@ -9162,12 +9245,12 @@ function StudentPortal() {
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                        lineNumber: 137,
+                                        lineNumber: 145,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 131,
+                                    lineNumber: 139,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9178,7 +9261,7 @@ function StudentPortal() {
                                             children: "Edit Support Ticket"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 140,
+                                            lineNumber: 148,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -9189,34 +9272,34 @@ function StudentPortal() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 141,
+                                            lineNumber: 149,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 139,
+                                    lineNumber: 147,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$mode$2d$toggle$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ModeToggle"], {}, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 143,
+                                    lineNumber: 151,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                            lineNumber: 130,
+                            lineNumber: 138,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                        lineNumber: 129,
+                        lineNumber: 137,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                    lineNumber: 128,
+                    lineNumber: 136,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -9227,18 +9310,18 @@ function StudentPortal() {
                         initialData: initialData
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                        lineNumber: 149,
+                        lineNumber: 157,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                    lineNumber: 148,
+                    lineNumber: 156,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-            lineNumber: 121,
+            lineNumber: 129,
             columnNumber: 7
         }, this);
     }
@@ -9250,7 +9333,7 @@ function StudentPortal() {
                 onTabChange: setActiveTab
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                lineNumber: 161,
+                lineNumber: 169,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -9261,7 +9344,7 @@ function StudentPortal() {
                         scrollContainerSelector: "#main-scroll-container"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                        lineNumber: 164,
+                        lineNumber: 172,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
@@ -9276,7 +9359,7 @@ function StudentPortal() {
                                             children: activeTab === 'overview' ? 'Terminal Overview' : activeTab === 'tickets' ? 'Service Records' : 'Knowledge Base'
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 168,
+                                            lineNumber: 176,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -9284,13 +9367,13 @@ function StudentPortal() {
                                             children: "Student Access / Command Center"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 172,
+                                            lineNumber: 180,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 167,
+                                    lineNumber: 175,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9305,7 +9388,7 @@ function StudentPortal() {
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                                        lineNumber: 178,
+                                                        lineNumber: 186,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -9313,40 +9396,40 @@ function StudentPortal() {
                                                         children: "Execute New Request"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                                        lineNumber: 179,
+                                                        lineNumber: 187,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                                lineNumber: 177,
+                                                lineNumber: 185,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 176,
+                                            lineNumber: 184,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$mode$2d$toggle$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ModeToggle"], {}, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                            lineNumber: 183,
+                                            lineNumber: 191,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 174,
+                                    lineNumber: 182,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                            lineNumber: 166,
+                            lineNumber: 174,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                        lineNumber: 165,
+                        lineNumber: 173,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9370,17 +9453,19 @@ function StudentPortal() {
                                 filteredCount: filteredTickets.length,
                                 totalCount: tickets.length,
                                 groupBy: groupBy,
-                                onGroupByChange: setGroupBy
+                                onGroupByChange: setGroupBy,
+                                sortOrder: sortOrder,
+                                onSortOrderChange: setSortOrder
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                lineNumber: 190,
+                                lineNumber: 198,
                                 columnNumber: 13
                             }, this),
                             activeTab === 'overview' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$student$2f$student$2d$overview$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 tickets: filteredTickets
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                lineNumber: 212,
+                                lineNumber: 222,
                                 columnNumber: 40
                             }, this),
                             activeTab === 'tickets' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9392,35 +9477,35 @@ function StudentPortal() {
                                     isLoading: isLoading
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                    lineNumber: 216,
+                                    lineNumber: 226,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                lineNumber: 215,
+                                lineNumber: 225,
                                 columnNumber: 13
                             }, this),
                             activeTab === 'common-issues' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$student$2f$common$2d$issues$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                                lineNumber: 226,
+                                lineNumber: 236,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                        lineNumber: 188,
+                        lineNumber: 196,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-                lineNumber: 163,
+                lineNumber: 171,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/app/student/page.tsx",
-        lineNumber: 160,
+        lineNumber: 168,
         columnNumber: 5
     }, this);
 }

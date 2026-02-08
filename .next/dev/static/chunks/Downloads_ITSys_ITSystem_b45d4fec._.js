@@ -4770,6 +4770,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSyst
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/rotate-ccw.js [app-client] (ecmascript) <export default as RotateCcw>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldAlert$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/shield-alert.js [app-client] (ecmascript) <export default as ShieldAlert>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layout$2d$grid$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LayoutGrid$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/layout-grid.js [app-client] (ecmascript) <export default as LayoutGrid>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$list$2d$filter$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ListFilter$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/list-filter.js [app-client] (ecmascript) <export default as ListFilter>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/layers.js [app-client] (ecmascript) <export default as Layers>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarIcon$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/calendar.js [app-client] (ecmascript) <export default as CalendarIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$tag$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Tag$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/tag.js [app-client] (ecmascript) <export default as Tag>");
@@ -4795,7 +4796,7 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
-function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriorityFilterChange, categoryFilter, onCategoryFilterChange, gradeFilter, onGradeFilterChange, tagFilter, onTagFilterChange, dateRange, onDateRangeChange, onReset, groupBy, onGroupByChange }) {
+function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriorityFilterChange, categoryFilter, onCategoryFilterChange, gradeFilter, onGradeFilterChange, tagFilter, onTagFilterChange, dateRange, onDateRangeChange, onReset, groupBy, onGroupByChange, sortOrder, onSortOrderChange }) {
     _s();
     const [availableTags, setAvailableTags] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
@@ -4810,7 +4811,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                 className: "absolute -inset-1 bg-gradient-to-r from-red-600/20 via-red-900/5 to-red-600/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                lineNumber: 65,
+                lineNumber: 69,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4830,12 +4831,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                 className: "w-6 h-6 text-red-600 animate-pulse"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                lineNumber: 74,
+                                                lineNumber: 78,
                                                 columnNumber: 33
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 73,
+                                            lineNumber: 77,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -4845,13 +4846,13 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                             className: "h-16 pl-16 pr-8 bg-muted/60 border-2 border-transparent focus:border-red-600/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 shadow-inner text-foreground"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 76,
+                                            lineNumber: 80,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 72,
+                                    lineNumber: 76,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4863,20 +4864,20 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 89,
+                                            lineNumber: 93,
                                             columnNumber: 29
                                         }, this),
                                         "Purge Directives"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 84,
+                                    lineNumber: 88,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                            lineNumber: 71,
+                            lineNumber: 75,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4892,14 +4893,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 99,
+                                                    lineNumber: 103,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Priority"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 98,
+                                            lineNumber: 102,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -4912,12 +4913,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         placeholder: "ALL LEVELS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 103,
+                                                        lineNumber: 107,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 102,
+                                                    lineNumber: 106,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -4929,7 +4930,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "ALL LEVELS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 106,
+                                                            lineNumber: 110,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -4942,19 +4943,19 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                         className: "w-2 h-2 rounded-full bg-red-600 animate-pulse"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                        lineNumber: 109,
+                                                                        lineNumber: 113,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "CRITICAL"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 108,
+                                                                lineNumber: 112,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 107,
+                                                            lineNumber: 111,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -4967,19 +4968,19 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                         className: "w-2 h-2 rounded-full bg-orange-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                        lineNumber: 115,
+                                                                        lineNumber: 119,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "HIGH"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 114,
+                                                                lineNumber: 118,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 113,
+                                                            lineNumber: 117,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -4992,19 +4993,19 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                         className: "w-2 h-2 rounded-full bg-amber-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                        lineNumber: 121,
+                                                                        lineNumber: 125,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "MEDIUM"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 120,
+                                                                lineNumber: 124,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 119,
+                                                            lineNumber: 123,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5017,37 +5018,37 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                         className: "w-2 h-2 rounded-full bg-emerald-500"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                        lineNumber: 127,
+                                                                        lineNumber: 131,
                                                                         columnNumber: 45
                                                                     }, this),
                                                                     "LOW"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 126,
+                                                                lineNumber: 130,
                                                                 columnNumber: 41
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 125,
+                                                            lineNumber: 129,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 105,
+                                                    lineNumber: 109,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 101,
+                                            lineNumber: 105,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 97,
+                                    lineNumber: 101,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5060,14 +5061,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 138,
+                                                    lineNumber: 142,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Sector"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 137,
+                                            lineNumber: 141,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -5080,12 +5081,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         placeholder: "ALL SECTORS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 142,
+                                                        lineNumber: 146,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 141,
+                                                    lineNumber: 145,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5097,7 +5098,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "ALL SECTORS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 145,
+                                                            lineNumber: 149,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5106,7 +5107,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "SOFTWARE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 146,
+                                                            lineNumber: 150,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5115,7 +5116,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "HARDWARE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 147,
+                                                            lineNumber: 151,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5124,7 +5125,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "NETWORK"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 148,
+                                                            lineNumber: 152,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5133,25 +5134,25 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "OTHER"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 149,
+                                                            lineNumber: 153,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 144,
+                                                    lineNumber: 148,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 140,
+                                            lineNumber: 144,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 136,
+                                    lineNumber: 140,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5164,14 +5165,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 157,
+                                                    lineNumber: 161,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Grade"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 156,
+                                            lineNumber: 160,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -5184,12 +5185,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         placeholder: "ALL GRADES"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 161,
+                                                        lineNumber: 165,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 160,
+                                                    lineNumber: 164,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5201,7 +5202,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "ALL GRADES"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 164,
+                                                            lineNumber: 168,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5210,7 +5211,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "PREP SCHOOL"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 165,
+                                                            lineNumber: 169,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5219,7 +5220,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "GRADE 1"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 166,
+                                                            lineNumber: 170,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5228,7 +5229,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "GRADE 2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 167,
+                                                            lineNumber: 171,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5237,25 +5238,25 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "GRADE 3"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 168,
+                                                            lineNumber: 172,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 163,
+                                                    lineNumber: 167,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 159,
+                                            lineNumber: 163,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 155,
+                                    lineNumber: 159,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5268,14 +5269,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 176,
+                                                    lineNumber: 180,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Tags"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 175,
+                                            lineNumber: 179,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -5288,12 +5289,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         placeholder: "ALL TAGS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 184,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 179,
+                                                    lineNumber: 183,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5305,7 +5306,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "ALL TAGS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 183,
+                                                            lineNumber: 187,
                                                             columnNumber: 37
                                                         }, this),
                                                         availableTags.map((tag)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5314,25 +5315,102 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                 children: tag.toUpperCase()
                                                             }, tag, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 185,
+                                                                lineNumber: 189,
                                                                 columnNumber: 41
                                                             }, this))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 182,
+                                                    lineNumber: 186,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 178,
+                                            lineNumber: 182,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 174,
+                                    lineNumber: 178,
+                                    columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-2",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            className: "text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$list$2d$filter$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ListFilter$3e$__["ListFilter"], {
+                                                    className: "w-3 h-3 text-red-600"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                    lineNumber: 200,
+                                                    columnNumber: 33
+                                                }, this),
+                                                " Sort Order"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                            lineNumber: 199,
+                                            columnNumber: 29
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
+                                            value: sortOrder,
+                                            onValueChange: onSortOrderChange,
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectTrigger"], {
+                                                    className: "h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectValue"], {
+                                                        placeholder: "NEWEST FIRST"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                        lineNumber: 204,
+                                                        columnNumber: 37
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                    lineNumber: 203,
+                                                    columnNumber: 33
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
+                                                    className: "rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "newest",
+                                                            className: "text-muted-foreground focus:text-foreground font-bold",
+                                                            children: "NEWEST FIRST"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                            lineNumber: 207,
+                                                            columnNumber: 37
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "oldest",
+                                                            className: "text-muted-foreground focus:text-foreground font-bold",
+                                                            children: "OLDEST FIRST"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                            lineNumber: 208,
+                                                            columnNumber: 37
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                                    lineNumber: 206,
+                                                    columnNumber: 33
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                            lineNumber: 202,
+                                            columnNumber: 29
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
+                                    lineNumber: 198,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5345,14 +5423,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 194,
+                                                    lineNumber: 216,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Grouping"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 193,
+                                            lineNumber: 215,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -5365,12 +5443,12 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         placeholder: "NONE"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 198,
+                                                        lineNumber: 220,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 197,
+                                                    lineNumber: 219,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5382,7 +5460,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "NONE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 201,
+                                                            lineNumber: 223,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5391,7 +5469,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "STATUS"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 202,
+                                                            lineNumber: 224,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5400,7 +5478,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "THREAT"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 203,
+                                                            lineNumber: 225,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5409,7 +5487,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "SECTOR"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 204,
+                                                            lineNumber: 226,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5418,25 +5496,25 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                             children: "GRADE"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                            lineNumber: 205,
+                                                            lineNumber: 227,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 200,
+                                                    lineNumber: 222,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 196,
+                                            lineNumber: 218,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 192,
+                                    lineNumber: 214,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5449,14 +5527,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                     className: "w-3 h-3 text-red-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 213,
+                                                    lineNumber: 235,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Time Horizon"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 212,
+                                            lineNumber: 234,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Popover"], {
@@ -5471,7 +5549,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                 className: "mr-2 h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 224,
+                                                                lineNumber: 246,
                                                                 columnNumber: 41
                                                             }, this),
                                                             dateRange.from ? dateRange.to ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5483,24 +5561,24 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 227,
+                                                                lineNumber: 249,
                                                                 columnNumber: 49
                                                             }, this) : (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$date$2d$fns$2f$format$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["format"])(dateRange.from, "dd MMM") : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "SELECT RANGE"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                                lineNumber: 234,
+                                                                lineNumber: 256,
                                                                 columnNumber: 45
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 217,
+                                                        lineNumber: 239,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 216,
+                                                    lineNumber: 238,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PopoverContent"], {
@@ -5520,30 +5598,30 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                         className: "rounded-2xl bg-popover text-foreground"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                        lineNumber: 239,
+                                                        lineNumber: 261,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                    lineNumber: 238,
+                                                    lineNumber: 260,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                            lineNumber: 215,
+                                            lineNumber: 237,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                    lineNumber: 211,
+                                    lineNumber: 233,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                            lineNumber: 95,
+                            lineNumber: 99,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5558,14 +5636,14 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                                 className: "w-2 h-2 rounded-full bg-red-600 animate-pulse"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                                lineNumber: 255,
+                                                lineNumber: 277,
                                                 columnNumber: 33
                                             }, this),
                                             "LIVE OPS DATA"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                        lineNumber: 254,
+                                        lineNumber: 276,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5573,7 +5651,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                         children: "|"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                        lineNumber: 258,
+                                        lineNumber: 280,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5581,35 +5659,35 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
                                         children: "BUFFER: ACTIVE NODES SYNCED"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                        lineNumber: 259,
+                                        lineNumber: 281,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                                lineNumber: 253,
+                                lineNumber: 275,
                                 columnNumber: 25
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                            lineNumber: 252,
+                            lineNumber: 274,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                    lineNumber: 69,
+                    lineNumber: 73,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-                lineNumber: 68,
+                lineNumber: 72,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx",
-        lineNumber: 63,
+        lineNumber: 67,
         columnNumber: 9
     }, this);
 }
@@ -5689,744 +5767,11 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
 }),
-"[project]/Downloads/ITSys/ITSystem/app/it/page.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
-"use strict";
+"[project]/Downloads/ITSys/ITSystem/app/it/page.tsx [app-client] (ecmascript)", ((__turbopack_context__, module, exports) => {
 
-__turbopack_context__.s([
-    "default",
-    ()=>ITDashboard
-]);
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/ui/button.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/plus.js [app-client] (ecmascript) <export default as Plus>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bell$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bell$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/bell.js [app-client] (ecmascript) <export default as Bell>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$command$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Command$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/command.js [app-client] (ecmascript) <export default as Command>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/search.js [app-client] (ecmascript) <export default as Search>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldAlert$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/shield-alert.js [app-client] (ecmascript) <export default as ShieldAlert>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$lazy$2d$ticket$2d$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/it/lazy-ticket-card.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$dashboard$2d$overview$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/lib/ticket-data.ts [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/lib/notification.ts [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$add$2d$common$2d$issue$2d$modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/it/add-common-issue-modal.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$it$2d$sidebar$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/it/it-sidebar.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$it$2d$filter$2d$panel$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/it/it-filter-panel.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$ccw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCcw$3e$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/node_modules/lucide-react/dist/esm/icons/refresh-ccw.js [app-client] (ecmascript) <export default as RefreshCcw>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$mode$2d$toggle$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/components/mode-toggle.tsx [app-client] (ecmascript)");
-;
-var _s = __turbopack_context__.k.signature();
-"use client";
-;
-;
-;
-;
-;
-;
-;
-;
-;
-;
-;
-;
-const OVERDUE_THRESHOLD = 15 * 60 * 1000;
-function ITDashboard() {
-    _s();
-    const [tickets, setTickets] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
-    const [activeTab, setActiveTab] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("overview");
-    const [refreshKey, setRefreshKey] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
-    const [isInitialLoading, setIsInitialLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
-    const [hasNotificationPermission, setHasNotificationPermission] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [showNotificationPrompt, setShowNotificationPrompt] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [isMounted, setIsMounted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [showAddIssueModal, setShowAddIssueModal] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [searchQuery, setSearchQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
-    const [priorityFilter, setPriorityFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
-    const [categoryFilter, setCategoryFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
-    const [gradeFilter, setGradeFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
-    const [departmentFilter, setDepartmentFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
-    const [tagFilter, setTagFilter] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
-    const [dateRange, setDateRange] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
-        from: undefined,
-        to: undefined
-    });
-    const [groupBy, setGroupBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("none");
-    const notifiedTicketIds = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(new Set());
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "ITDashboard.useEffect": ()=>{
-            setIsMounted(true);
-        }
-    }["ITDashboard.useEffect"], []);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "ITDashboard.useEffect": ()=>{
-            const loadTickets = {
-                "ITDashboard.useEffect.loadTickets": ()=>{
-                    setTickets((0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])());
-                    setIsInitialLoading(false);
-                }
-            }["ITDashboard.useEffect.loadTickets"];
-            const timeout = setTimeout(loadTickets, 200);
-            return ({
-                "ITDashboard.useEffect": ()=>clearTimeout(timeout)
-            })["ITDashboard.useEffect"];
-        }
-    }["ITDashboard.useEffect"], []);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "ITDashboard.useEffect": ()=>{
-            if (isInitialLoading) return;
-            const checkOverdueAndNotify = {
-                "ITDashboard.useEffect.checkOverdueAndNotify": (currentTickets)=>{
-                    if (!("Notification" in window) || Notification.permission !== "granted") return;
-                    const now = Date.now();
-                    const newOverdueTickets = currentTickets.filter({
-                        "ITDashboard.useEffect.checkOverdueAndNotify.newOverdueTickets": (t)=>{
-                            const startTime = t.status === "reopened" && t.reopenedAt ? new Date(t.reopenedAt).getTime() : new Date(t.createdAt).getTime();
-                            const isOverdue = now - startTime > OVERDUE_THRESHOLD;
-                            const isActive = t.status === "open" || t.status === "reopened";
-                            const notNotified = !notifiedTicketIds.current.has(t.id);
-                            return isOverdue && isActive && notNotified;
-                        }
-                    }["ITDashboard.useEffect.checkOverdueAndNotify.newOverdueTickets"]);
-                    if (newOverdueTickets.length > 0) {
-                        newOverdueTickets.forEach({
-                            "ITDashboard.useEffect.checkOverdueAndNotify": (t)=>{
-                                new Notification("Overdue Ticket Alert", {
-                                    body: `Ticket ${t.id} has been waiting for more than 15 minutes!`,
-                                    icon: "/favicon.ico"
-                                });
-                                notifiedTicketIds.current.add(t.id);
-                            }
-                        }["ITDashboard.useEffect.checkOverdueAndNotify"]);
-                    }
-                }
-            }["ITDashboard.useEffect.checkOverdueAndNotify"];
-            const interval = setInterval({
-                "ITDashboard.useEffect.interval": ()=>{
-                    const currentTickets = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
-                    setTickets(currentTickets);
-                    setRefreshKey({
-                        "ITDashboard.useEffect.interval": (prev)=>prev + 1
-                    }["ITDashboard.useEffect.interval"]);
-                    checkOverdueAndNotify(currentTickets);
-                }
-            }["ITDashboard.useEffect.interval"], 5000);
-            return ({
-                "ITDashboard.useEffect": ()=>clearInterval(interval)
-            })["ITDashboard.useEffect"];
-        }
-    }["ITDashboard.useEffect"], [
-        isInitialLoading
-    ]);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "ITDashboard.useEffect": ()=>{
-            if (isMounted && ("TURBOPACK compile-time value", "object") !== "undefined" && "Notification" in window) {
-                const permission = Notification.permission;
-                setHasNotificationPermission(permission === "granted");
-                setShowNotificationPrompt(permission !== "granted");
-            }
-        }
-    }["ITDashboard.useEffect"], [
-        isMounted
-    ]);
-    const handleEnableNotifications = async ()=>{
-        const granted = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["requestNotificationPermission"])();
-        setHasNotificationPermission(granted);
-        setShowNotificationPrompt(false);
-    };
-    const isOverdue = (ticket)=>{
-        const startTime = ticket.status === "reopened" && ticket.reopenedAt ? new Date(ticket.reopenedAt).getTime() : new Date(ticket.createdAt).getTime();
-        return Date.now() - startTime > OVERDUE_THRESHOLD && (ticket.status === "open" || ticket.status === "reopened");
-    };
-    const filteredTickets = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "ITDashboard.useMemo[filteredTickets]": ()=>{
-            let list = [
-                ...tickets
-            ];
-            if (activeTab === "overdue") {
-                list = list.filter(isOverdue);
-            } else if (activeTab === "all") {
-                const validStatuses = [
-                    "open",
-                    "in-progress",
-                    "waiting-external",
-                    "resolved",
-                    "closed",
-                    "reopened"
-                ];
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>validStatuses.includes(t.status)
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            } else if (activeTab !== "overview" && activeTab !== "overdue" && activeTab !== "all") {
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>t.status === activeTab
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (searchQuery) {
-                const query = searchQuery.trim().toLowerCase();
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>t.id.toLowerCase().includes(query) || t.studentName.toLowerCase().includes(query) || (t.studentEmail || '').toLowerCase().includes(query) || (t.issueDescription || '').toLowerCase().includes(query) || (t.deviceMacAddress || '').toLowerCase().includes(query) || (t.studentId || '').toLowerCase().includes(query) || (t.externalTrackingNumber || '').toLowerCase().includes(query)
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (priorityFilter !== "all") {
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>t.priority === priorityFilter
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (categoryFilter !== "all") {
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>t.issueCategory === categoryFilter
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (gradeFilter !== "all") {
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>t.year === gradeFilter
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (tagFilter !== "all") {
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>(t.tags || []).some({
-                            "ITDashboard.useMemo[filteredTickets]": (tag)=>tag.toLowerCase().includes(tagFilter.toLowerCase())
-                        }["ITDashboard.useMemo[filteredTickets]"])
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            if (dateRange.from) {
-                const startDay = new Date(dateRange.from);
-                startDay.setHours(0, 0, 0, 0);
-                const endDay = dateRange.to ? new Date(dateRange.to) : new Date(dateRange.from);
-                endDay.setHours(23, 59, 59, 999);
-                list = list.filter({
-                    "ITDashboard.useMemo[filteredTickets]": (t)=>{
-                        const date = new Date(t.createdAt);
-                        return date >= startDay && date <= endDay;
-                    }
-                }["ITDashboard.useMemo[filteredTickets]"]);
-            }
-            return list;
-        }
-    }["ITDashboard.useMemo[filteredTickets]"], [
-        tickets,
-        activeTab,
-        searchQuery,
-        priorityFilter,
-        categoryFilter,
-        gradeFilter,
-        tagFilter,
-        dateRange
-    ]);
-    const handleTicketUpdate = ()=>{
-        setTickets((0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])());
-        setRefreshKey((prev)=>prev + 1);
-    };
-    const statusCounts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "ITDashboard.useMemo[statusCounts]": ()=>{
-            if (!isMounted) return {
-                all: 0,
-                open: 0,
-                "in-progress": 0,
-                "waiting-external": 0,
-                resolved: 0,
-                closed: 0,
-                overdue: 0,
-                reopened: 0
-            };
-            const all = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
-            return {
-                all: all.length,
-                open: all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "open"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                reopened: all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "reopened"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                "in-progress": all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "in-progress"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                "waiting-external": all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "waiting-external"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                resolved: all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "resolved"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                closed: all.filter({
-                    "ITDashboard.useMemo[statusCounts]": (t)=>t.status === "closed"
-                }["ITDashboard.useMemo[statusCounts]"]).length,
-                overdue: all.filter(isOverdue).length
-            };
-        }
-    }["ITDashboard.useMemo[statusCounts]"], [
-        tickets,
-        isMounted
-    ]);
-    const resetFilters = ()=>{
-        setSearchQuery("");
-        setPriorityFilter("all");
-        setCategoryFilter("all");
-        setGradeFilter("all");
-        setTagFilter("all");
-        setDateRange({
-            from: undefined,
-            to: undefined
-        });
-        setGroupBy("none");
-    };
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "flex h-screen bg-background text-foreground overflow-hidden",
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$it$2d$sidebar$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                activeTab: activeTab,
-                onTabChange: setActiveTab,
-                statusCounts: statusCounts
-            }, void 0, false, {
-                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                lineNumber: 212,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-                className: "flex-1 flex flex-col min-w-0 bg-background relative",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none"
-                    }, void 0, false, {
-                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                        lineNumber: 221,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none"
-                    }, void 0, false, {
-                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                        lineNumber: 222,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-                        className: "px-8 py-6 border-b border-border/50 flex items-center justify-between gap-6 backdrop-blur-md bg-background/40 relative z-20",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex items-center gap-4",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "p-3 bg-red-600/10 rounded-2xl border border-red-600/20",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$command$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Command$3e$__["Command"], {
-                                            className: "w-6 h-6 text-red-500"
-                                        }, void 0, false, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 228,
-                                            columnNumber: 15
-                                        }, this)
-                                    }, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 227,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                                className: "text-2xl font-black tracking-tighter uppercase italic",
-                                                children: activeTab === 'overview' ? 'Operational Overview' : activeTab === 'overdue' ? 'Overdue Feed' : activeTab === 'all' ? 'All Dispatch Feed' : `All Dispatch / ${activeTab.replace('-', ' ')}`
-                                            }, void 0, false, {
-                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                lineNumber: 231,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                        lineNumber: 238,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    "Live System Pulse / ",
-                                                    tickets.length,
-                                                    " Registered Nodes"
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                lineNumber: 237,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 230,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                lineNumber: 226,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex items-center gap-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                        variant: "outline",
-                                        size: "lg",
-                                        onClick: ()=>{
-                                            (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["generateRandomTickets"])(20);
-                                            handleTicketUpdate();
-                                        },
-                                        className: "h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all gap-3",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$ccw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCcw$3e$__["RefreshCcw"], {
-                                                className: "w-5 h-5"
-                                            }, void 0, false, {
-                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                lineNumber: 254,
-                                                columnNumber: 15
-                                            }, this),
-                                            "Simulate Traffic"
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 245,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                        variant: "outline",
-                                        size: "lg",
-                                        onClick: ()=>setShowAddIssueModal(true),
-                                        className: "h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__["Plus"], {
-                                                className: "w-5 h-5"
-                                            }, void 0, false, {
-                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                lineNumber: 264,
-                                                columnNumber: 15
-                                            }, this),
-                                            "Log Manual Issue"
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 258,
-                                        columnNumber: 13
-                                    }, this),
-                                    showNotificationPrompt && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                        variant: "outline",
-                                        size: "icon",
-                                        onClick: handleEnableNotifications,
-                                        className: "w-12 h-12 rounded-xl border-2 border-border bg-muted/50 hover:bg-red-600 hover:border-red-600 text-muted-foreground hover:text-white transition-all",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bell$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bell$3e$__["Bell"], {
-                                            className: "w-5 h-5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 275,
-                                            columnNumber: 17
-                                        }, this)
-                                    }, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 269,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "h-12 w-[1px] bg-border/50 mx-2"
-                                    }, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 278,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$mode$2d$toggle$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ModeToggle"], {}, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 279,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                lineNumber: 244,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                        lineNumber: 225,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex-1 overflow-y-auto p-8 custom-scrollbar relative z-10",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "max-w-7xl mx-auto space-y-10",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "animate-in fade-in slide-in-from-top-4 duration-500",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$it$2d$filter$2d$panel$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                        searchQuery: searchQuery,
-                                        onSearchChange: setSearchQuery,
-                                        priorityFilter: priorityFilter,
-                                        onPriorityFilterChange: setPriorityFilter,
-                                        categoryFilter: categoryFilter,
-                                        onCategoryFilterChange: setCategoryFilter,
-                                        gradeFilter: gradeFilter,
-                                        onGradeFilterChange: setGradeFilter,
-                                        tagFilter: tagFilter,
-                                        onTagFilterChange: setTagFilter,
-                                        dateRange: dateRange,
-                                        onDateRangeChange: setDateRange,
-                                        onReset: resetFilters,
-                                        groupBy: groupBy,
-                                        onGroupByChange: setGroupBy
-                                    }, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 289,
-                                        columnNumber: 15
-                                    }, this)
-                                }, void 0, false, {
-                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                    lineNumber: 288,
-                                    columnNumber: 13
-                                }, this),
-                                activeTab === "overview" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "animate-in fade-in slide-in-from-bottom-8 duration-700",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$dashboard$2d$overview$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                        tickets: filteredTickets
-                                    }, void 0, false, {
-                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                        lineNumber: 311,
-                                        columnNumber: 17
-                                    }, this)
-                                }, void 0, false, {
-                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                    lineNumber: 310,
-                                    columnNumber: 15
-                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-6",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex items-center justify-between mb-4",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center gap-3",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldAlert$3e$__["ShieldAlert"], {
-                                                        className: "w-6 h-6 text-red-500"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                        lineNumber: 317,
-                                                        columnNumber: 21
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                        className: "text-xl font-black tracking-tight uppercase italic",
-                                                        children: [
-                                                            filteredTickets.length,
-                                                            " Identified Signals"
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                        lineNumber: 318,
-                                                        columnNumber: 21
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                lineNumber: 316,
-                                                columnNumber: 19
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 315,
-                                            columnNumber: 17
-                                        }, this),
-                                        isInitialLoading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex flex-col items-center justify-center py-32 gap-6",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                    lineNumber: 324,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "font-black text-muted-foreground uppercase tracking-[0.3em]",
-                                                    children: "Decrypting Data Streams..."
-                                                }, void 0, false, {
-                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                    lineNumber: 325,
-                                                    columnNumber: 21
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 323,
-                                            columnNumber: 19
-                                        }, this) : filteredTickets.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "text-center py-32 bg-muted/20 border-2 border-dashed border-border rounded-[3rem] animate-pulse",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
-                                                    className: "w-16 h-16 text-muted-foreground/30 mx-auto mb-6"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                    lineNumber: 329,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-2xl font-black text-muted-foreground uppercase tracking-tighter",
-                                                    children: "No matching signatures found"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                    lineNumber: 330,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-sm font-bold text-muted-foreground/60 mt-2 uppercase tracking-widest",
-                                                    children: "Adjust your filters to scan broader sectors"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                    lineNumber: 331,
-                                                    columnNumber: 21
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 328,
-                                            columnNumber: 19
-                                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "grid grid-cols-1 gap-12",
-                                            children: (()=>{
-                                                const grouped = groupBy === "none" ? {
-                                                    "ACTIVE SIGNALS": filteredTickets
-                                                } : filteredTickets.reduce((acc, t)=>{
-                                                    let key = "";
-                                                    if (groupBy === "status") key = t.status.toUpperCase().replace("-", " ");
-                                                    else if (groupBy === "priority") key = `${(t.priority || "medium").toUpperCase()} THREAT LEVEL`;
-                                                    else if (groupBy === "category") key = `${t.issueCategory.toUpperCase()} SECTOR`;
-                                                    else if (groupBy === "grade") key = `${t.year.toUpperCase()} SEGMENT`;
-                                                    if (!acc[key]) acc[key] = [];
-                                                    acc[key].push(t);
-                                                    return acc;
-                                                }, {});
-                                                return Object.entries(grouped).map(([group, tickets])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "space-y-8",
-                                                        children: [
-                                                            groupBy !== "none" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "flex items-center gap-4",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "h-4 w-1 bg-red-600 rounded-full"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                        lineNumber: 354,
-                                                                        columnNumber: 31
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                                        className: "text-sm font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-3",
-                                                                        children: [
-                                                                            group,
-                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                className: "text-[10px] text-muted-foreground/60 font-black px-2 py-0.5 bg-muted border border-border rounded-full",
-                                                                                children: [
-                                                                                    tickets.length,
-                                                                                    " SIGNATURES"
-                                                                                ]
-                                                                            }, void 0, true, {
-                                                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                                lineNumber: 357,
-                                                                                columnNumber: 33
-                                                                            }, this)
-                                                                        ]
-                                                                    }, void 0, true, {
-                                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                        lineNumber: 355,
-                                                                        columnNumber: 31
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "flex-1 h-[1px] bg-gradient-to-r from-border to-transparent"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                        lineNumber: 361,
-                                                                        columnNumber: 31
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                lineNumber: 353,
-                                                                columnNumber: 29
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "grid grid-cols-1 gap-6",
-                                                                children: tickets.map((ticket, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "animate-in fade-in slide-in-from-right-8 duration-500",
-                                                                        style: {
-                                                                            animationDelay: `${index * 50}ms`
-                                                                        },
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$lazy$2d$ticket$2d$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                                            ticket: ticket,
-                                                                            onUpdate: handleTicketUpdate
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                            lineNumber: 367,
-                                                                            columnNumber: 33
-                                                                        }, this)
-                                                                    }, ticket.id, false, {
-                                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                        lineNumber: 366,
-                                                                        columnNumber: 31
-                                                                    }, this))
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                                lineNumber: 364,
-                                                                columnNumber: 27
-                                                            }, this)
-                                                        ]
-                                                    }, group, true, {
-                                                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                                        lineNumber: 351,
-                                                        columnNumber: 25
-                                                    }, this));
-                                            })()
-                                        }, void 0, false, {
-                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                            lineNumber: 334,
-                                            columnNumber: 19
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                                    lineNumber: 314,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                            lineNumber: 285,
-                            columnNumber: 11
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                        lineNumber: 284,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                lineNumber: 219,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$it$2f$add$2d$common$2d$issue$2d$modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                isOpen: showAddIssueModal,
-                onClose: ()=>setShowAddIssueModal(false),
-                onAdd: ()=>{}
-            }, void 0, false, {
-                fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-                lineNumber: 382,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
-        fileName: "[project]/Downloads/ITSys/ITSystem/app/it/page.tsx",
-        lineNumber: 210,
-        columnNumber: 5
-    }, this);
-}
-_s(ITDashboard, "14b5CBONwNERiwW2wJAqN+/iTkI=");
-_c = ITDashboard;
-var _c;
-__turbopack_context__.k.register(_c, "ITDashboard");
-if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
-    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
-}
+const e = new Error("Could not parse module '[project]/Downloads/ITSys/ITSystem/app/it/page.tsx'\n\nExpected '</', got 'jsx text (\r\n\r\n            )'");
+e.code = 'MODULE_UNPARSABLE';
+throw e;
 }),
 ]);
 

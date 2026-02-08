@@ -31,6 +31,7 @@ export default function StudentPortal() {
   const [statusFilter, setStatusFilter] = useState("all")
   const [tagFilter, setTagFilter] = useState("all")
   const [groupBy, setGroupBy] = useState("none")
+  const [sortOrder, setSortOrder] = useState("newest")
   const [dateRange, setDateRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
     to: undefined,
@@ -55,7 +56,7 @@ export default function StudentPortal() {
   }, [tickets])
 
   const filteredTickets = useMemo(() => {
-    return tickets.filter(ticket => {
+    let result = tickets.filter(ticket => {
       if (searchId) {
         const query = searchId.toLowerCase()
         const matchesId = ticket.id.toLowerCase().includes(query)
@@ -80,7 +81,13 @@ export default function StudentPortal() {
 
       return true
     })
-  }, [tickets, searchId, priorityFilter, categoryFilter, statusFilter, tagFilter, dateRange])
+
+    return result.sort((a, b) => {
+      const dateA = new Date(a.createdAt).getTime()
+      const dateB = new Date(b.createdAt).getTime()
+      return sortOrder === "newest" ? dateB - dateA : dateA - dateB
+    })
+  }, [tickets, searchId, priorityFilter, categoryFilter, statusFilter, tagFilter, dateRange, sortOrder])
 
   const clearFilters = () => {
     setSearchId("")
@@ -90,6 +97,7 @@ export default function StudentPortal() {
     setTagFilter("all")
     setDateRange({ from: undefined, to: undefined })
     setGroupBy("none")
+    setSortOrder("newest")
   }
 
   const handleLogout = () => {
@@ -206,6 +214,8 @@ export default function StudentPortal() {
               totalCount={tickets.length}
               groupBy={groupBy}
               onGroupByChange={setGroupBy}
+              sortOrder={sortOrder}
+              onSortOrderChange={setSortOrder}
             />
           )}
 

@@ -36,6 +36,8 @@ interface StudentFilterPanelProps {
     totalCount: number
     groupBy: string
     onGroupByChange: (val: string) => void
+    sortOrder: string
+    onSortOrderChange: (val: string) => void
 }
 
 export default function StudentFilterPanel({
@@ -56,7 +58,9 @@ export default function StudentFilterPanel({
     filteredCount,
     totalCount,
     groupBy,
-    onGroupByChange
+    onGroupByChange,
+    sortOrder,
+    onSortOrderChange
 }: StudentFilterPanelProps) {
     return (
         <div className="relative mb-12 group">
@@ -202,6 +206,22 @@ export default function StudentFilterPanel({
                                     <SelectItem value="status">STATUS</SelectItem>
                                     <SelectItem value="priority">PRIORITY</SelectItem>
                                     <SelectItem value="category">CATEGORY</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Sort Order Selector */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-2 flex items-center gap-2">
+                                <ListFilter className="w-3 h-3 text-primary" /> Sort Order
+                            </label>
+                            <Select value={sortOrder} onValueChange={onSortOrderChange}>
+                                <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
+                                    <SelectValue placeholder="NEWEST FIRST" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="newest">NEWEST FIRST</SelectItem>
+                                    <SelectItem value="oldest">OLDEST FIRST</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

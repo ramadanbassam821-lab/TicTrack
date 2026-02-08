@@ -34,6 +34,8 @@ interface ITFilterPanelProps {
     onReset: () => void
     groupBy: string
     onGroupByChange: (val: string) => void
+    sortOrder: string
+    onSortOrderChange: (val: string) => void
 }
 
 export default function ITFilterPanel({
@@ -51,7 +53,9 @@ export default function ITFilterPanel({
     onDateRangeChange,
     onReset,
     groupBy,
-    onGroupByChange
+    onGroupByChange,
+    sortOrder,
+    onSortOrderChange
 }: ITFilterPanelProps) {
     const [availableTags, setAvailableTags] = useState<string[]>([])
 
@@ -188,6 +192,24 @@ export default function ITFilterPanel({
                             </Select>
                         </div>
 
+
+
+                        {/* Sort Order Selector */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <ListFilter className="w-3 h-3 text-red-600" /> Sort Order
+                            </label>
+                            <Select value={sortOrder} onValueChange={onSortOrderChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="NEWEST FIRST" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="newest" className="text-muted-foreground focus:text-foreground font-bold">NEWEST FIRST</SelectItem>
+                                    <SelectItem value="oldest" className="text-muted-foreground focus:text-foreground font-bold">OLDEST FIRST</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
                         {/* Grouping Mode */}
                         <div className="space-y-2">
                             <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
@@ -262,7 +284,7 @@ export default function ITFilterPanel({
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div >
+        </div >
     )
 }
