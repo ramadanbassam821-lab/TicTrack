@@ -1,24 +1,52 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Users, Wrench, ArrowRight } from "lucide-react"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [rememberMe, setRememberMe] = useState(false)
+
+  // Load saved credentials on mount
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("rememberedEmail")
+    const savedPassword = localStorage.getItem("rememberedPassword")
+    const savedRememberMe = localStorage.getItem("rememberMe") === "true"
+
+    if (savedRememberMe && savedEmail && savedPassword) {
+      setEmail(savedEmail)
+      setPassword(savedPassword)
+      setRememberMe(true)
+    }
+  }, [])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
-    setLoading(true)
+    setLoading(true)
+
+    // Save or clear credentials based on Remember Me
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", email)
+      localStorage.setItem("rememberedPassword", password)
+      localStorage.setItem("rememberMe", "true")
+    } else {
+      localStorage.removeItem("rememberedEmail")
+      localStorage.removeItem("rememberedPassword")
+      localStorage.removeItem("rememberMe")
+    }
+
     setTimeout(() => {
       if (email === "student@it.com" && password === "student123") {
         window.location.href = `/student?email=${encodeURIComponent(email)}`
@@ -34,7 +62,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 relative">
+      {/* Theme Toggle */}
+      <div className="absolute top-6 right-6 z-50">
+        <ModeToggle />
+      </div>
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white mb-6 shadow-inner overflow-hidden border-2 border-primary/20">
@@ -75,6 +107,22 @@ export default function LoginPage() {
                   required
                   className="input-modern border-2 focus:border-primary"
                 />
+              </div>
+
+              {/* Remember Me Checkbox */}
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="remember"
+                  checked={rememberMe}
+                  onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+                  className="border-2 border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                />
+                <label
+                  htmlFor="remember"
+                  className="text-sm font-medium text-muted-foreground cursor-pointer select-none"
+                >
+                  Remember me
+                </label>
               </div>
 
               {error && (

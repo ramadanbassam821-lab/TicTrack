@@ -1326,10 +1326,10 @@ function DashboardOverview({ tickets }) {
                 className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(StatCard, {
-                        label: "Total Signal Load",
+                        label: "Total Tickets",
                         value: stats.total,
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$activity$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Activity$3e$__["Activity"],
-                        sub: "Cumulative Registered Nodes",
+                        sub: "All Tickets Submitted",
                         color: "zinc"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
@@ -1337,10 +1337,10 @@ function DashboardOverview({ tickets }) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(StatCard, {
-                        label: "Surgical Ops",
+                        label: "In Progress",
                         value: stats.inProgress,
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wrench$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Wrench$3e$__["Wrench"],
-                        sub: "Active Bench Restorations",
+                        sub: "Currently Being Fixed",
                         color: "red",
                         urgent: stats.inProgress > 5
                     }, void 0, false, {
@@ -1349,10 +1349,10 @@ function DashboardOverview({ tickets }) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(StatCard, {
-                        label: "Neutralized",
+                        label: "Completed",
                         value: stats.resolved,
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"],
-                        sub: "Ready for Dispatch",
+                        sub: "Ready for Pickup",
                         color: "white"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
@@ -1360,10 +1360,10 @@ function DashboardOverview({ tickets }) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(StatCard, {
-                        label: "Incoming Feed",
+                        label: "Waiting",
                         value: stats.open,
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"],
-                        sub: "Awaiting Verification",
+                        sub: "Pending Review",
                         color: "zinc"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
@@ -1389,7 +1389,7 @@ function DashboardOverview({ tickets }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
                                                 className: "text-2xl font-black tracking-tighter uppercase italic text-foreground",
-                                                children: "Academic Heatmap"
+                                                children: "Student Year Breakdown"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 183,
@@ -1397,7 +1397,7 @@ function DashboardOverview({ tickets }) {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1",
-                                                children: "Problem Density by Grade Level"
+                                                children: "Tickets by Academic Year"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 184,
@@ -1542,7 +1542,7 @@ function DashboardOverview({ tickets }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
                                                 className: "text-2xl font-black tracking-tighter uppercase italic text-foreground",
-                                                children: "Symptom Distribution"
+                                                children: "Common Issues"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 228,
@@ -1550,7 +1550,7 @@ function DashboardOverview({ tickets }) {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1",
-                                                children: "Most Recurring Dispatch Signatures"
+                                                children: "Most Frequent Problem Types"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 229,
@@ -1723,7 +1723,7 @@ function DashboardOverview({ tickets }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
                                                 className: "text-2xl font-black tracking-tighter uppercase italic text-foreground",
-                                                children: "Restoration Logic"
+                                                children: "Repair Status"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 275,
@@ -1731,7 +1731,7 @@ function DashboardOverview({ tickets }) {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1",
-                                                children: "Real-time Repair vs Resolution Flow"
+                                                children: "Current Ticket Status"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 276,
@@ -1927,7 +1927,7 @@ function DashboardOverview({ tickets }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
                                                 className: "text-2xl font-black tracking-tighter uppercase italic text-foreground",
-                                                children: "External Logistics"
+                                                children: "Department Split"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 322,
@@ -1935,7 +1935,7 @@ function DashboardOverview({ tickets }) {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1",
-                                                children: "Approval & Budget Status"
+                                                children: "Tickets by Department"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/it/dashboard-overview.tsx",
                                                 lineNumber: 323,

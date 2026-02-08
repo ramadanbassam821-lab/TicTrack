@@ -16,6 +16,7 @@ import {
     Tag as TagIcon,
     Unplug,
     Cpu,
+    Archive,
     ArrowUpRight,
     Search
 } from "lucide-react"
@@ -55,18 +56,18 @@ function StatCard({ title, value, icon: Icon, description, color, urgent }: any)
     return (
         <div className={cn(
             "relative group overflow-hidden bg-card/40 border-2 border-border/50 rounded-[2.5rem] p-8 backdrop-blur-md transition-all duration-500 hover:border-primary/50 hover:scale-[1.02]",
-            color === 'blue' && "border-primary/20 bg-primary/5"
+            color === 'red' && "border-primary/20 bg-primary/5"
         )}>
             {/* Glow Effect */}
             <div className={cn(
                 "absolute -top-10 -right-10 w-32 h-32 rounded-full blur-3xl transition-opacity opacity-0 group-hover:opacity-20",
-                color === 'blue' ? "bg-primary" : "bg-zinc-400"
+                color === 'red' ? "bg-primary" : "bg-zinc-400"
             )} />
 
             <div className="flex items-center justify-between mb-4 relative z-10">
                 <div className={cn(
                     "p-4 rounded-2xl shadow-lg transition-transform duration-500 group-hover:rotate-12",
-                    color === 'blue' ? "bg-primary text-white" : "bg-muted text-muted-foreground"
+                    color === 'red' ? "bg-primary text-white" : "bg-muted text-muted-foreground"
                 )}>
                     <Icon className="w-6 h-6" />
                 </div>
@@ -80,7 +81,7 @@ function StatCard({ title, value, icon: Icon, description, color, urgent }: any)
                 <div className="flex items-baseline gap-2">
                     <span className={cn(
                         "text-5xl font-black tracking-tighter italic",
-                        color === 'blue' ? "text-primary" : "text-foreground"
+                        color === 'red' ? "text-primary" : "text-foreground"
                     )}><CountUp end={value} /></span>
                     <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Logs</span>
                 </div>
@@ -119,9 +120,9 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
         const inProgress = tickets.filter(t => t.status === "in-progress").length
         const resolved = tickets.filter(t => t.status === "resolved").length
         return [
-            { name: "QUEUED", value: open, fill: "#71717a" },
-            { name: "REPAIRING", value: inProgress, fill: "#3b82f6" },
-            { name: "RESOLVED", value: resolved, fill: "#ffffff" },
+            { name: "QUEUED", value: open, fill: "var(--muted-foreground)" },
+            { name: "REPAIRING", value: inProgress, fill: "#ef4444" },
+            { name: "RESOLVED", value: resolved, fill: "var(--foreground)" },
         ].filter(d => d.value > 0)
     }, [tickets])
 
@@ -160,32 +161,32 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
             {/* Stat Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <StatCard
-                    title="System Load"
+                    title="Total Tickets"
                     value={stats.total}
                     icon={Activity}
-                    description="Total cumulative dispatches"
+                    description="All your tickets"
                     color="zinc"
                 />
                 <StatCard
-                    title="Active Restoration"
+                    title="In Progress"
                     value={stats.active}
                     icon={Wrench}
-                    description="Current bench cycles"
-                    color="blue"
+                    description="Currently being fixed"
+                    color="red"
                     urgent={stats.active > 0}
                 />
                 <StatCard
-                    title="Neutralized"
+                    title="Completed"
                     value={stats.resolved}
                     icon={ShieldCheck}
-                    description="Ready for Extraction"
+                    description="Ready for pickup"
                     color="zinc"
                 />
                 <StatCard
-                    title="Historical"
+                    title="Archived"
                     value={stats.archived}
-                    icon={Clock}
-                    description="Successfully Archived"
+                    icon={Archive}
+                    description="Closed tickets"
                     color="zinc"
                 />
             </div>
@@ -196,8 +197,8 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                 <Card className="lg:col-span-1 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-primary/30 transition-all duration-500">
                     <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Threat Analysis</CardTitle>
-                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Personal Priority Spectrum</p>
+                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Priority Levels</CardTitle>
+                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Your Tickets by Priority</p>
                         </div>
                         <Cpu className="w-6 h-6 text-primary" />
                     </CardHeader>
@@ -205,26 +206,26 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                         <div className="h-[300px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <RadarChart cx="50%" cy="50%" outerRadius="80%" data={priorityRadar}>
-                                    <PolarGrid stroke="rgba(0,0,0,0.1)" />
+                                    <PolarGrid stroke="var(--border)" />
                                     <PolarAngleAxis
                                         dataKey="subject"
-                                        tick={{ fill: "#71717a", fontSize: 10, fontWeight: 900 }}
+                                        tick={{ fill: "var(--muted-foreground)", fontSize: 10, fontWeight: 900 }}
                                     />
                                     <Radar
                                         name="Dispatches"
                                         dataKey="A"
-                                        stroke="#3b82f6"
+                                        stroke="#ef4444"
                                         strokeWidth={3}
-                                        fill="#3b82f6"
+                                        fill="#ef4444"
                                         fillOpacity={0.4}
                                     />
                                     <Tooltip
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-background border-2 border-primary/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
-                                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest">{payload[0].payload.subject}</p>
-                                                        <p className="text-2xl font-black text-foreground">{payload[0].value} NODES</p>
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                        <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.subject}</p>
+                                                        <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                                                     </div>
                                                 )
                                             }
@@ -241,8 +242,8 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                 <Card className="lg:col-span-2 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-primary/30 transition-all duration-500">
                     <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Symptom Cluster</CardTitle>
-                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Most Recurring Dispatch Tags</p>
+                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Common Issues</CardTitle>
+                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Most Frequent Problem Types</p>
                         </div>
                         <TagIcon className="w-6 h-6 text-primary" />
                     </CardHeader>
@@ -250,22 +251,22 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                         <div className="h-[300px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart layout="vertical" data={tagData} margin={{ left: 40, right: 30 }}>
-                                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="rgba(0,0,0,0.05)" />
+                                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border)" />
                                     <XAxis type="number" hide />
                                     <YAxis
                                         dataKey="name"
                                         type="category"
                                         axisLine={false}
                                         tickLine={false}
-                                        tick={{ fill: "#71717a", fontSize: 10, fontWeight: 900 }}
+                                        tick={{ fill: "var(--muted-foreground)", fontSize: 10, fontWeight: 900 }}
                                     />
                                     <Tooltip
-                                        cursor={{ fill: 'rgba(59, 130, 246, 0.05)' }}
+                                        cursor={{ fill: '#ef444410' }}
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-background border-2 border-primary/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
-                                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest">{payload[0].payload.name}</p>
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                        <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value} INCIDENTS</p>
                                                     </div>
                                                 )
@@ -273,9 +274,9 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                             return null
                                         }}
                                     />
-                                    <Bar dataKey="value" radius={[0, 10, 10, 0]} barSize={25} fill="#3b82f6">
+                                    <Bar dataKey="value" radius={[0, 10, 10, 0]} barSize={25} fill="#ef4444">
                                         {tagData.map((entry, index) => (
-                                            <Cell key={index} fill={index === 0 ? "#3b82f6" : index < 3 ? "#1d4ed8" : "#e4e4e7"} />
+                                            <Cell key={index} fill={index === 0 ? "#ef4444" : index < 3 ? "#991b1b" : "var(--muted)"} />
                                         ))}
                                     </Bar>
                                 </BarChart>
@@ -288,8 +289,8 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                 <Card className="lg:col-span-2 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-primary/30 transition-all duration-500">
                     <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Phase Transition</CardTitle>
-                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Real-time Service Lifecycle Flow</p>
+                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Repair Progress</CardTitle>
+                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Current Status of Tickets</p>
                         </div>
                         <Activity className="w-6 h-6 text-primary" />
                     </CardHeader>
@@ -298,33 +299,33 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={statusFlowData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                                     <defs>
-                                        <linearGradient id="colorPrimary" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                                            <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                                        <linearGradient id="colorVal" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
+                                            <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
                                         </linearGradient>
                                     </defs>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.05)" />
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
                                     <XAxis
                                         dataKey="name"
                                         axisLine={false}
                                         tickLine={false}
-                                        tick={{ fill: "#71717a", fontSize: 10, fontWeight: 900 }}
+                                        tick={{ fill: "var(--muted-foreground)", fontSize: 10, fontWeight: 900 }}
                                     />
                                     <YAxis hide />
                                     <Tooltip
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-background border-2 border-primary/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
-                                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest">{payload[0].payload.name}</p>
-                                                        <p className="text-2xl font-black text-foreground">{payload[0].value} UNITS</p>
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                        <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
+                                                        <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                                                     </div>
                                                 )
                                             }
                                             return null
                                         }}
                                     />
-                                    <Area type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={4} fillOpacity={1} fill="url(#colorPrimary)" />
+                                    <Area type="monotone" dataKey="value" stroke="#ef4444" strokeWidth={4} fillOpacity={1} fill="url(#colorVal)" />
                                 </AreaChart>
                             </ResponsiveContainer>
                         </div>
@@ -335,8 +336,8 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                 <Card className="lg:col-span-1 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-primary/30 transition-all duration-500">
                     <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Terminal Status</CardTitle>
-                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Resolution & Archive Mix</p>
+                            <CardTitle className="text-2xl font-black tracking-tighter uppercase italic">Ticket Status</CardTitle>
+                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Overview of All Tickets</p>
                         </div>
                         <ShieldCheck className="w-6 h-6 text-emerald-500" />
                     </CardHeader>
@@ -346,9 +347,9 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                 <PieChart>
                                     <Pie
                                         data={[
-                                            { name: "RESOLVED", value: stats.resolved, fill: "#22c55e" },
-                                            { name: "ARCHIVED", value: stats.archived, fill: "#18181b" },
-                                            { name: "ACTIVE", value: stats.active, fill: "#3b82f6" }
+                                            { name: "COMPLETED", value: stats.resolved, fill: "var(--foreground)" },
+                                            { name: "ARCHIVED", value: stats.archived, fill: "var(--muted)" },
+                                            { name: "ACTIVE", value: stats.active, fill: "#ef4444" }
                                         ].filter(x => x.value > 0)}
                                         cx="50%"
                                         cy="50%"
@@ -356,16 +357,12 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                         outerRadius={80}
                                         paddingAngle={5}
                                         dataKey="value"
-                                    >
-                                        <Cell fill="#22c55e" />
-                                        <Cell fill="#18181b" />
-                                        <Cell fill="#3b82f6" />
-                                    </Pie>
+                                    />
                                     <Tooltip
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-background border-2 border-border p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-popover border-2 border-border p-4 rounded-xl shadow-2xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{payload[0].name}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value}</p>
                                                     </div>
@@ -378,9 +375,10 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                 </PieChart>
                             </ResponsiveContainer>
 
+                            {/* Center Text */}
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center -mt-6">
                                 <p className="text-3xl font-black text-foreground">{stats.total}</p>
-                                <p className="text-[9px] font-black text-muted-foreground uppercase tracking-wider">Total Dispatches</p>
+                                <p className="text-[9px] font-black text-muted-foreground uppercase tracking-wider">Total</p>
                             </div>
                         </div>
                     </CardContent>

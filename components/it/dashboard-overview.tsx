@@ -143,32 +143,32 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
       { }
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <StatCard
-          label="Total Signal Load"
+          label="Total Tickets"
           value={stats.total}
           icon={Activity}
-          sub="Cumulative Registered Nodes"
+          sub="All Tickets Submitted"
           color="zinc"
         />
         <StatCard
-          label="Surgical Ops"
+          label="In Progress"
           value={stats.inProgress}
           icon={Wrench}
-          sub="Active Bench Restorations"
+          sub="Currently Being Fixed"
           color="red"
           urgent={stats.inProgress > 5}
         />
         <StatCard
-          label="Neutralized"
+          label="Completed"
           value={stats.resolved}
           icon={ShieldCheck}
-          sub="Ready for Dispatch"
+          sub="Ready for Pickup"
           color="white"
         />
         <StatCard
-          label="Incoming Feed"
+          label="Waiting"
           value={stats.open}
           icon={Clock}
-          sub="Awaiting Verification"
+          sub="Pending Review"
           color="zinc"
         />
       </div>
@@ -180,8 +180,8 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
         <Card className="lg:col-span-1 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Academic Heatmap</CardTitle>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Problem Density by Grade Level</p>
+              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Student Year Breakdown</CardTitle>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Tickets by Academic Year</p>
             </div>
             <Cpu className="w-6 h-6 text-red-500" />
           </CardHeader>
@@ -225,8 +225,8 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
         <Card className="lg:col-span-2 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Symptom Distribution</CardTitle>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Most Recurring Dispatch Signatures</p>
+              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Common Issues</CardTitle>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Most Frequent Problem Types</p>
             </div>
             <TagIcon className="w-6 h-6 text-red-500" />
           </CardHeader>
@@ -272,8 +272,8 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
         <Card className="lg:col-span-2 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Restoration Logic</CardTitle>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Real-time Repair vs Resolution Flow</p>
+              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Repair Status</CardTitle>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Current Ticket Status</p>
             </div>
             <Unplug className="w-6 h-6 text-red-500" />
           </CardHeader>
@@ -319,8 +319,8 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
         <Card className="lg:col-span-1 bg-card/40 border-2 border-border/50 rounded-[2.5rem] overflow-hidden backdrop-blur-md group hover:border-red-600/30 transition-all duration-500">
           <CardHeader className="p-8 border-b border-border/50 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">External Logistics</CardTitle>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Approval & Budget Status</p>
+              <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-foreground">Department Split</CardTitle>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">Tickets by Department</p>
             </div>
             <Zap className="w-6 h-6 text-amber-500" />
           </CardHeader>

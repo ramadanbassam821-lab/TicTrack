@@ -157,8 +157,8 @@ export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketL
           </CardContent>
         </Card>
       ) : (
-        Object.entries(groupedTickets).map(([group, groupTickets]) => (
-          <div key={group} className="space-y-8">
+        Object.entries(groupedTickets).map(([group, groupTickets], groupIndex) => (
+          <div key={`${group}-${groupIndex}`} className="space-y-8">
             {groupBy !== "none" && (
               <div className="flex items-center gap-4 px-2">
                 <div className="h-4 w-1 bg-primary rounded-full" />
