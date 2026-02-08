@@ -22,6 +22,8 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import { format } from "date-fns"
+import { useVirtualScroll } from "@/hooks/use-virtual-scroll"
+import { LoadingLogo, LoadingTicketSkeleton } from "@/components/ui/loading-logo"
 
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
@@ -87,31 +89,16 @@ const statusConfig: Record<
   },
 }
 
+import { LazyTicketItem } from "./lazy-ticket-item"
+
 interface TicketListProps {
   filteredTickets: Ticket[];
   onEdit: (ticket: Ticket) => void;
   groupBy: string;
+  isLoading: boolean;
 }
 
-export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketListProps) {
-  const [tickets, setTickets] = useState<Ticket[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    const loadTickets = () => {
-      const allTickets = getTickets()
-      const sortedTickets = [...allTickets].sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      )
-      setTickets(sortedTickets)
-      setIsLoading(false)
-    }
-
-    loadTickets()
-    const interval = setInterval(loadTickets, 2000)
-    return () => clearInterval(interval)
-  }, [])
-
+export default function TicketList({ filteredTickets, onEdit, groupBy, isLoading }: TicketListProps) {
   const handleReopen = (ticketId: string) => {
     updateTicket(ticketId, { status: "reopened", notes: "Ticket reopened by student." })
   }
@@ -131,17 +118,32 @@ export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketL
     }, {} as Record<string, Ticket[]>)
   }, [filteredTickets, groupBy])
 
+  // Flatten the grouped tickets into a renderable list
+  const flatItems = useMemo(() => {
+    const items: Array<{ type: 'header', group: string, count: number } | { type: 'ticket', ticket: Ticket, index: number }> = []
+
+    Object.entries(groupedTickets).forEach(([group, groupTickets]) => {
+      if (groupBy !== "none") {
+        items.push({ type: 'header', group, count: groupTickets.length })
+      }
+      groupTickets.forEach((ticket, index) => {
+        items.push({ type: 'ticket', ticket, index })
+      })
+    })
+
+    return items
+  }, [groupedTickets, groupBy])
+
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 gap-6">
-        <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-        <p className="text-xl font-black text-muted-foreground uppercase tracking-widest">Scanning Log Database...</p>
+      <div className="flex justify-center items-center h-64">
+        <LoadingLogo />
       </div>
     )
   }
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {filteredTickets.length === 0 ? (
         <Card className="border-4 border-dashed border-border/50 bg-muted/20 rounded-[3rem]">
           <CardContent className="py-24">
@@ -157,45 +159,49 @@ export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketL
           </CardContent>
         </Card>
       ) : (
-        Object.entries(groupedTickets).map(([group, groupTickets], groupIndex) => (
-          <div key={`${group}-${groupIndex}`} className="space-y-8">
-            {groupBy !== "none" && (
-              <div className="flex items-center gap-4 px-2">
-                <div className="h-4 w-1 bg-primary rounded-full" />
-                <h3 className="text-sm font-black text-foreground uppercase tracking-[0.3em] flex items-center gap-3">
-                  {group}
-                  <span className="text-[10px] text-muted-foreground font-black px-2 py-0.5 bg-muted rounded-full">
-                    {groupTickets.length} NODES
-                  </span>
-                </h3>
-                <div className="flex-1 h-[2px] bg-gradient-to-r from-border/50 to-transparent" />
-              </div>
-            )}
-            <div className="space-y-10">
-              {groupTickets.map((ticket, index) => {
-                let status = statusConfig[ticket.status] || statusConfig.open
-
-                if (ticket.status === "waiting-external" && ticket.approvalStatus !== 'approved') {
-                  status = {
-                    ...statusConfig["waiting-external"],
-                    label: "WAITING FOR DECISION",
-                    className: "border-amber-600/20 bg-amber-50/20 dark:bg-amber-950/10 animate-pulse",
-                    icon: <Clock className="w-5 h-5 text-amber-600" />
-                  }
-                }
-
-                const isClosed = ticket.status === "closed"
-                const canEdit = ticket.status === "open"
-                const currentStageIndex = workflowStages.findIndex(stage => stage.status === ticket.status)
-
+        <>
+          <div className="space-y-6">
+            {flatItems.map((item, flatIndex) => {
+              if (item.type === 'header') {
                 return (
+                  <div key={`header-${item.group}-${flatIndex}`} className="flex items-center gap-4 px-2 pt-4">
+                    <div className="h-4 w-1 bg-primary rounded-full" />
+                    <h3 className="text-sm font-black text-foreground uppercase tracking-[0.3em] flex items-center gap-3">
+                      {item.group}
+                      <span className="text-[10px] text-muted-foreground font-black px-2 py-0.5 bg-muted rounded-full">
+                        {item.count} NODES
+                      </span>
+                    </h3>
+                    <div className="flex-1 h-[2px] bg-gradient-to-r from-border/50 to-transparent" />
+                  </div>
+                )
+              }
+
+              const ticket = item.ticket
+              const index = item.index
+              let status = statusConfig[ticket.status] || statusConfig.open
+
+              if (ticket.status === "waiting-external" && ticket.approvalStatus !== 'approved') {
+                status = {
+                  ...statusConfig["waiting-external"],
+                  label: "WAITING FOR DECISION",
+                  className: "border-amber-600/20 bg-amber-50/20 dark:bg-amber-950/10 animate-pulse",
+                  icon: <Clock className="w-5 h-5 text-amber-600" />
+                }
+              }
+
+              const isClosed = ticket.status === "closed"
+              const canEdit = ticket.status === "open"
+              const currentStageIndex = workflowStages.findIndex(stage => stage.status === ticket.status)
+
+              return (
+                <LazyTicketItem key={ticket.id} minHeight={500}>
                   <Card
-                    key={ticket.id}
                     className={cn(
                       "border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden group hover:scale-[1.01] hover:shadow-2xl relative",
                       status.className
                     )}
-                    style={{ animationDelay: `${index * 50}ms` }}
+                    style={{ animationDelay: `${(index % 20) * 50}ms` }}
                   >
                     { }
                     <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -294,10 +300,10 @@ export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketL
 
                       { }
                       {ticket.tags && ticket.tags.length > 0 && (
-                        <div className="mb-10 flex flex-wrap gap-2 items-center">
+                        <div className="flex items-center flex-wrap gap-2 mb-6">
                           <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mr-2">System Tags:</span>
-                          {ticket.tags.map(tag => (
-                            <span key={tag} className="px-4 py-1.5 bg-black text-white text-[10px] font-black rounded-full shadow-lg shadow-black/10 uppercase tracking-tighter">
+                          {ticket.tags.map((tag, i) => (
+                            <span key={`${tag}-${i}`} className="px-4 py-1.5 bg-black text-white text-[10px] font-black rounded-full shadow-lg shadow-black/10 uppercase tracking-tighter">
                               {tag}
                             </span>
                           ))}
@@ -432,11 +438,11 @@ export default function TicketList({ filteredTickets, onEdit, groupBy }: TicketL
                       )}
                     </CardContent>
                   </Card>
-                )
-              })}
-            </div>
+                </LazyTicketItem>
+              )
+            })}
           </div>
-        ))
+        </>
       )}
     </div>
   )

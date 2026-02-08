@@ -16,9 +16,11 @@ import StudentFilterPanel from "@/components/student/student-filter-panel"
 import { useEffect } from "react"
 import { getTickets } from "@/lib/ticket-data"
 import { ModeToggle } from "@/components/mode-toggle"
+import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 
 export default function StudentPortal() {
   const [tickets, setTickets] = useState<Ticket[]>([])
+  const [isLoading, setIsLoading] = useState(true)
   const [editingTicket, setEditingTicket] = useState<Ticket | null>(null)
   const [activeTab, setActiveTab] = useState("overview")
 
@@ -37,6 +39,7 @@ export default function StudentPortal() {
   useEffect(() => {
     const loadTickets = () => {
       setTickets(getTickets())
+      setIsLoading(false)
     }
     loadTickets()
     const interval = setInterval(loadTickets, 2000)
@@ -157,7 +160,8 @@ export default function StudentPortal() {
     <div className="flex h-screen bg-background overflow-hidden">
       <StudentSidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="flex-1 overflow-y-auto custom-scrollbar">
+      <main id="main-scroll-container" className="flex-1 overflow-y-auto custom-scrollbar relative">
+        <ScrollToTopButton scrollContainerSelector="#main-scroll-container" />
         <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-8 py-6">
           <div className="flex items-center justify-between">
             <div>
@@ -213,6 +217,7 @@ export default function StudentPortal() {
                 filteredTickets={filteredTickets}
                 onEdit={(ticket) => setEditingTicket(ticket)}
                 groupBy={groupBy}
+                isLoading={isLoading}
               />
             </div>
           )}

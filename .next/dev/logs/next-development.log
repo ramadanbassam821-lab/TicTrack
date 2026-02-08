@@ -1,43 +1,106 @@
-[00:00:01.893] Server  LOG      ✓ Ready in 1264ms
-[00:00:07.719] Server  LOG      ○ Compiling / ...
-[00:00:10.500] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:11.721] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:11.721] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:11.721] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770580259669}
-[00:00:27.192] Server  LOG      ○ Compiling /student ...
-[00:00:28.444] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:02.207] Server  LOG      ✓ Ready in 1411ms
+[00:00:05.911] Server  LOG      ○ Compiling / ...
+[00:00:13.114] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:15.064] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.432] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:15.065] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:00:29.548] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:29.548] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:00:29.549] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770580277509}
+[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:00:15.203] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1770581643180}
+[00:03:07.764] Server  LOG      ✓ Compiled in 545ms
+[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:449:9
+Parsing ecmascript source code failed
+  447 |                   </div>
+  448 |                 </div>
+> 449 |         </>
+      |         ^
+  450 |       )}
+  451 |         </div>
+  452 |       )
+
+Expression expected
+
+Import traces:
+  Client Component Browser:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:442:15
+Parsing ecmascript source code failed
+  440 |                   </Card>
+  441 |                   )
+> 442 |             })}
+      |               ^
+  443 |
+  444 |                   {/* Infinite Scroll Loading & Sentinel */}
+  445 |                   <div id="scroll-sentinel" className="h-20 flex items-center justify-center w-full">
+
+Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+
+Import traces:
+  Client Component Browser:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+[00:03:07.945] Browser ERROR   ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx:449:10
+Parsing ecmascript source code failed
+  447 |                   </div>
+  448 |                 </div>
+> 449 |         </>
+      |          ^^
+  450 |       )}
+  451 |         </div>
+  452 |       )
+
+Unterminated regexp literal
+
+Import traces:
+  Client Component Browser:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Downloads/ITSys/ITSystem/components/student/ticket-list.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
+    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
+[00:04:34.851] Server  LOG      ✓ Compiled in 656ms
