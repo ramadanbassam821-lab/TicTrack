@@ -12,10 +12,82 @@ import TicketForm from "@/components/student/ticket-form"
 
 import StudentSidebar from "@/components/student/student-sidebar"
 import StudentOverview from "@/components/student/student-overview"
+import StudentFilterPanel from "@/components/student/student-filter-panel"
+import { useEffect } from "react"
+import { getTickets } from "@/lib/ticket-data"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export default function StudentPortal() {
+  const [tickets, setTickets] = useState<Ticket[]>([])
   const [editingTicket, setEditingTicket] = useState<Ticket | null>(null)
   const [activeTab, setActiveTab] = useState("overview")
+
+  // Filter State
+  const [searchId, setSearchId] = useState("")
+  const [priorityFilter, setPriorityFilter] = useState("all")
+  const [categoryFilter, setCategoryFilter] = useState("all")
+  const [statusFilter, setStatusFilter] = useState("all")
+  const [tagFilter, setTagFilter] = useState("all")
+  const [groupBy, setGroupBy] = useState("none")
+  const [dateRange, setDateRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
+    from: undefined,
+    to: undefined,
+  })
+
+  useEffect(() => {
+    const loadTickets = () => {
+      setTickets(getTickets())
+    }
+    loadTickets()
+    const interval = setInterval(loadTickets, 2000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const allTags = useMemo(() => {
+    const tags = new Set<string>()
+    tickets.forEach(t => {
+      if (t.tags) t.tags.forEach(tag => tags.add(tag))
+    })
+    return Array.from(tags).sort()
+  }, [tickets])
+
+  const filteredTickets = useMemo(() => {
+    return tickets.filter(ticket => {
+      if (searchId) {
+        const query = searchId.toLowerCase()
+        const matchesId = ticket.id.toLowerCase().includes(query)
+        const matchesDesc = ticket.issueDescription.toLowerCase().includes(query)
+        if (!matchesId && !matchesDesc) return false
+      }
+      if (priorityFilter !== "all" && ticket.priority !== priorityFilter) return false
+      if (categoryFilter !== "all" && ticket.issueCategory !== categoryFilter) return false
+      if (statusFilter !== "all" && ticket.status !== statusFilter) return false
+      if (tagFilter !== "all" && (!ticket.tags || !ticket.tags.includes(tagFilter))) return false
+
+      if (dateRange.from) {
+        const ticketDate = new Date(ticket.createdAt)
+        const startDay = new Date(dateRange.from)
+        startDay.setHours(0, 0, 0, 0)
+
+        const endDay = dateRange.to ? new Date(dateRange.to) : new Date(dateRange.from)
+        endDay.setHours(23, 59, 59, 999)
+
+        if (ticketDate < startDay || ticketDate > endDay) return false
+      }
+
+      return true
+    })
+  }, [tickets, searchId, priorityFilter, categoryFilter, statusFilter, tagFilter, dateRange])
+
+  const clearFilters = () => {
+    setSearchId("")
+    setPriorityFilter("all")
+    setCategoryFilter("all")
+    setStatusFilter("all")
+    setTagFilter("all")
+    setDateRange({ from: undefined, to: undefined })
+    setGroupBy("none")
+  }
 
   const handleLogout = () => {
     window.location.href = "/"
@@ -29,7 +101,6 @@ export default function StudentPortal() {
     if (!editingTicket) return undefined
     return {
       studentName: editingTicket.studentName,
-      department: editingTicket.department as any,
       year: editingTicket.year as any,
       classYear: editingTicket.classYear,
       instructorName: editingTicket.instructorName,
@@ -45,7 +116,7 @@ export default function StudentPortal() {
   if (editingTicket) {
     return (
       <div className="min-h-screen bg-muted/30 relative overflow-x-hidden">
-        {}
+        { }
         <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl opacity-50 translate-y-[-50%]" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl opacity-50 translate-y-[50%]" />
@@ -62,10 +133,11 @@ export default function StudentPortal() {
               >
                 <ArrowLeft className="w-5 h-5" />
               </Button>
-              <div>
+              <div className="flex-1">
                 <h1 className="text-xl font-bold text-foreground">Edit Support Ticket</h1>
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">Update Dispatch #{editingTicket.id}</p>
               </div>
+              <ModeToggle />
             </div>
           </div>
         </header>
@@ -95,23 +167,53 @@ export default function StudentPortal() {
               </h1>
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Student Access / Command Center</p>
             </div>
-            {activeTab === 'tickets' && (
-              <Link href="/student/new-ticket">
-                <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all rounded-xl h-11 px-6">
-                  <Plus className="w-4 h-4" />
-                  <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
-                </Button>
-              </Link>
-            )}
+            <div className="flex items-center gap-4">
+              {activeTab === 'tickets' && (
+                <Link href="/student/new-ticket">
+                  <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all rounded-xl h-11 px-6">
+                    <Plus className="w-4 h-4" />
+                    <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
+                  </Button>
+                </Link>
+              )}
+              <ModeToggle />
+            </div>
           </div>
         </header>
 
         <div className="p-8 max-w-7xl mx-auto w-full">
-          {activeTab === 'overview' && <StudentOverview />}
+          {activeTab !== 'common-issues' && (
+            <StudentFilterPanel
+              searchId={searchId}
+              onSearchIdChange={setSearchId}
+              priorityFilter={priorityFilter}
+              onPriorityFilterChange={setPriorityFilter}
+              categoryFilter={categoryFilter}
+              onCategoryFilterChange={setCategoryFilter}
+              statusFilter={statusFilter}
+              onStatusFilterChange={setStatusFilter}
+              tagFilter={tagFilter}
+              onTagFilterChange={setTagFilter}
+              dateRange={dateRange}
+              onDateRangeChange={setDateRange}
+              allTags={allTags}
+              onReset={clearFilters}
+              filteredCount={filteredTickets.length}
+              totalCount={tickets.length}
+              groupBy={groupBy}
+              onGroupByChange={setGroupBy}
+            />
+          )}
+
+          {activeTab === 'overview' && <StudentOverview tickets={filteredTickets} />}
 
           {activeTab === 'tickets' && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <TicketList onEdit={(ticket) => setEditingTicket(ticket)} />
+              <TicketList
+                filteredTickets={filteredTickets}
+                onEdit={(ticket) => setEditingTicket(ticket)}
+                groupBy={groupBy}
+              />
             </div>
           )}
 

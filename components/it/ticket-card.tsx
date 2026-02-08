@@ -37,14 +37,56 @@ const ProgressIcon = Monitor
 const ResolvedIcon = AlertCircle
 const ClosedIcon = AlertCircle
 
-const statusConfig: Record<TicketStatus, { label: string; color: string; icon: any; order: number }> = {
-  open: { label: "NEW", color: "bg-red-600 text-white", icon: StatusIcon, order: 0 },
-  reopened: { label: "REOPENED", color: "bg-purple-600 text-white", icon: RotateCcw, order: 1 },
-  assigned: { label: "ASSIGNED", color: "bg-orange-600 text-white", icon: AssignedIcon, order: 2 },
-  "in-progress": { label: "IN PROGRESS", color: "bg-red-500 text-white", icon: ProgressIcon, order: 3 },
-  "waiting-external": { label: "WAITING EXTERNAL", color: "bg-amber-600 text-white", icon: Clock, order: 4 },
-  resolved: { label: "RESOLVED", color: "bg-white text-black", icon: ResolvedIcon, order: 5 },
-  closed: { label: "CLOSED", color: "bg-zinc-900 text-zinc-400", icon: ClosedIcon, order: 6 },
+const statusConfig: Record<TicketStatus, { label: string; color: string; cardClass: string; icon: any; order: number }> = {
+  open: {
+    label: "NEW",
+    color: "bg-red-600 text-white",
+    cardClass: "border-red-600/30 bg-red-50/50 dark:bg-red-950/20",
+    icon: StatusIcon,
+    order: 0
+  },
+  reopened: {
+    label: "REOPENED",
+    color: "bg-purple-600 text-white",
+    cardClass: "border-purple-600/30 bg-purple-50/50 dark:bg-purple-950/20",
+    icon: RotateCcw,
+    order: 1
+  },
+  assigned: {
+    label: "ASSIGNED",
+    color: "bg-orange-600 text-white",
+    cardClass: "border-orange-600/30 bg-orange-50/50 dark:bg-orange-950/20",
+    icon: AssignedIcon,
+    order: 2
+  },
+  "in-progress": {
+    label: "IN PROGRESS",
+    color: "bg-red-500 text-white",
+    cardClass: "border-red-500/30 bg-card/60 dark:bg-red-900/10",
+    icon: ProgressIcon,
+    order: 3
+  },
+  "waiting-external": {
+    label: "WAITING EXTERNAL",
+    color: "bg-amber-600 text-white",
+    cardClass: "border-amber-600/30 bg-amber-50/50 dark:bg-amber-950/20",
+    icon: Clock,
+    order: 4
+  },
+  resolved: {
+    label: "RESOLVED",
+    color: "bg-emerald-600 text-white",
+    cardClass: "border-emerald-600/30 bg-emerald-50/50 dark:bg-emerald-950/20",
+    icon: ResolvedIcon,
+    order: 5
+  },
+  closed: {
+    label: "CLOSED",
+    color: "bg-muted text-muted-foreground",
+    cardClass: "border-border/50 bg-muted/20 opacity-70",
+    icon: ClosedIcon,
+    order: 6
+  },
 }
 
 const priorityConfig: Record<Priority, { label: string; color: string }> = {
@@ -105,8 +147,8 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
       <Card className={cn(
         "relative overflow-hidden border-2 transition-all duration-500 group cursor-pointer",
         expanded
-          ? "rounded-3xl border-red-600/30 bg-zinc-900/80 shadow-2xl shadow-red-900/20 mb-8"
-          : "rounded-2xl border-zinc-800/50 bg-zinc-900/40 hover:border-red-500/40 hover:shadow-xl mb-3",
+          ? cn("rounded-3xl shadow-2xl shadow-red-900/20 mb-8 border-red-600/40", status.cardClass.replace("bg-", "bg-opacity-90 bg-"))
+          : cn("rounded-2xl hover:shadow-xl mb-3", status.cardClass),
         isOverdue && "border-red-600/50 bg-red-950/10"
       )}>
 
@@ -136,18 +178,18 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </div>
 
               { }
-              <h3 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-none group-hover:text-red-500 transition-colors">
+              <h3 className="text-3xl md:text-4xl font-black text-foreground tracking-tight leading-none group-hover:text-red-500 transition-colors">
                 {ticket.studentName}
               </h3>
 
               { }
-              <div className="flex items-center gap-3 text-zinc-500 text-xs font-medium">
+              <div className="flex items-center gap-3 text-muted-foreground text-xs font-medium">
                 <div className="flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
                   <span>{ticket.studentId || 'N/A'}</span>
                 </div>
-                <span className="w-1 h-1 bg-zinc-700 rounded-full" />
-                <span className="text-zinc-400">{ticket.studentEmail}</span>
+                <span className="w-1 h-1 bg-border rounded-full" />
+                <span className="text-muted-foreground/80">{ticket.studentEmail}</span>
               </div>
             </div>
 
@@ -163,7 +205,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
 
               <div className={cn(
                 "p-3 rounded-xl transition-all",
-                expanded ? "rotate-180 bg-red-600 text-white" : "bg-zinc-800 text-zinc-400 group-hover:bg-zinc-700"
+                expanded ? "rotate-180 bg-red-600 text-white" : "bg-muted text-muted-foreground group-hover:bg-muted/80"
               )}>
                 <ChevronDown className="w-5 h-5" />
               </div>
@@ -185,20 +227,20 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
             </div>
 
             { }
-            <div className="bg-black/40 border border-zinc-800/50 rounded-2xl p-5">
+            <div className="bg-muted/40 border border-border/50 rounded-2xl p-5">
               <div className="flex items-center gap-2 mb-3">
                 <AlertCircle className="w-4 h-4 text-red-500" />
-                <span className="text-xs font-black text-zinc-500 uppercase tracking-wider">Issue Description</span>
+                <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">Issue Description</span>
               </div>
-              <p className="text-white text-sm leading-relaxed">{ticket.issueDescription}</p>
+              <p className="text-foreground text-sm leading-relaxed">{ticket.issueDescription}</p>
             </div>
 
             { }
             {ticket.tags && ticket.tags.length > 0 && (
               <div className="flex items-center gap-2 flex-wrap">
-                <Tag className="w-4 h-4 text-zinc-600" />
+                <Tag className="w-4 h-4 text-muted-foreground" />
                 {ticket.tags.map((tag, i) => (
-                  <span key={i} className="px-3 py-1 bg-zinc-800/50 border border-zinc-700 rounded-lg text-xs font-bold text-zinc-400">
+                  <span key={i} className="px-3 py-1 bg-muted/50 border border-border rounded-lg text-xs font-bold text-muted-foreground">
                     {tag}
                   </span>
                 ))}
@@ -210,7 +252,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               {ticket.reportFile && (
                 <Button
                   variant="outline"
-                  className="w-full h-12 border-2 border-zinc-700 hover:border-red-600 hover:bg-red-600/10 font-bold rounded-xl"
+                  className="w-full h-12 border-2 border-border hover:border-red-600 hover:bg-red-600/10 font-bold rounded-xl"
                   onClick={(e) => {
                     e.stopPropagation()
                     handleDownloadReport()
@@ -229,15 +271,15 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
             </div>
 
             { }
-            <div className="bg-gradient-to-br from-zinc-900/60 to-black/60 border border-zinc-800/50 rounded-2xl p-6 mt-4">
+            <div className="bg-gradient-to-br from-card/60 to-muted/60 border border-border/50 rounded-2xl p-6 mt-4">
               <div className="flex items-center gap-2 mb-6">
                 <Monitor className="w-4 h-4 text-red-500" />
-                <span className="text-xs font-black text-zinc-500 uppercase tracking-wider">Workflow Status</span>
+                <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">Workflow Status</span>
               </div>
 
               <div className="relative">
                 { }
-                <div className="absolute top-5 left-0 right-0 h-0.5 bg-zinc-800" />
+                <div className="absolute top-5 left-0 right-0 h-0.5 bg-border" />
                 <div
                   className="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000 ease-out"
                   style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
@@ -256,8 +298,8 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                         <div className={cn(
                           "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 relative z-10",
                           isActive && "bg-red-600 text-white shadow-lg shadow-red-600/50 animate-pulse scale-110",
-                          isCompleted && "bg-white text-black",
-                          !isActive && !isCompleted && "bg-zinc-800 text-zinc-600 border-2 border-zinc-700"
+                          isCompleted && "bg-foreground text-background",
+                          !isActive && !isCompleted && "bg-muted text-muted-foreground border-2 border-border"
                         )}>
                           {isCompleted ? (
                             <AlertCircle className="w-5 h-5" />
@@ -270,8 +312,8 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                         <span className={cn(
                           "text-[10px] font-bold uppercase tracking-wide text-center whitespace-nowrap transition-colors",
                           isActive && "text-red-500",
-                          isCompleted && "text-white",
-                          !isActive && !isCompleted && "text-zinc-600"
+                          isCompleted && "text-foreground",
+                          !isActive && !isCompleted && "text-muted-foreground/50"
                         )}>
                           {stage.label}
                         </span>
@@ -293,12 +335,12 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
 
 function InfoBox({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
-    <div className="bg-zinc-800/30 border border-zinc-800/50 rounded-xl p-3">
+    <div className="bg-muted/30 border border-border/50 rounded-xl p-3">
       <div className="flex items-center gap-2 mb-1">
-        <Icon className="w-3.5 h-3.5 text-zinc-600" />
-        <span className="text-[9px] font-black text-zinc-600 uppercase tracking-wide">{label}</span>
+        <Icon className="w-3.5 h-3.5 text-muted-foreground/60" />
+        <span className="text-[9px] font-black text-muted-foreground/60 uppercase tracking-wide">{label}</span>
       </div>
-      <p className="text-sm font-bold text-white capitalize truncate">{value}</p>
+      <p className="text-sm font-bold text-foreground capitalize truncate">{value}</p>
     </div>
   )
 }

@@ -41,13 +41,15 @@ export default function UpdateTicketPage() {
     const router = useRouter()
     const [ticket, setTicket] = useState<Ticket | null>(null)
     const [loading, setLoading] = useState(true)
-    const [saving, setSaving] = useState(false)
+    const [saving, setSaving] = useState(false)
+
     const [status, setStatus] = useState<TicketStatus>("open")
     const [priority, setPriority] = useState<Priority>("low")
     const [notes, setNotes] = useState("")
     const [internalNotes, setInternalNotes] = useState("")
     const [tags, setTags] = useState<string[]>([])
-    const [tagInput, setTagInput] = useState("")
+    const [tagInput, setTagInput] = useState("")
+
     const [isExternal, setIsExternal] = useState(false)
     const [externalCompany, setExternalCompany] = useState("")
     const [trackingNumber, setTrackingNumber] = useState("")
@@ -76,7 +78,8 @@ export default function UpdateTicketPage() {
 
     const handleSave = async () => {
         if (!ticket) return
-        setSaving(true)
+        setSaving(true)
+
         updateTicket(ticket.id, {
             status,
             priority,
@@ -87,11 +90,13 @@ export default function UpdateTicketPage() {
             externalRepairCompany: externalCompany,
             externalTrackingNumber: trackingNumber,
             estimatedRepairTime,
-        })
+        })
+
         if (status === "resolved" || status === "closed") {
             useFireworksStore.getState().trigger(5000)
             router.push("/it")
-        } else {
+        } else {
+
             await new Promise(resolve => setTimeout(resolve, 800))
             router.push("/it")
         }
@@ -99,7 +104,8 @@ export default function UpdateTicketPage() {
         if (status !== "resolved" && status !== "closed") {
             setSaving(false)
         }
-    }
+    }
+
     const addNewTag = () => {
         const trimmed = tagInput.trim()
         if (trimmed && !tags.includes(trimmed)) {
@@ -118,13 +124,13 @@ export default function UpdateTicketPage() {
     }
 
     if (loading) return (
-        <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="min-h-screen bg-background flex items-center justify-center">
             <div className="w-16 h-16 border-4 border-red-600 border-t-transparent rounded-full animate-spin" />
         </div>
     )
 
     if (!ticket) return (
-        <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white gap-4">
+        <div className="min-h-screen bg-background flex flex-col items-center justify-center text-foreground gap-4">
             <AlertCircle className="w-16 h-16 text-red-600" />
             <h1 className="text-2xl font-bold">Ticket Not Found</h1>
             <Button onClick={() => router.push("/it")}>Return to Dashboard</Button>
@@ -132,38 +138,38 @@ export default function UpdateTicketPage() {
     )
 
     return (
-        <div className="min-h-screen bg-black text-zinc-100 font-sans selection:bg-red-500/30">
+        <div className="min-h-screen bg-background text-foreground font-sans selection:bg-red-500/30">
 
 
 
-            {}
+            { }
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[100px]" />
                 <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[100px]" />
             </div>
 
-            <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-zinc-800">
+            <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
                 <div className="container mx-auto px-6 py-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
                             <Button
                                 variant="ghost"
                                 onClick={() => router.push("/it")}
-                                className="hover:bg-zinc-800 rounded-full w-10 h-10 p-0"
+                                className="hover:bg-muted rounded-full w-10 h-10 p-0"
                             >
                                 <ArrowLeft className="w-5 h-5" />
                             </Button>
                             <div>
                                 <div className="flex items-center gap-3">
                                     <h1 className="text-xl font-bold tracking-tight">Ticket Command</h1>
-                                    <Badge variant="outline" className="text-zinc-400 border-zinc-700 bg-zinc-900/50">
+                                    <Badge variant="outline" className="text-muted-foreground border-border bg-muted/50">
                                         {ticket.id}
                                     </Badge>
                                 </div>
-                                <div className="flex items-center gap-2 text-xs font-bold text-zinc-500 uppercase tracking-widest mt-1">
+                                <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">
                                     <User className="w-3 h-3" />
                                     {ticket.studentName}
-                                    <span className="text-zinc-700 mx-1">•</span>
+                                    <span className="text-border mx-1">•</span>
                                     <Monitor className="w-3 h-3" />
                                     {ticket.deviceType}
                                 </div>
@@ -174,7 +180,7 @@ export default function UpdateTicketPage() {
                             <Button
                                 variant="outline"
                                 onClick={() => router.push("/it")}
-                                className="border-zinc-700 bg-transparent hover:bg-zinc-800 text-zinc-300 font-bold"
+                                className="border-border bg-transparent hover:bg-muted text-foreground/80 font-bold"
                             >
                                 Cancel
                             </Button>
@@ -203,12 +209,12 @@ export default function UpdateTicketPage() {
             <main className="container mx-auto px-6 py-8 pb-32 max-w-7xl">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                    {}
+                    { }
                     <div className="lg:col-span-2 space-y-8">
 
-                        {}
-                        <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8">
-                            <h2 className="text-zinc-400 text-xs font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                        { }
+                        <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-8">
+                            <h2 className="text-muted-foreground text-xs font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                                 <CheckCircle2 className="w-4 h-4 text-red-500" />
                                 Workflow Status
                             </h2>
@@ -225,7 +231,7 @@ export default function UpdateTicketPage() {
                                                 "relative flex flex-col items-start p-5 rounded-2xl border-2 transition-all duration-300 group overflow-hidden text-left",
                                                 isActive
                                                     ? "border-red-500 bg-red-500/10 shadow-lg shadow-red-900/20 scale-[1.02]"
-                                                    : "border-zinc-800 bg-black/60 hover:bg-zinc-800 hover:border-zinc-700"
+                                                    : "border-border bg-muted/40 hover:bg-muted hover:border-border"
                                             )}
                                         >
                                             {isActive && (
@@ -234,7 +240,7 @@ export default function UpdateTicketPage() {
 
                                             <div className={cn(
                                                 "p-3 rounded-xl mb-3 transition-colors",
-                                                isActive ? option.color : "bg-zinc-800 text-zinc-400 group-hover:text-white"
+                                                isActive ? option.color : "bg-muted text-muted-foreground group-hover:text-foreground"
                                             )}>
                                                 <Icon className={cn("w-6 h-6", isActive && "text-white")} />
                                             </div>
@@ -242,11 +248,11 @@ export default function UpdateTicketPage() {
                                             <div className="space-y-1">
                                                 <span className={cn(
                                                     "block font-black text-sm",
-                                                    isActive ? "text-white" : "text-zinc-400 group-hover:text-white"
+                                                    isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                                                 )}>
                                                     {option.label}
                                                 </span>
-                                                <span className="block text-xs font-medium text-zinc-500 line-clamp-2">
+                                                <span className="block text-xs font-medium text-muted-foreground/60 line-clamp-2">
                                                     {option.desc}
                                                 </span>
                                             </div>
@@ -256,11 +262,11 @@ export default function UpdateTicketPage() {
                             </div>
                         </div>
 
-                        {}
+                        { }
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {}
-                            <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8 flex flex-col h-full">
-                                <h2 className="text-zinc-400 text-xs font-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                            { }
+                            <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-8 flex flex-col h-full">
+                                <h2 className="text-muted-foreground text-xs font-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                     <FileText className="w-4 h-4 text-blue-500" />
                                     Resolution Notes (Public)
                                 </h2>
@@ -269,17 +275,17 @@ export default function UpdateTicketPage() {
                                         value={notes}
                                         onChange={(e) => setNotes(e.target.value)}
                                         placeholder="Describe the solution or current status for the student..."
-                                        className="w-full h-full min-h-[200px] bg-black/60 border-2 border-zinc-800 rounded-xl resize-none focus-visible:ring-blue-500/20 focus-visible:border-blue-500/50 p-4 text-sm font-medium leading-relaxed"
+                                        className="w-full h-full min-h-[200px] bg-muted/40 border-2 border-border rounded-xl resize-none focus-visible:ring-blue-500/20 focus-visible:border-blue-500/50 p-4 text-sm font-medium leading-relaxed"
                                     />
-                                    <div className="absolute bottom-4 right-4 text-[10px] font-bold text-zinc-600 bg-zinc-900/80 px-2 py-1 rounded">
+                                    <div className="absolute bottom-4 right-4 text-[10px] font-bold text-muted-foreground bg-muted/80 px-2 py-1 rounded">
                                         VISIBLE TO STUDENT
                                     </div>
                                 </div>
                             </div>
 
-                            {}
-                            <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-8 flex flex-col h-full relative overflow-hidden">
-                                {}
+                            { }
+                            <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-8 flex flex-col h-full relative overflow-hidden">
+                                { }
                                 <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                                     <AlertTriangle className="w-32 h-32" />
                                 </div>
@@ -293,19 +299,19 @@ export default function UpdateTicketPage() {
                                         value={internalNotes}
                                         onChange={(e) => setInternalNotes(e.target.value)}
                                         placeholder="Technical details, admin notes, hidden observations..."
-                                        className="w-full h-full min-h-[200px] bg-amber-950/10 border-2 border-amber-900/20 rounded-xl resize-none focus-visible:ring-amber-500/20 focus-visible:border-amber-500/30 p-4 text-sm font-medium leading-relaxed text-amber-100/80 placeholder:text-amber-900/40"
+                                        className="w-full h-full min-h-[200px] bg-amber-950/10 dark:bg-amber-950/10 border-2 border-amber-950/20 rounded-xl resize-none focus-visible:ring-amber-500/20 focus-visible:border-amber-500/30 p-4 text-sm font-medium leading-relaxed text-amber-900 dark:text-amber-100/80 placeholder:text-amber-900/40"
                                     />
-                                    <div className="absolute bottom-4 right-4 text-[10px] font-bold text-amber-700 bg-amber-950/40 px-2 py-1 rounded border border-amber-900/20">
+                                    <div className="absolute bottom-4 right-4 text-[10px] font-bold text-amber-700 bg-amber-100/40 dark:bg-amber-950/40 px-2 py-1 rounded border border-amber-950/20">
                                         IT STAFF ONLY
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {}
+                        { }
                         {(status === "waiting-external" || isExternal) && (
-                            <div className="bg-gradient-to-br from-amber-950/30 to-black rounded-[2rem] border-2 border-amber-900/30 p-8 animate-in fade-in slide-in-from-top-4 relative overflow-hidden">
-                                {}
+                            <div className="bg-gradient-to-br from-amber-600/5 to-background dark:from-amber-950/30 dark:to-black rounded-[2rem] border-2 border-amber-600/20 dark:border-amber-900/30 p-8 animate-in fade-in slide-in-from-top-4 relative overflow-hidden">
+                                { }
                                 <div className="absolute top-0 right-0 p-4">
                                     {ticket.approvalStatus === 'approved' ? (
                                         <Badge className="bg-green-600 hover:bg-green-700 text-white border-0 px-3 py-1 text-xs font-black uppercase tracking-wider">Approved</Badge>
@@ -328,27 +334,27 @@ export default function UpdateTicketPage() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-black text-zinc-500 uppercase">Vendor / Company</Label>
+                                        <Label className="text-xs font-black text-muted-foreground uppercase">Vendor / Company</Label>
                                         <div className="relative">
                                             <Input
                                                 value={externalCompany}
                                                 onChange={(e) => setExternalCompany(e.target.value)}
                                                 placeholder="e.g. Official HP Service Center"
-                                                className="h-14 bg-black/40 border-zinc-800 rounded-xl font-bold pl-12 focus-visible:border-amber-500/50"
+                                                className="h-14 bg-muted/40 border-border rounded-xl font-bold pl-12 focus-visible:border-amber-500/50"
                                             />
-                                            <Settings className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-600" />
+                                            <Settings className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-black text-zinc-500 uppercase">Tracking / Ref Number</Label>
+                                        <Label className="text-xs font-black text-muted-foreground uppercase">Tracking / Ref Number</Label>
                                         <div className="relative">
                                             <Input
                                                 value={ticket.externalTrackingNumber || "Auto-generated on save"}
                                                 disabled
-                                                className="h-14 bg-black/20 border-zinc-800/50 rounded-xl font-bold pl-12 text-zinc-500 italic cursor-not-allowed"
+                                                className="h-14 bg-muted/20 border-border/50 rounded-xl font-bold pl-12 text-muted-foreground/60 italic cursor-not-allowed"
                                             />
-                                            <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-700" />
+                                            <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/40" />
                                         </div>
                                     </div>
                                 </div>
@@ -362,25 +368,25 @@ export default function UpdateTicketPage() {
                             </div>
                         )}                    </div>
 
-                    {}
+                    { }
                     <div className="space-y-6">
 
-                        {}
-                        <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-6 space-y-6">
-                            <h3 className="text-xs font-black text-zinc-500 uppercase tracking-widest border-b border-zinc-800 pb-4">
+                        { }
+                        <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-6 space-y-6">
+                            <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest border-b border-border pb-4">
                                 Ticket Details
                             </h3>
 
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-[10px] font-bold text-zinc-600 uppercase">Priority Level</label>
+                                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Priority Level</label>
                                     <Select value={priority} onValueChange={(v) => setPriority(v as Priority)}>
-                                        <SelectTrigger className="w-full h-12 bg-black border-zinc-800 rounded-xl font-bold mt-1.5 focus:ring-zinc-700">
+                                        <SelectTrigger className="w-full h-12 bg-muted/40 border-border rounded-xl font-bold mt-1.5 focus:ring-border">
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                                        <SelectContent className="bg-popover border-border text-foreground">
                                             {priorityOptions.map(p => (
-                                                <SelectItem key={p.value} value={p.value} className="font-bold cursor-pointer focus:bg-zinc-800">
+                                                <SelectItem key={p.value} value={p.value} className="font-bold cursor-pointer focus:bg-muted">
                                                     <span className={cn("mr-2", p.color)}>●</span> {p.label}
                                                 </SelectItem>
                                             ))}
@@ -389,23 +395,23 @@ export default function UpdateTicketPage() {
                                 </div>
 
                                 <div>
-                                    <label className="text-[10px] font-bold text-zinc-600 uppercase">Est. Completion</label>
+                                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Est. Completion</label>
                                     <div className="relative mt-1.5">
                                         <Input
                                             value={estimatedRepairTime}
                                             onChange={(e) => setEstimatedRepairTime(e.target.value)}
                                             placeholder="e.g. 2 Days"
-                                            className="h-12 bg-black border-zinc-800 rounded-xl font-bold pl-10"
+                                            className="h-12 bg-muted/40 border-border rounded-xl font-bold pl-10"
                                         />
-                                        <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
+                                        <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {}
-                        <div className="bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-zinc-800 p-6">
-                            <h3 className="text-xs font-black text-zinc-500 uppercase tracking-widest border-b border-zinc-800 pb-4 mb-4">
+                        { }
+                        <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-6">
+                            <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest border-b border-border pb-4 mb-4">
                                 Smart Tags
                             </h3>
 
@@ -414,7 +420,7 @@ export default function UpdateTicketPage() {
                                     <Badge
                                         key={tag}
                                         variant="secondary"
-                                        className="bg-zinc-800 text-zinc-300 hover:bg-red-900/30 hover:text-red-400 cursor-pointer pl-3 pr-2 py-1.5 rounded-lg transition-colors group"
+                                        className="bg-muted text-muted-foreground hover:bg-red-600/10 hover:text-red-600 cursor-pointer pl-3 pr-2 py-1.5 rounded-lg transition-colors group"
                                         onClick={() => toggleTag(tag)}
                                     >
                                         #{tag}
@@ -429,43 +435,43 @@ export default function UpdateTicketPage() {
                                     onChange={(e) => setTagInput(e.target.value)}
                                     onKeyDown={(e) => e.key === "Enter" && addNewTag()}
                                     placeholder="Add new tag..."
-                                    className="h-12 bg-black border-zinc-800 rounded-xl pr-12 text-sm font-medium placeholder:text-zinc-700"
+                                    className="h-12 bg-muted/40 border-border rounded-xl pr-12 text-sm font-medium placeholder:text-muted-foreground/40"
                                 />
                                 <Button
                                     size="sm"
                                     variant="ghost"
                                     onClick={addNewTag}
-                                    className="absolute right-1 top-1 bottom-1 w-10 p-0 rounded-lg hover:bg-zinc-800 text-zinc-500 hover:text-white"
+                                    className="absolute right-1 top-1 bottom-1 w-10 p-0 rounded-lg hover:bg-muted text-muted-foreground/60 hover:text-foreground"
                                 >
                                     <Check className="w-4 h-4" />
                                 </Button>
                             </div>
                         </div>
 
-                        {}
-                        <div className="bg-zinc-900/80 rounded-[2rem] border border-zinc-800 p-6">
+                        { }
+                        <div className="bg-card/80 rounded-[2rem] border border-border p-6 shadow-xl">
                             <div className="flex items-center gap-4 mb-4">
-                                <div className="w-12 h-12 bg-gradient-to-br from-zinc-800 to-black rounded-full flex items-center justify-center border border-zinc-700 shadow-inner">
-                                    <User className="w-5 h-5 text-zinc-400" />
+                                <div className="w-12 h-12 bg-gradient-to-br from-muted to-background rounded-full flex items-center justify-center border border-border shadow-inner">
+                                    <User className="w-5 h-5 text-muted-foreground" />
                                 </div>
                                 <div>
-                                    <h4 className="font-black text-white leading-tight">{ticket.studentName}</h4>
-                                    <p className="text-xs font-bold text-zinc-500">{ticket.studentId}</p>
+                                    <h4 className="font-black text-foreground leading-tight">{ticket.studentName}</h4>
+                                    <p className="text-xs font-bold text-muted-foreground/60">{ticket.studentId}</p>
                                 </div>
                             </div>
 
                             <div className="space-y-3 text-sm font-medium">
-                                <div className="flex justify-between border-b border-zinc-800/50 pb-2">
-                                    <span className="text-zinc-600">Department</span>
-                                    <span className="text-zinc-300">{ticket.department}</span>
+                                <div className="flex justify-between border-b border-border/50 pb-2">
+                                    <span className="text-muted-foreground/60">Department</span>
+                                    <span className="text-foreground/80">{ticket.department}</span>
                                 </div>
-                                <div className="flex justify-between border-b border-zinc-800/50 pb-2">
-                                    <span className="text-zinc-600">Year</span>
-                                    <span className="text-zinc-300 capitalize">{ticket.year}</span>
+                                <div className="flex justify-between border-b border-border/50 pb-2">
+                                    <span className="text-muted-foreground/60">Year</span>
+                                    <span className="text-foreground/80 capitalize">{ticket.year}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-zinc-600">Device</span>
-                                    <span className="text-zinc-300 text-right">{ticket.deviceType}</span>
+                                    <span className="text-muted-foreground/60">Device</span>
+                                    <span className="text-foreground/80 text-right">{ticket.deviceType}</span>
                                 </div>
                             </div>
                         </div>

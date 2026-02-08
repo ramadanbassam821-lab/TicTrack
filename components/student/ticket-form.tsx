@@ -33,7 +33,6 @@ import { cn } from "@/lib/utils"
 
 const ticketSchema = z.object({
   studentName: z.string().min(2, "Name must be at least 2 characters"),
-  department: z.enum(["IS", "CS"]),
   year: z.enum(["senior", "wheeler", "junior"]),
   classYear: z.string().min(1, "Please select your class"),
   instructorName: z.string().min(2, "Instructor name is required"),
@@ -52,7 +51,6 @@ const ticketSchema = z.object({
 type TicketValues = z.infer<typeof ticketSchema>
 
 const defaultValues: Partial<TicketValues> = {
-  department: "IS",
   year: "senior",
   deviceType: "HP Zbook G3",
   priority: "low",
@@ -281,7 +279,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const handleNext = async () => {
     let valid = false
     if (currentStep === 1) {
-      valid = await trigger(["studentName", "department", "year", "classYear", "instructorName"])
+      valid = await trigger(["studentName", "year", "classYear", "instructorName"])
     } else if (currentStep === 2) {
       valid = await trigger(["deviceType", "deviceMacAddress"])
     }
@@ -332,7 +330,6 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         const { updateTicket } = await import("@/lib/ticket-data")
         updateTicket(editingTicketId, {
           studentName: data.studentName,
-          department: data.department as any,
           year: data.year as any,
           classYear: data.classYear,
           instructorName: data.instructorName,
@@ -353,7 +350,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           studentId,
           studentName: data.studentName,
           studentEmail: `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,
-          department: data.department as any,
+          department: "IS",
           year: data.year as any,
           classYear: data.classYear,
           instructorName: data.instructorName,
@@ -514,490 +511,493 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
       { }
       <main className="flex-1 space-y-8 animate-in fade-in slide-in-from-right-12 duration-500">
         <Form {...form}>
-          <div
-            className="space-y-12"
-          >
-
-            { }
-            {currentStep === 1 && (
-              <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
-                <div className="space-y-2">
-                  <h1 className="text-5xl font-black tracking-tighter">Who are you?</h1>
-                  <p className="text-xl text-muted-foreground font-bold">Verify your identity to proceed with support.</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
-                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
-                    <User className="w-6 h-6" />
-                  </div>
-                  <FormField
-                    control={form.control}
-                    name="studentName"
-                    render={({ field }) => (
-                      <FormItem className="space-y-3">
-                        <FormLabel className="text-lg font-black tracking-tight">Full Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all shadow-inner bg-muted/20" {...field} />
-                        </FormControl>
-                        <FormMessage className="font-bold" />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="instructorName"
-                    render={({ field }) => (
-                      <FormItem className="space-y-3">
-                        <FormLabel className="text-lg font-black tracking-tight">Session Instructor</FormLabel>
-                        <Popover open={instructorOpen} onOpenChange={setInstructorOpen}>
-                          <PopoverTrigger asChild>
-                            <FormControl>
-                              <Button
-                                variant="outline"
-                                className={cn("w-full h-16 justify-between text-lg font-bold rounded-2xl border-b-4 bg-muted/20 group", !field.value && "text-muted-foreground")}
-                              >
-                                {field.value || "Select instructor..."}
-                                <ChevronsUpDown className="ml-2 h-6 w-6 shrink-0 opacity-50 group-hover:text-primary transition-colors" />
-                              </Button>
-                            </FormControl>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-[--radix-popover-trigger-width] p-0 rounded-2xl border-2" align="start">
-                            <Command className="rounded-2xl">
-                              <CommandInput placeholder="Search staff..." className="h-12 font-bold" />
-                              <CommandList className="max-h-80 custom-scrollbar">
-                                <CommandEmpty className="font-bold py-6 text-muted-foreground">Technician not found</CommandEmpty>
-                                {INSTRUCTORS.map((group) => (
-                                  <CommandGroup key={group.label} heading={group.label} className="font-black p-2">
-                                    {group.options.map((name) => (
-                                      <CommandItem
-                                        value={name}
-                                        key={name}
-                                        className="py-4 px-4 rounded-xl font-bold cursor-pointer hover:bg-primary/5"
-                                        onSelect={() => {
-                                          form.setValue("instructorName", name, { shouldValidate: true })
-                                          setInstructorOpen(false)
-                                        }}
-                                      >
-                                        <Check className={cn("mr-3 h-5 w-5 text-primary", name === field.value ? "opacity-100" : "opacity-0")} />
-                                        {name}
-                                      </CommandItem>
-                                    ))}
-                                  </CommandGroup>
-                                ))}
-                              </CommandList>
-                            </Command>
-                          </PopoverContent>
-                        </Popover>
-                        <FormMessage className="font-bold" />
-                      </FormItem>
-                    )}
-                  />
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:col-span-2">
-                    <FormField
-                      control={form.control}
-                      name="department"
-                      render={({ field }) => (
-                        <FormItem className="space-y-3">
-                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Department</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-xl border-2">
-                              <SelectItem value="IS" className="font-black py-3">INFORMATION SYSTEMS</SelectItem>
-                              <SelectItem value="CS" className="font-black py-3">COMPUTER SCIENCE</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="year"
-                      render={({ field }) => (
-                        <FormItem className="space-y-3">
-                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Grade Year</FormLabel>
-                          <Select onValueChange={(val) => { field.onChange(val); setValue("classYear", "") }} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-xl border-2">
-                              <SelectItem value="senior" className="font-black py-3">SENIOR</SelectItem>
-                              <SelectItem value="wheeler" className="font-black py-3">WHEELER</SelectItem>
-                              <SelectItem value="junior" className="font-black py-3">JUNIOR</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="classYear"
-                      render={({ field }) => (
-                        <FormItem className="space-y-3">
-                          <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Specific Class</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value || ""}>
-                            <FormControl>
-                              <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
-                                <SelectValue placeholder="Select..." />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-xl border-2">
-                              {getClassOptions().map((opt) => (
-                                <SelectItem key={opt.value} value={opt.value} className="font-black py-3 uppercase">{opt.label}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            { }
-            {currentStep === 2 && (
-              <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
-                <div className="space-y-2">
-                  <h1 className="text-5xl font-black tracking-tighter">Your Machine</h1>
-                  <p className="text-xl text-muted-foreground font-bold">We need to identify the exact hardware you're using.</p>
-                </div>
-
-                <div className="space-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
-                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
-                    <Settings className="w-6 h-6" />
-                  </div>
-
-                  <FormField
-                    control={form.control}
-                    name="deviceType"
-                    render={({ field }) => (
-                      <FormItem className="space-y-4">
-                        <FormLabel className="text-lg font-black tracking-tight">Select Device Model</FormLabel>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-                          {["HP Zbook G3", "HP Silver", "Dell Latitude"].map((device) => (
-                            <div
-                              key={device}
-                              onClick={() => field.onChange(device)}
-                              className={cn(
-                                "cursor-pointer border-3 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 transition-all duration-500 group",
-                                field.value === device
-                                  ? "border-primary bg-primary/5 shadow-2xl scale-[1.03] z-10"
-                                  : "border-border hover:border-primary/30 hover:bg-muted/50"
-                              )}
-                            >
-                              <div className={cn(
-                                "p-5 rounded-full transition-all duration-500 group-hover:rotate-12",
-                                field.value === device ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-muted text-muted-foreground"
-                              )}>
-                                <Monitor className="w-10 h-10" />
-                              </div>
-                              <span className="font-black text-lg tracking-tight">{device}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </FormItem>
-                    )}
-                  />
-
-                  <div className="pt-6 border-t border-border/50">
-                    <FormField
-                      control={form.control}
-                      name="deviceMacAddress"
-                      render={({ field }) => (
-                        <FormItem className="space-y-4">
-                          <div className="flex items-center justify-between">
-                            <FormLabel className="text-lg font-black tracking-tight">Hardware ID (MAC Address)</FormLabel>
-                            <button
-                              type="button"
-                              onClick={() => setShowMacHelper(true)}
-                              className="text-xs font-black text-primary hover:underline flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full transition-all"
-                            >
-                              <HelpCircle className="w-4 h-4" />
-                              MANUAL INSTRUCTIONS
-                            </button>
-                          </div>
-                          <FormControl>
-                            <div className="flex gap-6 items-center">
-                              <Input
-                                placeholder="AA:BB:CC:DD:EE:FF"
-                                {...field}
-                                onChange={(e) => handleMacChange(e, field.onChange)}
-                                maxLength={17}
-                                className="h-20 text-4xl font-black font-mono tracking-[0.2em] uppercase border-4 text-center rounded-2xl bg-muted/20 focus-visible:ring-primary/20 transition-all flex-1"
-                              />
-                              <Button
-                                type="button"
-                                className="h-20 px-12 font-black bg-primary text-white hover:bg-primary/90 text-2xl shadow-xl shadow-primary/20 border-b-8 border-primary-foreground/20 rounded-2xl transition-all active:translate-y-1 active:border-b-4 disabled:opacity-50"
-                                onClick={handleGetDeviceInfo}
-                                disabled={isFetchingInfo}
-                              >
-                                {isFetchingInfo ? <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" /> : "AUTO FETCH"}
-                              </Button>
-                            </div>
-                          </FormControl>
-                          <FormDescription className="text-sm font-bold text-muted-foreground italic flex items-center gap-2">
-                            <Shield className="w-4 h-4 text-green-500" /> Standard IT protocol for hardware audit and precise remote support.
-                          </FormDescription>
-                          <FormMessage className="font-bold" />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="pt-6 border-t border-border/50">
-                    <FormField
-                      control={form.control}
-                      name="hostName"
-                      render={({ field }) => (
-                        <FormItem className="space-y-4">
-                          <FormLabel className="text-lg font-black tracking-tight">Host Name</FormLabel>
-                          <FormControl>
-                            <Input
-                              {...field}
-                              readOnly
-                              placeholder="Not fetched yet"
-                              className="h-16 text-2xl font-black rounded-2xl bg-muted/40 border-2"
-                            />
-                          </FormControl>
-                          <FormDescription className="text-sm font-bold text-muted-foreground italic">
-                            Automatically detected computer name.
-                          </FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            { }
-            {currentStep === 3 && (
-              <div className="space-y-12 animate-in fade-in zoom-in-95 duration-500">
-                <div className="space-y-2">
-                  <h1 className="text-5xl font-black tracking-tighter">Issue Report</h1>
-                  <p className="text-xl text-muted-foreground font-bold">Describe the exact nature of the digital malfunction.</p>
-                </div>
-
-                { }
-                <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm space-y-8 relative">
-                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h2 className="text-2xl font-black tracking-tight">Quick Assist Hub</h2>
-                    <p className="text-muted-foreground font-bold">Select a preset to auto-fill common issues.</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {QUICK_PICKS.map((pick) => (
-                      <button
-                        key={pick.label}
-                        type="button"
-                        onClick={() => handleQuickPick(pick)}
-                        className="text-left p-6 border-3 bg-muted/20 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group flex gap-5 items-center shadow-inner hover:shadow-xl"
-                      >
-                        <div className="p-4 bg-primary text-white rounded-2xl shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all">
-                          {pick.icon}
-                        </div>
-                        <div>
-                          <div className="font-black text-lg tracking-tight group-hover:text-primary transition-colors">{pick.label}</div>
-                          <div className="text-xs text-muted-foreground font-bold line-clamp-1">{pick.description}</div>
-                        </div>
-                      </button>
+          <div className="space-y-8">
+            {/* Sticky Action Bar */}
+            <div className="sticky top-[73px] lg:top-[81px] z-30 -mx-4 px-4 py-4 bg-background/80 backdrop-blur-xl border-b border-border/50 flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-500">
+              <div className="flex items-center gap-6">
+                <div className="hidden sm:flex flex-col">
+                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Mission Progress</span>
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3].map((s) => (
+                      <div
+                        key={s}
+                        className={cn(
+                          "h-1.5 w-8 rounded-full transition-all duration-500",
+                          currentStep >= s ? "bg-primary shadow-[0_0_10px_rgba(239,68,68,0.3)]" : "bg-muted"
+                        )}
+                      />
                     ))}
                   </div>
                 </div>
-
-                { }
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                  { }
-                  <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-8">
-                    <div className="space-y-6">
-                      <FormField
-                        control={form.control}
-                        name="issueCategory"
-                        render={({ field }) => (
-                          <FormItem className="space-y-2">
-                            <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Target Domain</FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value}>
-                              <FormControl>
-                                <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
-                                  <SelectValue />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent className="rounded-xl border-2">
-                                <SelectItem value="software" className="font-black py-4">SOFTWARE / OPERATING SYSTEM</SelectItem>
-                                <SelectItem value="hardware" className="font-black py-4">HARDWARE / PERIPHERAL</SelectItem>
-                                <SelectItem value="network" className="font-black py-4">NETWORK / ARCHITECTURE</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="priority"
-                        render={({ field }) => (
-                          <FormItem className="space-y-2">
-                            <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Impact Severity</FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value}>
-                              <FormControl>
-                                <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
-                                  <SelectValue />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent className="rounded-xl border-2">
-                                <SelectItem value="low" className="font-black py-4">LOW (NORMAL OPERATIONS)</SelectItem>
-                                <SelectItem value="medium" className="font-black py-4">MEDIUM (IMPEDED)</SelectItem>
-                                <SelectItem value="high" className="font-black py-4 text-primary">HIGH (NON-OPERATIONAL)</SelectItem>
-                                <SelectItem value="critical" className="font-black py-4 text-red-600 dark:text-red-500">CRITICAL (SYSTEM OUTAGE)</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  </div>
-
-                  { }
-                  <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-6 flex flex-col">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-sm font-black text-muted-foreground tracking-widest uppercase">Global Issue Tags</Label>
-                      <span className="text-[10px] bg-primary text-white font-black px-3 py-1 rounded-full shadow-md">{selectedTags.length} SELECTED</span>
-                    </div>
-
-                    <div className="flex gap-2">
-                      <div className="relative flex-1 group">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                        <Input
-                          placeholder="Find or type a name..."
-                          value={tagSearch}
-                          onChange={(e) => setTagSearch(e.target.value)}
-                          className="h-14 pl-12 text-base font-black border-2 rounded-xl bg-muted/20 focus-visible:ring-0 focus-visible:border-primary transition-all"
-                          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addNewTag(); } }}
-                        />
-                      </div>
-                      <Button
-                        type="button"
-                        onClick={addNewTag}
-                        disabled={!tagSearch.trim()}
-                        className="h-14 px-6 bg-primary text-white font-black rounded-xl border-b-4 border-primary-foreground/20 active:translate-y-0.5 active:border-b-2 transition-all uppercase text-xs tracking-tighter"
-                      >
-                        <Plus className="w-5 h-5" /> Save Global
-                      </Button>
-                    </div>
-
-                    <div className="flex-1 flex flex-wrap gap-2 overflow-y-auto max-h-[160px] p-3 border-2 border-dashed rounded-xl bg-muted/5 custom-scrollbar transition-all">
-                      {filteredTags.map(tag => {
-                        const isSelected = selectedTags.includes(tag)
-                        return (
-                          <button
-                            key={tag}
-                            type="button"
-                            onClick={() => toggleTag(tag)}
-                            className={cn(
-                              "relative px-5 py-2.5 rounded-full text-xs font-black transition-all border-2",
-                              isSelected
-                                ? "bg-primary border-primary text-white shadow-xl shadow-primary/20 scale-105 z-10"
-                                : "bg-card border-border hover:border-primary hover:text-primary active:scale-95"
-                            )}
-                          >
-                            {tag}
-                            {isSelected && <div className="absolute -top-1.5 -right-1.5 bg-white text-primary rounded-full p-0.5 shadow-md border border-primary"><Check className="w-2 h-2 stroke-[4]" /></div>}
-                          </button>
-                        )
-                      })}
-                      {filteredTags.length === 0 && <div className="w-full text-center py-6 text-muted-foreground text-xs font-black italic">No records. Use "Save Global" to contribute!</div>}
-                    </div>
-                  </div>
-                </div>
-
-                { }
-                <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative space-y-6">
-                  <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
-                    <MessageSquare className="w-6 h-6" />
-                  </div>
-                  <FormField
-                    control={form.control}
-                    name="issueDescription"
-                    render={({ field }) => (
-                      <FormItem className="space-y-4">
-                        <FormLabel className="text-2xl font-black tracking-tight">Technical Description</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Provide as much detail as possible. What happened? When? What steps did you take?"
-                            className="min-h-[220px] text-xl font-bold border-2 rounded-3xl bg-muted/20 p-8 focus-visible:ring-primary/20 transition-all shadow-inner"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage className="font-bold" />
-                      </FormItem>
-                    )}
-                  />
-
-                  <div className="flex bg-yellow-50 dark:bg-yellow-500/10 border-2 border-yellow-200 dark:border-yellow-500/20 p-6 rounded-3xl gap-4 items-start">
-                    <Info className="w-6 h-6 text-yellow-600 dark:text-yellow-400 shrink-0 mt-1" />
-                    <p className="text-sm font-bold text-yellow-800 dark:text-yellow-200 leading-relaxed">
-                      By submitting this ticket, you certify that the described problem is inhibiting your academic work and that you will be available for device inspection if called.
-                    </p>
+                <div className="sm:h-8 sm:w-[1px] bg-border/50 hidden sm:block" />
+                <div>
+                  <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Phase {currentStep}</div>
+                  <div className="text-sm font-black uppercase tracking-tighter">
+                    {steps[currentStep - 1].title}
                   </div>
                 </div>
               </div>
-            )}
 
-            { }
-            <div className="flex items-center justify-between pt-10 border-t-2 border-border/50">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={handleBack}
-                disabled={currentStep === 1 || loading}
-                className="h-16 px-8 text-xl font-black gap-3 group disabled:opacity-30"
-              >
-                <ChevronLeft className="w-8 h-8 group-hover:-translate-x-1 transition-transform" />
-                PREVIOUS
-              </Button>
-
-              <div className="flex items-center gap-6">
-                <span className="text-sm font-black text-muted-foreground tracking-widest hidden sm:block">
-                  AUTO-SAVED AT {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </span>
+              <div className="flex items-center gap-3">
                 <Button
-                  key="primary-action"
+                  type="button"
+                  variant="ghost"
+                  onClick={handleBack}
+                  disabled={currentStep === 1 || loading}
+                  className="h-12 px-6 text-xs font-black gap-2 group disabled:opacity-30 hover:bg-muted rounded-xl"
+                >
+                  <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                  PREVIOUS
+                </Button>
+
+                <Button
                   type="button"
                   onClick={onMainAction}
                   disabled={loading}
                   className={cn(
-                    "h-20 px-16 text-2xl font-black bg-primary text-white hover:bg-primary/90 shadow-2xl border-b-10 border-primary-foreground/20 rounded-3xl transition-all active:translate-y-2 active:border-b-4 gap-6",
-                    currentStep === 3 ? "text-3xl rounded-4xl shadow-[0_20px_40px_rgba(239,68,68,0.4)] animate-pulse hover:animate-none" : "h-18 px-12"
+                    "h-12 px-8 text-xs font-black bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 rounded-xl transition-all active:scale-95 gap-3",
+                    currentStep === 3 && "bg-red-600 hover:bg-red-500"
                   )}
                 >
                   {currentStep < 3 ? (
                     <>
                       CONTINUE
-                      <ArrowRight className="w-8 h-8" />
+                      <ArrowRight className="w-4 h-4" />
                     </>
                   ) : (
                     <>
                       {loading ? (editingTicketId ? "UPDATING..." : "DISPATCHING...") : (editingTicketId ? "UPDATE DISPATCH" : "DISPATCH TICKET")}
-                      {!loading && <CheckCircle className="w-10 h-10" />}
+                      {!loading && <CheckCircle className="w-5 h-5" />}
                     </>
                   )}
                 </Button>
               </div>
+            </div>
+
+            <div
+              className="space-y-12"
+            >
+
+              { }
+              {currentStep === 1 && (
+                <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
+                  <div className="space-y-2">
+                    <h1 className="text-5xl font-black tracking-tighter">Who are you?</h1>
+                    <p className="text-xl text-muted-foreground font-bold">Verify your identity to proceed with support.</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                      <User className="w-6 h-6" />
+                    </div>
+                    <FormField
+                      control={form.control}
+                      name="studentName"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="text-lg font-black tracking-tight">Full Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all shadow-inner bg-muted/20" {...field} />
+                          </FormControl>
+                          <FormMessage className="font-bold" />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="instructorName"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="text-lg font-black tracking-tight">Session Instructor</FormLabel>
+                          <Popover open={instructorOpen} onOpenChange={setInstructorOpen}>
+                            <PopoverTrigger asChild>
+                              <FormControl>
+                                <Button
+                                  variant="outline"
+                                  className={cn("w-full h-16 justify-between text-lg font-bold rounded-2xl border-b-4 bg-muted/20 group", !field.value && "text-muted-foreground")}
+                                >
+                                  {field.value || "Select instructor..."}
+                                  <ChevronsUpDown className="ml-2 h-6 w-6 shrink-0 opacity-50 group-hover:text-primary transition-colors" />
+                                </Button>
+                              </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 rounded-2xl border-2" align="start">
+                              <Command className="rounded-2xl">
+                                <CommandInput placeholder="Search staff..." className="h-12 font-bold" />
+                                <CommandList className="max-h-80 custom-scrollbar">
+                                  <CommandEmpty className="font-bold py-6 text-muted-foreground">Technician not found</CommandEmpty>
+                                  {INSTRUCTORS.map((group) => (
+                                    <CommandGroup key={group.label} heading={group.label} className="font-black p-2">
+                                      {group.options.map((name) => (
+                                        <CommandItem
+                                          value={name}
+                                          key={name}
+                                          className="py-4 px-4 rounded-xl font-bold cursor-pointer hover:bg-primary/5"
+                                          onSelect={() => {
+                                            form.setValue("instructorName", name, { shouldValidate: true })
+                                            setInstructorOpen(false)
+                                          }}
+                                        >
+                                          <Check className={cn("mr-3 h-5 w-5 text-primary", name === field.value ? "opacity-100" : "opacity-0")} />
+                                          {name}
+                                        </CommandItem>
+                                      ))}
+                                    </CommandGroup>
+                                  ))}
+                                </CommandList>
+                              </Command>
+                            </PopoverContent>
+                          </Popover>
+                          <FormMessage className="font-bold" />
+                        </FormItem>
+                      )}
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:col-span-2">
+
+                      <FormField
+                        control={form.control}
+                        name="year"
+                        render={({ field }) => (
+                          <FormItem className="space-y-3">
+                            <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Grade Year</FormLabel>
+                            <Select onValueChange={(val) => { field.onChange(val); setValue("classYear", "") }} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
+                                  <SelectValue />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl border-2">
+                                <SelectItem value="senior" className="font-black py-3">SENIOR</SelectItem>
+                                <SelectItem value="wheeler" className="font-black py-3">WHEELER</SelectItem>
+                                <SelectItem value="junior" className="font-black py-3">JUNIOR</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="classYear"
+                        render={({ field }) => (
+                          <FormItem className="space-y-3">
+                            <FormLabel className="font-black text-muted-foreground tracking-widest text-xs uppercase">Specific Class</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value || ""}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 font-black border-2 rounded-xl bg-card">
+                                  <SelectValue placeholder="Select..." />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl border-2">
+                                {getClassOptions().map((opt) => (
+                                  <SelectItem key={opt.value} value={opt.value} className="font-black py-3 uppercase">{opt.label}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              { }
+              {currentStep === 2 && (
+                <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
+                  <div className="space-y-2">
+                    <h1 className="text-5xl font-black tracking-tighter">Your Machine</h1>
+                    <p className="text-xl text-muted-foreground font-bold">We need to identify the exact hardware you're using.</p>
+                  </div>
+
+                  <div className="space-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                      <Settings className="w-6 h-6" />
+                    </div>
+
+                    <FormField
+                      control={form.control}
+                      name="deviceType"
+                      render={({ field }) => (
+                        <FormItem className="space-y-4">
+                          <FormLabel className="text-lg font-black tracking-tight">Select Device Model</FormLabel>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
+                            {["HP Zbook G3", "HP Silver", "Dell Latitude"].map((device) => (
+                              <div
+                                key={device}
+                                onClick={() => field.onChange(device)}
+                                className={cn(
+                                  "cursor-pointer border-3 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 transition-all duration-500 group",
+                                  field.value === device
+                                    ? "border-primary bg-primary/5 shadow-2xl scale-[1.03] z-10"
+                                    : "border-border hover:border-primary/30 hover:bg-muted/50"
+                                )}
+                              >
+                                <div className={cn(
+                                  "p-5 rounded-full transition-all duration-500 group-hover:rotate-12",
+                                  field.value === device ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-muted text-muted-foreground"
+                                )}>
+                                  <Monitor className="w-10 h-10" />
+                                </div>
+                                <span className="font-black text-lg tracking-tight">{device}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+
+                    <div className="pt-6 border-t border-border/50">
+                      <FormField
+                        control={form.control}
+                        name="deviceMacAddress"
+                        render={({ field }) => (
+                          <FormItem className="space-y-4">
+                            <div className="flex items-center justify-between">
+                              <FormLabel className="text-lg font-black tracking-tight">Hardware ID (MAC Address)</FormLabel>
+                              <button
+                                type="button"
+                                onClick={() => setShowMacHelper(true)}
+                                className="text-xs font-black text-primary hover:underline flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full transition-all"
+                              >
+                                <HelpCircle className="w-4 h-4" />
+                                MANUAL INSTRUCTIONS
+                              </button>
+                            </div>
+                            <FormControl>
+                              <div className="flex gap-6 items-center">
+                                <Input
+                                  placeholder="AA:BB:CC:DD:EE:FF"
+                                  {...field}
+                                  onChange={(e) => handleMacChange(e, field.onChange)}
+                                  maxLength={17}
+                                  className="h-20 text-4xl font-black font-mono tracking-[0.2em] uppercase border-4 text-center rounded-2xl bg-muted/20 focus-visible:ring-primary/20 transition-all flex-1"
+                                />
+                                <Button
+                                  type="button"
+                                  className="h-20 px-12 font-black bg-primary text-white hover:bg-primary/90 text-2xl shadow-xl shadow-primary/20 border-b-8 border-primary-foreground/20 rounded-2xl transition-all active:translate-y-1 active:border-b-4 disabled:opacity-50"
+                                  onClick={handleGetDeviceInfo}
+                                  disabled={isFetchingInfo}
+                                >
+                                  {isFetchingInfo ? <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" /> : "AUTO FETCH"}
+                                </Button>
+                              </div>
+                            </FormControl>
+                            <FormDescription className="text-sm font-bold text-muted-foreground italic flex items-center gap-2">
+                              <Shield className="w-4 h-4 text-green-500" /> Standard IT protocol for hardware audit and precise remote support.
+                            </FormDescription>
+                            <FormMessage className="font-bold" />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
+                    <div className="pt-6 border-t border-border/50">
+                      <FormField
+                        control={form.control}
+                        name="hostName"
+                        render={({ field }) => (
+                          <FormItem className="space-y-4">
+                            <FormLabel className="text-lg font-black tracking-tight">Host Name</FormLabel>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                readOnly
+                                placeholder="Not fetched yet"
+                                className="h-16 text-2xl font-black rounded-2xl bg-muted/40 border-2"
+                              />
+                            </FormControl>
+                            <FormDescription className="text-sm font-bold text-muted-foreground italic">
+                              Automatically detected computer name.
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              { }
+              {currentStep === 3 && (
+                <div className="space-y-12 animate-in fade-in zoom-in-95 duration-500">
+                  <div className="space-y-2">
+                    <h1 className="text-5xl font-black tracking-tighter">Issue Report</h1>
+                    <p className="text-xl text-muted-foreground font-bold">Describe the exact nature of the digital malfunction.</p>
+                  </div>
+
+                  { }
+                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm space-y-8 relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                      <Sparkles className="w-6 h-6" />
+                    </div>
+
+                    <div className="space-y-2">
+                      <h2 className="text-2xl font-black tracking-tight">Quick Assist Hub</h2>
+                      <p className="text-muted-foreground font-bold">Select a preset to auto-fill common issues.</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      {QUICK_PICKS.map((pick) => (
+                        <button
+                          key={pick.label}
+                          type="button"
+                          onClick={() => handleQuickPick(pick)}
+                          className="text-left p-6 border-3 bg-muted/20 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group flex gap-5 items-center shadow-inner hover:shadow-xl"
+                        >
+                          <div className="p-4 bg-primary text-white rounded-2xl shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all">
+                            {pick.icon}
+                          </div>
+                          <div>
+                            <div className="font-black text-lg tracking-tight group-hover:text-primary transition-colors">{pick.label}</div>
+                            <div className="text-xs text-muted-foreground font-bold line-clamp-1">{pick.description}</div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  { }
+                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                    { }
+                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-8">
+                      <div className="space-y-6">
+                        <FormField
+                          control={form.control}
+                          name="issueCategory"
+                          render={({ field }) => (
+                            <FormItem className="space-y-2">
+                              <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Target Domain</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className="rounded-xl border-2">
+                                  <SelectItem value="software" className="font-black py-4">SOFTWARE / OPERATING SYSTEM</SelectItem>
+                                  <SelectItem value="hardware" className="font-black py-4">HARDWARE / PERIPHERAL</SelectItem>
+                                  <SelectItem value="network" className="font-black py-4">NETWORK / ARCHITECTURE</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="priority"
+                          render={({ field }) => (
+                            <FormItem className="space-y-2">
+                              <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Impact Severity</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className="rounded-xl border-2">
+                                  <SelectItem value="low" className="font-black py-4">LOW (NORMAL OPERATIONS)</SelectItem>
+                                  <SelectItem value="medium" className="font-black py-4">MEDIUM (IMPEDED)</SelectItem>
+                                  <SelectItem value="high" className="font-black py-4 text-primary">HIGH (NON-OPERATIONAL)</SelectItem>
+                                  <SelectItem value="critical" className="font-black py-4 text-red-600 dark:text-red-500">CRITICAL (SYSTEM OUTAGE)</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+                    </div>
+
+                    { }
+                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-6 flex flex-col">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-sm font-black text-muted-foreground tracking-widest uppercase">Global Issue Tags</Label>
+                        <span className="text-[10px] bg-primary text-white font-black px-3 py-1 rounded-full shadow-md">{selectedTags.length} SELECTED</span>
+                      </div>
+
+                      <div className="flex gap-2">
+                        <div className="relative flex-1 group">
+                          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                          <Input
+                            placeholder="Find or type a name..."
+                            value={tagSearch}
+                            onChange={(e) => setTagSearch(e.target.value)}
+                            className="h-14 pl-12 text-base font-black border-2 rounded-xl bg-muted/20 focus-visible:ring-0 focus-visible:border-primary transition-all"
+                            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addNewTag(); } }}
+                          />
+                        </div>
+                        <Button
+                          type="button"
+                          onClick={addNewTag}
+                          disabled={!tagSearch.trim()}
+                          className="h-14 px-6 bg-primary text-white font-black rounded-xl border-b-4 border-primary-foreground/20 active:translate-y-0.5 active:border-b-2 transition-all uppercase text-xs tracking-tighter"
+                        >
+                          <Plus className="w-5 h-5" /> Save Global
+                        </Button>
+                      </div>
+
+                      <div className="flex-1 flex flex-wrap gap-2 overflow-y-auto max-h-[160px] p-3 border-2 border-dashed rounded-xl bg-muted/5 custom-scrollbar transition-all">
+                        {filteredTags.map(tag => {
+                          const isSelected = selectedTags.includes(tag)
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => toggleTag(tag)}
+                              className={cn(
+                                "relative px-5 py-2.5 rounded-full text-xs font-black transition-all border-2",
+                                isSelected
+                                  ? "bg-primary border-primary text-white shadow-xl shadow-primary/20 scale-105 z-10"
+                                  : "bg-card border-border hover:border-primary hover:text-primary active:scale-95"
+                              )}
+                            >
+                              {tag}
+                              {isSelected && <div className="absolute -top-1.5 -right-1.5 bg-white text-primary rounded-full p-0.5 shadow-md border border-primary"><Check className="w-2 h-2 stroke-[4]" /></div>}
+                            </button>
+                          )
+                        })}
+                        {filteredTags.length === 0 && <div className="w-full text-center py-6 text-muted-foreground text-xs font-black italic">No records. Use "Save Global" to contribute!</div>}
+                      </div>
+                    </div>
+                  </div>
+
+                  { }
+                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative space-y-6">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                      <MessageSquare className="w-6 h-6" />
+                    </div>
+                    <FormField
+                      control={form.control}
+                      name="issueDescription"
+                      render={({ field }) => (
+                        <FormItem className="space-y-4">
+                          <FormLabel className="text-2xl font-black tracking-tight">Technical Description</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Provide as much detail as possible. What happened? When? What steps did you take?"
+                              className="min-h-[220px] text-xl font-bold border-2 rounded-3xl bg-muted/20 p-8 focus-visible:ring-primary/20 transition-all shadow-inner"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage className="font-bold" />
+                        </FormItem>
+                      )}
+                    />
+
+                    <div className="flex bg-yellow-50 dark:bg-yellow-500/10 border-2 border-yellow-200 dark:border-yellow-500/20 p-6 rounded-3xl gap-4 items-start">
+                      <Info className="w-6 h-6 text-yellow-600 dark:text-yellow-400 shrink-0 mt-1" />
+                      <p className="text-sm font-bold text-yellow-800 dark:text-yellow-200 leading-relaxed">
+                        By submitting this ticket, you certify that the described problem is inhibiting your academic work and that you will be available for device inspection if called.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
             </div>
           </div>
         </Form>

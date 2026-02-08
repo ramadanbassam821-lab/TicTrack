@@ -13,6 +13,7 @@ import AddCommonIssueModal from "@/components/it/add-common-issue-modal"
 import ITSidebar from "@/components/it/it-sidebar"
 import ITFilterPanel from "@/components/it/it-filter-panel"
 import { RefreshCcw } from "lucide-react"
+import { ModeToggle } from "@/components/mode-toggle"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -36,6 +37,7 @@ export default function ITDashboard() {
     from: undefined,
     to: undefined,
   })
+  const [groupBy, setGroupBy] = useState("none")
 
   const notifiedTicketIds = useRef<Set<string>>(new Set())
 
@@ -122,12 +124,9 @@ export default function ITDashboard() {
     if (activeTab === "overdue") {
       list = list.filter(isOverdue)
     } else if (activeTab === "all") {
-
-
-
       const validStatuses = ["open", "in-progress", "waiting-external", "resolved", "closed", "reopened"]
       list = list.filter(t => validStatuses.includes(t.status))
-    } else if (activeTab !== "overview") {
+    } else if (activeTab !== "overview" && activeTab !== "overdue" && activeTab !== "all") {
       list = list.filter(t => t.status === activeTab)
     }
 
@@ -156,25 +155,25 @@ export default function ITDashboard() {
       list = list.filter(t => t.year === gradeFilter)
     }
 
-    if (departmentFilter !== "all") {
-      list = list.filter(t => t.department === departmentFilter)
-    }
-
     if (tagFilter !== "all") {
       list = list.filter(t => (t.tags || []).some(tag => tag.toLowerCase().includes(tagFilter.toLowerCase())))
     }
 
-    if (dateRange.from && dateRange.to) {
+    if (dateRange.from) {
+      const startDay = new Date(dateRange.from)
+      startDay.setHours(0, 0, 0, 0)
+
+      const endDay = dateRange.to ? new Date(dateRange.to) : new Date(dateRange.from)
+      endDay.setHours(23, 59, 59, 999)
+
       list = list.filter(t => {
         const date = new Date(t.createdAt)
-        return date >= dateRange.from! && date <= dateRange.to!
+        return date >= startDay && date <= endDay
       })
-    } else if (dateRange.from) {
-      list = list.filter(t => new Date(t.createdAt) >= dateRange.from!)
     }
 
     return list
-  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, departmentFilter, tagFilter])
+  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange])
 
   const handleTicketUpdate = () => {
     setTickets(getTickets())
@@ -202,13 +201,13 @@ export default function ITDashboard() {
     setPriorityFilter("all")
     setCategoryFilter("all")
     setGradeFilter("all")
-    setDepartmentFilter("all")
     setTagFilter("all")
     setDateRange({ from: undefined, to: undefined })
+    setGroupBy("none")
   }
 
   return (
-    <div className="flex h-screen bg-[#09090b] text-white overflow-hidden">
+    <div className="flex h-screen bg-background text-foreground overflow-hidden">
       { }
       <ITSidebar
         activeTab={activeTab}
@@ -217,13 +216,13 @@ export default function ITDashboard() {
       />
 
       { }
-      <main className="flex-1 flex flex-col min-w-0 bg-[#09090b] relative">
+      <main className="flex-1 flex flex-col min-w-0 bg-background relative">
         { }
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none" />
 
         { }
-        <header className="px-8 py-6 border-b border-zinc-800/50 flex items-center justify-between gap-6 backdrop-blur-md bg-black/40 relative z-20">
+        <header className="px-8 py-6 border-b border-border/50 flex items-center justify-between gap-6 backdrop-blur-md bg-background/40 relative z-20">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-red-600/10 rounded-2xl border border-red-600/20">
               <Command className="w-6 h-6 text-red-500" />
@@ -235,7 +234,7 @@ export default function ITDashboard() {
                     activeTab === 'all' ? 'All Dispatch Feed' :
                       `All Dispatch / ${activeTab.replace('-', ' ')}`}
               </h2>
-              <p className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] flex items-center gap-2">
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
                 Live System Pulse / {tickets.length} Registered Nodes
               </p>
@@ -250,7 +249,7 @@ export default function ITDashboard() {
                 generateRandomTickets(20)
                 handleTicketUpdate()
               }}
-              className="h-12 px-6 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all gap-3"
+              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all gap-3"
             >
               <RefreshCcw className="w-5 h-5" />
               Simulate Traffic
@@ -260,7 +259,7 @@ export default function ITDashboard() {
               variant="outline"
               size="lg"
               onClick={() => setShowAddIssueModal(true)}
-              className="h-12 px-6 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3"
+              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3"
             >
               <Plus className="w-5 h-5" />
               Log Manual Issue
@@ -271,11 +270,13 @@ export default function ITDashboard() {
                 variant="outline"
                 size="icon"
                 onClick={handleEnableNotifications}
-                className="w-12 h-12 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 hover:bg-red-600 hover:border-red-600 text-zinc-400 hover:text-white transition-all"
+                className="w-12 h-12 rounded-xl border-2 border-border bg-muted/50 hover:bg-red-600 hover:border-red-600 text-muted-foreground hover:text-white transition-all"
               >
                 <Bell className="w-5 h-5" />
               </Button>
             )}
+            <div className="h-12 w-[1px] bg-border/50 mx-2" />
+            <ModeToggle />
           </div>
         </header>
 
@@ -284,32 +285,30 @@ export default function ITDashboard() {
           <div className="max-w-7xl mx-auto space-y-10">
 
             { }
-            {activeTab !== "overview" && (
-              <div className="animate-in fade-in slide-in-from-top-4 duration-500">
-                <ITFilterPanel
-                  searchQuery={searchQuery}
-                  onSearchChange={setSearchQuery}
-                  priorityFilter={priorityFilter}
-                  onPriorityFilterChange={setPriorityFilter}
-                  categoryFilter={categoryFilter}
-                  onCategoryFilterChange={setCategoryFilter}
-                  gradeFilter={gradeFilter}
-                  onGradeFilterChange={setGradeFilter}
-                  departmentFilter={departmentFilter}
-                  onDepartmentFilterChange={setDepartmentFilter}
-                  tagFilter={tagFilter}
-                  onTagFilterChange={setTagFilter}
-                  dateRange={dateRange}
-                  onDateRangeChange={setDateRange}
-                  onReset={resetFilters}
-                />
-              </div>
-            )}
+            <div className="animate-in fade-in slide-in-from-top-4 duration-500">
+              <ITFilterPanel
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                priorityFilter={priorityFilter}
+                onPriorityFilterChange={setPriorityFilter}
+                categoryFilter={categoryFilter}
+                onCategoryFilterChange={setCategoryFilter}
+                gradeFilter={gradeFilter}
+                onGradeFilterChange={setGradeFilter}
+                tagFilter={tagFilter}
+                onTagFilterChange={setTagFilter}
+                dateRange={dateRange}
+                onDateRangeChange={setDateRange}
+                onReset={resetFilters}
+                groupBy={groupBy}
+                onGroupByChange={setGroupBy}
+              />
+            </div>
 
             { }
             {activeTab === "overview" ? (
               <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-                <DashboardOverview />
+                <DashboardOverview tickets={filteredTickets} />
               </div>
             ) : (
               <div className="space-y-6">
@@ -323,21 +322,55 @@ export default function ITDashboard() {
                 {isInitialLoading ? (
                   <div className="flex flex-col items-center justify-center py-32 gap-6">
                     <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]" />
-                    <p className="font-black text-zinc-500 uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
+                    <p className="font-black text-muted-foreground uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
                   </div>
                 ) : filteredTickets.length === 0 ? (
-                  <div className="text-center py-32 bg-white/5 border-2 border-dashed border-zinc-800 rounded-[3rem] animate-pulse">
-                    <Search className="w-16 h-16 text-zinc-700 mx-auto mb-6" />
-                    <p className="text-2xl font-black text-zinc-500 uppercase tracking-tighter">No matching signatures found</p>
-                    <p className="text-sm font-bold text-zinc-600 mt-2 uppercase tracking-widest">Adjust your filters to scan broader sectors</p>
+                  <div className="text-center py-32 bg-muted/20 border-2 border-dashed border-border rounded-[3rem] animate-pulse">
+                    <Search className="w-16 h-16 text-muted-foreground/30 mx-auto mb-6" />
+                    <p className="text-2xl font-black text-muted-foreground uppercase tracking-tighter">No matching signatures found</p>
+                    <p className="text-sm font-bold text-muted-foreground/60 mt-2 uppercase tracking-widest">Adjust your filters to scan broader sectors</p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-6">
-                    {filteredTickets.map((ticket, index) => (
-                      <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
-                        <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
-                      </div>
-                    ))}
+                  <div className="grid grid-cols-1 gap-12">
+                    {(() => {
+                      const grouped = groupBy === "none"
+                        ? { "ACTIVE SIGNALS": filteredTickets }
+                        : filteredTickets.reduce((acc, t) => {
+                          let key = ""
+                          if (groupBy === "status") key = t.status.toUpperCase().replace("-", " ")
+                          else if (groupBy === "priority") key = `${(t.priority || "medium").toUpperCase()} THREAT LEVEL`
+                          else if (groupBy === "category") key = `${t.issueCategory.toUpperCase()} SECTOR`
+                          else if (groupBy === "grade") key = `${t.year.toUpperCase()} SEGMENT`
+
+                          if (!acc[key]) acc[key] = []
+                          acc[key].push(t)
+                          return acc
+                        }, {} as Record<string, typeof filteredTickets>)
+
+                      return Object.entries(grouped).map(([group, tickets]) => (
+                        <div key={group} className="space-y-8">
+                          {groupBy !== "none" && (
+                            <div className="flex items-center gap-4">
+                              <div className="h-4 w-1 bg-red-600 rounded-full" />
+                              <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-3">
+                                {group}
+                                <span className="text-[10px] text-muted-foreground/60 font-black px-2 py-0.5 bg-muted border border-border rounded-full">
+                                  {tickets.length} SIGNATURES
+                                </span>
+                              </h3>
+                              <div className="flex-1 h-[1px] bg-gradient-to-r from-border to-transparent" />
+                            </div>
+                          )}
+                          <div className="grid grid-cols-1 gap-6">
+                            {tickets.map((ticket, index) => (
+                              <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                                <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))
+                    })()}
                   </div>
                 )}
               </div>

@@ -39,7 +39,7 @@ function SidebarItem({ id, label, icon: Icon, active, onClick, count, urgent }: 
                 "w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden",
                 active
                     ? "bg-red-600 text-white shadow-[0_10px_20px_rgba(220,38,38,0.3)]"
-                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
             )}
         >
             <div className="flex items-center gap-4 relative z-10">
@@ -57,7 +57,7 @@ function SidebarItem({ id, label, icon: Icon, active, onClick, count, urgent }: 
                         ? "bg-white/20 text-white"
                         : urgent
                             ? "bg-red-500 text-white animate-pulse"
-                            : "bg-zinc-800 text-zinc-400"
+                            : "bg-muted text-muted-foreground"
                 )}>
                     {count}
                 </span>
@@ -106,7 +106,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
             </Button>
 
             <aside className={cn(
-                "fixed inset-y-0 left-0 z-40 w-72 bg-black border-r border-zinc-800/50 flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen",
+                "fixed inset-y-0 left-0 z-40 w-72 bg-background border-r border-border/50 flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen",
                 isOpen ? "translate-x-0" : "-translate-x-full"
             )}>
                 <div className="p-8">
@@ -115,14 +115,14 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                             <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
                         </div>
                         <div>
-                            <h1 className="text-xl font-black text-white tracking-tighter italic">IT COMMAND</h1>
+                            <h1 className="text-xl font-black text-foreground tracking-tighter italic">IT COMMAND</h1>
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-[0.2em] leading-none">Response Force</p>
                         </div>
                     </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2 custom-scrollbar">
-                    <h2 className="px-4 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Command Center</h2>
+                    <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Command Center</h2>
 
                     <div className="space-y-1">
                         {mainItems.map(item => (
@@ -144,7 +144,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                         />
 
                         {isAllDispatchActive && (
-                            <div className="ml-6 pl-4 border-l-2 border-zinc-800 space-y-1 mt-2 animate-in slide-in-from-left-2 duration-300">
+                            <div className="ml-6 pl-4 border-l-2 border-border space-y-1 mt-2 animate-in slide-in-from-left-2 duration-300">
                                 {statusItems.map(item => (
                                     <SidebarItem
                                         key={item.id}
@@ -158,13 +158,13 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                     </div>
                 </div>
 
-                <div className="p-4 border-t border-zinc-800/50">
-                    <div className="bg-zinc-900/50 rounded-2xl p-4 flex items-center gap-3 border border-zinc-800/50">
-                        <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center text-zinc-400">
+                <div className="p-4 border-t border-border/50">
+                    <div className="bg-muted/50 rounded-2xl p-4 flex items-center gap-3 border border-border/50">
+                        <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center text-muted-foreground">
                             <Archive className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-sm font-bold text-white truncate">ADMIN_ALPHA</p>
+                            <p className="text-sm font-bold text-foreground truncate">ADMIN_ALPHA</p>
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">Technician</p>
                         </div>
                         <button

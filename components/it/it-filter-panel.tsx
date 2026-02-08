@@ -1,9 +1,9 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { Search, Filter, X, ChevronDown, Tag, User, AlertCircle, Laptop, GraduationCap, Hash, Check, ChevronsUpDown } from "lucide-react"
-import { Input } from "@/components/ui/input"
+import { Search, RotateCcw, ShieldAlert, LayoutGrid, ListFilter, Layers, CalendarIcon, Tag as TagIcon, Terminal } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
     Select,
     SelectContent,
@@ -11,26 +11,12 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import {
-    Command,
-    CommandEmpty,
-    CommandGroup,
-    CommandInput,
-    CommandItem,
-    CommandList,
-} from "@/components/ui/command"
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
-import { getAllUniqueTags } from "@/lib/ticket-data"
-
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { getAllUniqueTags as getUniqueTags } from "@/lib/ticket-data"
 import type { DateRange } from "react-day-picker"
-import { Calendar } from "@/components/ui/calendar"
 
 interface ITFilterPanelProps {
     searchQuery: string
@@ -41,13 +27,13 @@ interface ITFilterPanelProps {
     onCategoryFilterChange: (value: string) => void
     gradeFilter: string
     onGradeFilterChange: (value: string) => void
-    departmentFilter: string
-    onDepartmentFilterChange: (value: string) => void
     tagFilter: string
     onTagFilterChange: (value: string) => void
     dateRange: { from: Date | undefined; to: Date | undefined }
     onDateRangeChange: (range: { from: Date | undefined; to: Date | undefined }) => void
     onReset: () => void
+    groupBy: string
+    onGroupByChange: (val: string) => void
 }
 
 export default function ITFilterPanel({
@@ -59,250 +45,221 @@ export default function ITFilterPanel({
     onCategoryFilterChange,
     gradeFilter,
     onGradeFilterChange,
-    departmentFilter,
-    onDepartmentFilterChange,
     tagFilter,
     onTagFilterChange,
     dateRange,
     onDateRangeChange,
-    onReset
+    onReset,
+    groupBy,
+    onGroupByChange
 }: ITFilterPanelProps) {
-    const [open, setOpen] = useState(false)
     const [availableTags, setAvailableTags] = useState<string[]>([])
 
     useEffect(() => {
-        const tags = getAllUniqueTags()
-        setAvailableTags(tags)
+        setAvailableTags(getUniqueTags())
     }, [])
 
-    const selectedTagLabel = useMemo(() => {
-        if (tagFilter === "all") return "All Tags"
-        const tag = availableTags.find(t => t.toLowerCase() === tagFilter.toLowerCase())
-        return tag || tagFilter
-    }, [tagFilter, availableTags])
-
     return (
-        <div className="bg-zinc-900/40 backdrop-blur-xl border-2 border-zinc-800/50 rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden group">
-            {}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 group-hover:bg-red-600/10 transition-colors duration-700 pointer-events-none" />
+        <div className="relative mb-12 group">
+            {/* Background Glow Effect (Red for IT) */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-red-600/20 via-red-900/5 to-red-600/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000" />
 
-            <div className="space-y-8 relative z-10">
-                {}
-                <div className="w-full space-y-3">
-                    <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                        <Search className="w-3 h-3 text-red-500" />
-                        Active Scan / Universal Search
-                    </label>
-                    <div className="relative group/input">
-                        <Input
-                            placeholder="Search by Tracking #, ID, Name, Email, Issue, MAC Address..."
-                            value={searchQuery}
-                            onChange={(e) => onSearchChange(e.target.value)}
-                            className="h-16 pl-14 pr-6 text-base font-bold rounded-2xl border-2 border-zinc-800 bg-black/50 focus-visible:ring-red-500/20 focus-visible:border-red-500/50 transition-all shadow-lg text-white placeholder:text-zinc-700"
-                        />
-                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-600 group-focus-within/input:text-red-500 transition-colors" />
-                    </div>
-                </div>
+            {/* Main Console Container */}
+            <div className="relative bg-card/40 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden text-foreground">
+                <div className="space-y-8">
+                    {/* Header Command Bar */}
+                    <div className="flex flex-col md:flex-row items-center gap-6">
+                        <div className="relative flex-1 w-full group/search">
+                            <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                                <Search className="w-6 h-6 text-red-600 animate-pulse" />
+                            </div>
+                            <Input
+                                placeholder="ACCESS GLOBAL LOGS / EXECUTE SIGNAL SEARCH..."
+                                value={searchQuery}
+                                onChange={(e) => onSearchChange(e.target.value)}
+                                className="h-16 pl-16 pr-8 bg-muted/60 border-2 border-transparent focus:border-red-600/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 shadow-inner text-foreground"
+                            />
+                        </div>
 
-                {}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <AlertCircle className="w-3 h-3 text-red-500" />
-                            Priority
-                        </label>
-                        <Select value={priorityFilter} onValueChange={onPriorityFilterChange}>
-                            <SelectTrigger className="h-14 rounded-xl border-2 border-zinc-800 bg-black/50 font-bold text-sm focus:ring-red-500/20 text-white">
-                                <SelectValue placeholder="All" />
-                            </SelectTrigger>
-                            <SelectContent className="rounded-xl border-2 border-zinc-800 bg-zinc-900 shadow-2xl">
-                                <SelectItem value="all" className="font-bold py-3 text-white">All Levels</SelectItem>
-                                <SelectItem value="critical" className="font-black py-3 text-red-600">Critical</SelectItem>
-                                <SelectItem value="high" className="font-bold py-3 text-orange-500">High</SelectItem>
-                                <SelectItem value="medium" className="font-bold py-3 text-zinc-400">Medium</SelectItem>
-                                <SelectItem value="low" className="font-bold py-3 text-zinc-600">Low</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <Laptop className="w-3 h-3 text-red-500" />
-                            Category
-                        </label>
-                        <Select value={categoryFilter} onValueChange={onCategoryFilterChange}>
-                            <SelectTrigger className="h-14 rounded-xl border-2 border-zinc-800 bg-black/50 font-bold text-sm focus:ring-red-500/20 text-white">
-                                <SelectValue placeholder="All" />
-                            </SelectTrigger>
-                            <SelectContent className="rounded-xl border-2 border-zinc-800 bg-zinc-900 shadow-2xl">
-                                <SelectItem value="all" className="font-bold py-3 text-white">All Types</SelectItem>
-                                <SelectItem value="hardware" className="font-bold py-3 text-white">Hardware</SelectItem>
-                                <SelectItem value="software" className="font-bold py-3 text-white">Software</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <GraduationCap className="w-3 h-3 text-red-500" />
-                            Grade
-                        </label>
-                        <Select value={gradeFilter} onValueChange={onGradeFilterChange}>
-                            <SelectTrigger className="h-14 rounded-xl border-2 border-zinc-800 bg-black/50 font-bold text-sm focus:ring-red-500/20 text-white">
-                                <SelectValue placeholder="All" />
-                            </SelectTrigger>
-                            <SelectContent className="rounded-xl border-2 border-zinc-800 bg-zinc-900 shadow-2xl">
-                                <SelectItem value="all" className="font-bold py-3 text-white">All Grades</SelectItem>
-                                <SelectItem value="senior" className="font-bold py-3 text-white">Seniors</SelectItem>
-                                <SelectItem value="wheeler" className="font-bold py-3 text-white">Wheelers</SelectItem>
-                                <SelectItem value="junior" className="font-bold py-3 text-white">Juniors</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <Hash className="w-3 h-3 text-red-500" />
-                            Department
-                        </label>
-                        <Select value={departmentFilter} onValueChange={onDepartmentFilterChange}>
-                            <SelectTrigger className="h-14 rounded-xl border-2 border-zinc-800 bg-black/50 font-bold text-sm focus:ring-red-500/20 text-white">
-                                <SelectValue placeholder="All" />
-                            </SelectTrigger>
-                            <SelectContent className="rounded-xl border-2 border-zinc-800 bg-zinc-900 shadow-2xl">
-                                <SelectItem value="all" className="font-bold py-3 text-white">All Depts</SelectItem>
-                                <SelectItem value="IS" className="font-bold py-3 text-white">Information Systems</SelectItem>
-                                <SelectItem value="CS" className="font-bold py-3 text-white">Computer Science</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <Tag className="w-3 h-3 text-red-500" />
-                            Tag
-                        </label>
-                        <Popover open={open} onOpenChange={setOpen}>
-                            <PopoverTrigger asChild>
-                                <Button
-                                    variant="outline"
-                                    role="combobox"
-                                    aria-expanded={open}
-                                    className="h-14 w-full justify-between rounded-xl border-2 border-zinc-800 bg-black/50 font-bold text-sm hover:bg-zinc-900 text-white"
-                                >
-                                    <span className="truncate">{selectedTagLabel}</span>
-                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                </Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-[280px] p-0 rounded-xl border-2 border-zinc-800 bg-zinc-900 shadow-2xl" align="start">
-                                <Command className="bg-transparent">
-                                    <CommandInput placeholder="Search tags..." className="h-12 text-white" />
-                                    <CommandList>
-                                        <CommandEmpty className="text-zinc-500 py-6 text-center text-sm">No tags found.</CommandEmpty>
-                                        <CommandGroup>
-                                            <CommandItem
-                                                key="all"
-                                                value="all"
-                                                onSelect={() => {
-                                                    onTagFilterChange("all")
-                                                    setOpen(false)
-                                                }}
-                                                className="text-white font-bold"
-                                            >
-                                                <Check
-                                                    className={cn(
-                                                        "mr-2 h-4 w-4",
-                                                        tagFilter === "all" ? "opacity-100 text-red-500" : "opacity-0"
-                                                    )}
-                                                />
-                                                All Tags
-                                            </CommandItem>
-                                            {availableTags.map((tag) => (
-                                                <CommandItem
-                                                    key={tag}
-                                                    value={tag}
-                                                    onSelect={(currentValue) => {
-                                                        onTagFilterChange(currentValue)
-                                                        setOpen(false)
-                                                    }}
-                                                    className="text-white"
-                                                >
-                                                    <Check
-                                                        className={cn(
-                                                            "mr-2 h-4 w-4",
-                                                            tagFilter.toLowerCase() === tag.toLowerCase() ? "opacity-100 text-red-500" : "opacity-0"
-                                                        )}
-                                                    />
-                                                    {tag}
-                                                </CommandItem>
-                                            ))}
-                                        </CommandGroup>
-                                    </CommandList>
-                                </Command>
-                            </PopoverContent>
-                        </Popover>
-                    </div>
-
-                    {}
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
-                            <CalendarIcon className="w-3 h-3 text-red-500" />
-                            Date Range
-                        </label>
-                        <Popover>
-                            <PopoverTrigger asChild>
-                                <Button
-                                    variant="outline"
-                                    className={cn(
-                                        "h-14 w-full justify-start text-left font-bold rounded-xl border-2 border-zinc-800 bg-black/50 text-white hover:bg-zinc-900",
-                                        !dateRange && "text-muted-foreground"
-                                    )}
-                                >
-                                    <CalendarIcon className="mr-2 h-4 w-4" />
-                                    {dateRange?.from ? (
-                                        dateRange.to ? (
-                                            <>
-                                                {format(dateRange.from, "LLL dd, y")} -{" "}
-                                                {format(dateRange.to, "LLL dd, y")}
-                                            </>
-                                        ) : (
-                                            format(dateRange.from, "LLL dd, y")
-                                        )
-                                    ) : (
-                                        <span>Pick a date</span>
-                                    )}
-                                </Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0 border-2 border-zinc-800 bg-zinc-900 rounded-xl shadow-2xl" align="start">
-                                <Calendar
-                                    initialFocus
-                                    mode="range"
-                                    defaultMonth={dateRange?.from}
-                                    selected={dateRange as DateRange}
-                                    onSelect={(range) => onDateRangeChange(range as { from: Date | undefined; to: Date | undefined })}
-                                    numberOfMonths={1}
-                                    className="bg-zinc-950 text-white p-3"
-                                />
-                            </PopoverContent>
-                        </Popover>
-                    </div>
-
-                    {}
-                    <div className="flex flex-col justify-end">
                         <Button
                             variant="outline"
                             onClick={onReset}
-                            className="h-14 rounded-xl border-2 border-zinc-800 bg-zinc-900/50 font-black text-xs uppercase tracking-[0.2em] gap-3 px-6 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all active:scale-95 text-white"
+                            className="h-16 px-10 rounded-2xl border-2 border-red-600/20 bg-red-600/10 hover:bg-red-600 hover:text-white font-black text-xs uppercase tracking-[0.2em] transition-all gap-3 shrink-0"
                         >
-                            <X className="w-4 h-4" />
-                            Reset
+                            <RotateCcw className="w-5 h-5" />
+                            Purge Directives
                         </Button>
+                    </div>
+
+                    {/* Filter Console Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+                        {/* Priority Selector */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <ShieldAlert className="w-3 h-3 text-red-600" /> Priority
+                            </label>
+                            <Select value={priorityFilter} onValueChange={onPriorityFilterChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="ALL LEVELS" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="all" className="font-bold text-muted-foreground focus:text-foreground">ALL LEVELS</SelectItem>
+                                    <SelectItem value="critical" className="text-red-500 font-bold focus:text-red-400">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                                            CRITICAL
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="high" className="text-orange-500 font-bold focus:text-orange-400">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-orange-500" />
+                                            HIGH
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="medium" className="text-amber-500 font-bold focus:text-amber-400">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-amber-500" />
+                                            MEDIUM
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="low" className="text-emerald-500 font-bold focus:text-emerald-400">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                                            LOW
+                                        </div>
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Category Selector */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <Layers className="w-3 h-3 text-red-600" /> Sector
+                            </label>
+                            <Select value={categoryFilter} onValueChange={onCategoryFilterChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="ALL SECTORS" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL SECTORS</SelectItem>
+                                    <SelectItem value="Software" className="text-muted-foreground focus:text-foreground">SOFTWARE</SelectItem>
+                                    <SelectItem value="Hardware" className="text-muted-foreground focus:text-foreground">HARDWARE</SelectItem>
+                                    <SelectItem value="Network" className="text-muted-foreground focus:text-foreground">NETWORK</SelectItem>
+                                    <SelectItem value="Other" className="text-muted-foreground focus:text-foreground">OTHER</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Grade Segment */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <Terminal className="w-3 h-3 text-red-600" /> Grade
+                            </label>
+                            <Select value={gradeFilter} onValueChange={onGradeFilterChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="ALL GRADES" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL GRADES</SelectItem>
+                                    <SelectItem value="Prep" className="text-muted-foreground focus:text-foreground">PREP SCHOOL</SelectItem>
+                                    <SelectItem value="Grade 1" className="text-muted-foreground focus:text-foreground">GRADE 1</SelectItem>
+                                    <SelectItem value="Grade 2" className="text-muted-foreground focus:text-foreground">GRADE 2</SelectItem>
+                                    <SelectItem value="Grade 3" className="text-muted-foreground focus:text-foreground">GRADE 3</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Tag Selector */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <TagIcon className="w-3 h-3 text-red-600" /> Tags
+                            </label>
+                            <Select value={tagFilter} onValueChange={onTagFilterChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="ALL TAGS" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL TAGS</SelectItem>
+                                    {availableTags.map(tag => (
+                                        <SelectItem key={tag} value={tag.toLowerCase()} className="text-muted-foreground focus:text-foreground">{tag.toUpperCase()}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Grouping Mode */}
+                        <div className="space-y-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <LayoutGrid className="w-3 h-3 text-red-600" /> Grouping
+                            </label>
+                            <Select value={groupBy} onValueChange={onGroupByChange}>
+                                <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
+                                    <SelectValue placeholder="NONE" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                    <SelectItem value="none" className="text-muted-foreground focus:text-foreground font-bold">NONE</SelectItem>
+                                    <SelectItem value="status" className="text-muted-foreground focus:text-foreground uppercase">STATUS</SelectItem>
+                                    <SelectItem value="priority" className="text-muted-foreground focus:text-foreground uppercase">THREAT</SelectItem>
+                                    <SelectItem value="category" className="text-muted-foreground focus:text-foreground uppercase">SECTOR</SelectItem>
+                                    <SelectItem value="grade" className="text-muted-foreground focus:text-foreground uppercase">GRADE</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        {/* Date Range Picker */}
+                        <div className="space-y-2 xl:col-span-2">
+                            <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-2">
+                                <CalendarIcon className="w-3 h-3 text-red-600" /> Time Horizon
+                            </label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                            "h-14 w-full justify-start text-left font-bold text-xs uppercase rounded-xl bg-red-600/10 border border-red-600/20 hover:bg-red-600 hover:text-white transition-all text-foreground",
+                                            !dateRange.from && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {dateRange.from ? (
+                                            dateRange.to ? (
+                                                <span className="truncate">
+                                                    {format(dateRange.from, "dd MMM")} - {format(dateRange.to, "dd MMM")}
+                                                </span>
+                                            ) : (
+                                                format(dateRange.from, "dd MMM")
+                                            )
+                                        ) : (
+                                            <span>SELECT RANGE</span>
+                                        )}
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0 rounded-2xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl" align="end">
+                                    <CalendarComponent
+                                        mode="range"
+                                        selected={{ from: dateRange.from, to: dateRange.to }}
+                                        onSelect={(range: any) => onDateRangeChange(range || { from: undefined, to: undefined })}
+                                        initialFocus
+                                        className="rounded-2xl bg-popover text-foreground"
+                                    />
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                    </div>
+
+                    {/* Status Footer */}
+                    <div className="pt-4 border-t border-border/50 flex items-center justify-between font-mono">
+                        <div className="flex items-center gap-4 text-[10px] font-black">
+                            <div className="flex items-center gap-2 text-red-500">
+                                <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                                LIVE OPS DATA
+                            </div>
+                            <span className="text-muted-foreground/30">|</span>
+                            <span className="text-muted-foreground tracking-widest uppercase">
+                                BUFFER: ACTIVE NODES SYNCED
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>

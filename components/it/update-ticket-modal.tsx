@@ -126,32 +126,32 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl bg-[#09090b] border-2 border-zinc-800 rounded-[3rem] p-0 overflow-hidden shadow-2xl">
+      <DialogContent className="max-w-4xl bg-background border-2 border-border rounded-[3rem] p-0 overflow-hidden shadow-2xl">
         <div className="flex flex-col h-[90vh]">
-          {}
-          <div className="p-10 border-b border-zinc-800/50 bg-zinc-900/20">
+          { }
+          <div className="p-10 border-b border-border/50 bg-muted/20">
             <div className="flex items-center gap-6">
               <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20">
                 <Terminal className="w-8 h-8 text-white" />
               </div>
               <div>
-                <DialogTitle className="text-4xl font-black text-white tracking-tighter uppercase italic">Initialize Ticket Update</DialogTitle>
+                <DialogTitle className="text-4xl font-black text-foreground tracking-tighter uppercase italic">Initialize Ticket Update</DialogTitle>
                 <DialogDescription className="text-sm font-bold text-red-500 uppercase tracking-widest mt-1">Modifying Dispatch Stream: {ticket.id}</DialogDescription>
               </div>
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto p-10 space-y-12 custom-scrollbar">
-            {}
+            { }
             <div className="space-y-6">
               <HeaderSection icon={ShieldAlert} title="Status & Priority Control" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Operational Status</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Operational Status</Label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as TicketStatus)}
-                    className="w-full h-16 bg-zinc-900 border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-white outline-none"
+                    className="w-full h-16 bg-muted border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-foreground outline-none"
                   >
                     {STATUSES.map((s) => (
                       <option key={s} value={s}>{s.replace("-", " ")}</option>
@@ -159,11 +159,11 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                   </select>
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Response Level</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Response Level</Label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as Priority)}
-                    className="w-full h-16 bg-zinc-900 border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-white outline-none"
+                    className="w-full h-16 bg-muted border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-foreground outline-none"
                   >
                     {PRIORITIES.map((p) => (
                       <option key={p} value={p}>{p}</option>
@@ -171,11 +171,11 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                   </select>
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Assigned Unit</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Assigned Unit</Label>
                   <select
                     value={assignedEngineer}
                     onChange={(e) => setAssignedEngineer(e.target.value)}
-                    className="w-full h-16 bg-zinc-900 border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-white outline-none"
+                    className="w-full h-16 bg-muted border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-widest focus:border-red-600 transition-all text-foreground outline-none"
                   >
                     <option value="">UNASSIGNED</option>
                     {ENGINEERS.map((eng) => (
@@ -186,52 +186,52 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
               </div>
             </div>
 
-            {}
+            { }
             <div className="space-y-6">
               <HeaderSection icon={Settings} title="Restoration Logistics" />
               <div className="space-y-3">
-                <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Estimated Restoration Timeframe</Label>
+                <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Estimated Restoration Timeframe</Label>
                 <Input
                   placeholder="e.g., 2H REPAIR, NEXT_DAY_PICKUP..."
                   value={estimatedTime}
                   onChange={(e) => setEstimatedTime(e.target.value)}
-                  className="h-16 bg-zinc-900 border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-[0.2em] focus-visible:border-red-600 transition-all text-white placeholder:text-zinc-700"
+                  className="h-16 bg-muted border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-[0.2em] focus-visible:border-red-600 transition-all text-foreground placeholder:text-muted-foreground/50"
                 />
               </div>
             </div>
 
-            {}
+            { }
             <div className="space-y-6">
               <HeaderSection icon={MessageSquare} title="Incident Reporting" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Transmissions for Student</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Transmissions for Student</Label>
                   <Textarea
                     placeholder="Public update for terminal access..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="min-h-[150px] bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-zinc-300 placeholder:text-zinc-700"
+                    className="min-h-[150px] bg-muted border-2 border-border rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-foreground placeholder:text-muted-foreground/50"
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] px-2">Internal Malfunction Logs</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Internal Malfunction Logs</Label>
                   <Textarea
                     placeholder="Sensitive IT diagnosis data..."
                     value={internalNotes}
                     onChange={(e) => setInternalNotes(e.target.value)}
-                    className="min-h-[150px] bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-zinc-300 placeholder:text-zinc-700"
+                    className="min-h-[150px] bg-muted border-2 border-border rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-foreground placeholder:text-muted-foreground/50"
                   />
                 </div>
               </div>
             </div>
 
-            {}
+            { }
             <div className="space-y-6">
               <HeaderSection icon={Upload} title="Data Extraction Logs (CSV Only)" />
               <div
                 className={cn(
                   "relative border-4 border-dashed rounded-[2.5rem] p-12 transition-all duration-300 group flex flex-col items-center justify-center gap-6",
-                  dragActive ? "border-red-600 bg-red-600/5" : "border-zinc-800 hover:border-red-600/30 bg-zinc-900/20"
+                  dragActive ? "border-red-600 bg-red-600/5" : "border-border hover:border-red-600/30 bg-muted/20"
                 )}
                 onDragEnter={handleDragEnter}
                 onDragLeave={handleDragLeave}
@@ -254,7 +254,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                       <FileText className="w-10 h-10 text-white" />
                     </div>
                     <div className="text-center">
-                      <p className="text-xl font-black text-white italic truncate max-w-sm">
+                      <p className="text-xl font-black text-foreground italic truncate max-w-sm">
                         {reportFile ? reportFile.name : ticket.reportFile?.name}
                       </p>
                       <p className="text-[10px] font-black text-red-500 uppercase tracking-widest mt-1">Ready for Stream Sync</p>
@@ -262,7 +262,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                     <Button
                       variant="ghost"
                       onClick={() => setReportFile(null)}
-                      className="text-zinc-500 hover:text-red-500 uppercase text-[10px] font-black tracking-widest"
+                      className="text-muted-foreground hover:text-red-500 uppercase text-[10px] font-black tracking-widest"
                     >
                       [ DETACH_FILE ]
                     </Button>
@@ -273,18 +273,18 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                       <Upload className="w-10 h-10 text-zinc-500 group-hover:text-white" />
                     </div>
                     <div>
-                      <p className="text-2xl font-black text-white italic uppercase tracking-tighter">Initiate Data Payload</p>
-                      <p className="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em] mt-2">Drag signature file here or browse console</p>
+                      <p className="text-2xl font-black text-foreground italic uppercase tracking-tighter">Initiate Data Payload</p>
+                      <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Drag signature file here or browse console</p>
                     </div>
                   </label>
                 )}
               </div>
             </div>
 
-            {}
+            { }
             <div className="space-y-6">
               <HeaderSection icon={Globe} title="External Outsource Control" />
-              <div className="bg-zinc-900 border-2 border-zinc-800 rounded-[2.5rem] p-8 space-y-8">
+              <div className="bg-muted/50 border-2 border-border rounded-[2.5rem] p-8 space-y-8">
                 <div className="flex items-center gap-6">
                   <div
                     onClick={() => setIsExternal(!isExternal)}
@@ -296,29 +296,29 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                     {isExternal && <Check className="w-6 h-6 text-white stroke-[4px]" />}
                   </div>
                   <div>
-                    <p className="text-lg font-black text-white uppercase italic">Active External Redirect</p>
-                    <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Route dispatch to external verification labs</p>
+                    <p className="text-lg font-black text-foreground uppercase italic">Active External Redirect</p>
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Route dispatch to external verification labs</p>
                   </div>
                 </div>
 
                 {isExternal && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in slide-in-from-left-4 duration-300">
                     <div className="space-y-3">
-                      <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em]">Partner Agency</Label>
+                      <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Partner Agency</Label>
                       <Input
                         placeholder="REPAIR_CENTER_X..."
                         value={externalCompany}
                         onChange={(e) => setExternalCompany(e.target.value)}
-                        className="h-16 bg-black border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-[0.1em] focus-visible:border-red-600 transition-all text-white"
+                        className="h-16 bg-background border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-[0.1em] focus-visible:border-red-600 transition-all text-foreground"
                       />
                     </div>
                     <div className="space-y-3">
-                      <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em]">Tracking Signature</Label>
+                      <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Tracking Signature</Label>
                       <Input
                         placeholder="TRACKING_ID_HASH..."
                         value={trackingNumber}
                         onChange={(e) => setTrackingNumber(e.target.value)}
-                        className="h-16 bg-black border-2 border-zinc-800 rounded-2xl px-6 font-black text-sm uppercase tracking-[0.1em] focus-visible:border-red-600 transition-all text-white"
+                        className="h-16 bg-background border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-[0.1em] focus-visible:border-red-600 transition-all text-foreground"
                       />
                     </div>
                   </div>
@@ -327,11 +327,11 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
             </div>
           </div>
 
-          <DialogFooter className="p-10 border-t border-zinc-800/50 bg-zinc-900/20 flex items-center justify-between">
+          <DialogFooter className="p-10 border-t border-border/50 bg-muted/20 flex items-center justify-between">
             <Button
               variant="outline"
               onClick={onClose}
-              className="h-16 px-10 rounded-2xl border-2 border-zinc-800 bg-transparent font-black text-xs uppercase tracking-[0.3em] hover:bg-white hover:text-black hover:border-white transition-all"
+              className="h-16 px-10 rounded-2xl border-2 border-border bg-transparent font-black text-xs uppercase tracking-[0.3em] hover:bg-foreground hover:text-background hover:border-foreground transition-all"
             >
               Terminate
             </Button>
@@ -352,7 +352,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
 function HeaderSection({ icon: Icon, title }: { icon: any, title: string }) {
   return (
-    <div className="flex items-center gap-4 text-white">
+    <div className="flex items-center gap-4 text-foreground">
       <div className="p-2.5 bg-red-600/10 rounded-xl border border-red-600/20">
         <Icon className="w-5 h-5 text-red-500" />
       </div>
