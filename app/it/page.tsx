@@ -16,6 +16,7 @@ import ITFilterPanel from "@/components/it/it-filter-panel"
 import { RefreshCcw, Download } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -225,7 +226,8 @@ export default function ITDashboard() {
       />
 
       { }
-      <main className="flex-1 flex flex-col min-w-0 bg-background relative">
+      <main id="it-main-scroll-container" className="flex-1 flex flex-col min-w-0 bg-background relative overflow-y-auto custom-scrollbar">
+        <ScrollToTopButton scrollContainerSelector="#it-main-scroll-container" />
         { }
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none" />
@@ -300,7 +302,7 @@ export default function ITDashboard() {
         </header>
 
         { }
-        <div className="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-10">
+        <div className="flex-1 p-8 relative z-10">
           <div className="max-w-7xl mx-auto space-y-10">
 
             { }
