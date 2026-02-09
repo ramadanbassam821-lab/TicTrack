@@ -166,10 +166,9 @@ export default function ITFilterPanel({
                                 </SelectTrigger>
                                 <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
                                     <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL GRADES</SelectItem>
-                                    <SelectItem value="Prep" className="text-muted-foreground focus:text-foreground">PREP SCHOOL</SelectItem>
-                                    <SelectItem value="Grade 1" className="text-muted-foreground focus:text-foreground">GRADE 1</SelectItem>
-                                    <SelectItem value="Grade 2" className="text-muted-foreground focus:text-foreground">GRADE 2</SelectItem>
-                                    <SelectItem value="Grade 3" className="text-muted-foreground focus:text-foreground">GRADE 3</SelectItem>
+                                    <SelectItem value="Junior" className="text-muted-foreground focus:text-foreground">JUNIOR</SelectItem>
+                                    <SelectItem value="Wheeler" className="text-muted-foreground focus:text-foreground">WHEELER</SelectItem>
+                                    <SelectItem value="Senior" className="text-muted-foreground focus:text-foreground">SENIOR</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
@@ -223,8 +222,8 @@ export default function ITFilterPanel({
                                     <SelectItem value="none" className="text-muted-foreground focus:text-foreground font-bold">NONE</SelectItem>
                                     <SelectItem value="status" className="text-muted-foreground focus:text-foreground uppercase">STATUS</SelectItem>
                                     <SelectItem value="priority" className="text-muted-foreground focus:text-foreground uppercase">THREAT</SelectItem>
-                                    <SelectItem value="category" className="text-muted-foreground focus:text-foreground uppercase">SECTOR</SelectItem>
                                     <SelectItem value="grade" className="text-muted-foreground focus:text-foreground uppercase">GRADE</SelectItem>
+                                    <SelectItem value="time_horizon" className="text-muted-foreground focus:text-foreground uppercase">TIME HORIZON</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

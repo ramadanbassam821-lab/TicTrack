@@ -64,7 +64,7 @@ export default function StudentPortal() {
         if (!matchesId && !matchesDesc) return false
       }
       if (priorityFilter !== "all" && ticket.priority !== priorityFilter) return false
-      if (categoryFilter !== "all" && ticket.issueCategory !== categoryFilter) return false
+      if (categoryFilter !== "all" && (ticket.issueCategory || "").toLowerCase() !== categoryFilter.toLowerCase()) return false
       if (statusFilter !== "all" && ticket.status !== statusFilter) return false
       if (tagFilter !== "all" && (!ticket.tags || !ticket.tags.includes(tagFilter))) return false
 

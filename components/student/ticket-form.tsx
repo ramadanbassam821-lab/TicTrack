@@ -43,9 +43,21 @@ const ticketSchema = z.object({
   ),
   priority: z.enum(["low", "medium", "high", "critical"]),
   issueCategory: z.string().min(1, "Please select an issue category"),
+  customIssueTitle: z.string().optional().refine((val) => {
+    if (!val) return true
+    return val.trim().split(/\s+/).length <= 4
+  }, "Title must be 4 words or less"),
   issueDescription: z.string().min(10, "Please provide more details about the issue"),
   hostName: z.string().optional(),
   tags: z.array(z.string()),
+}).refine((data) => {
+  if (data.issueCategory === "other" && (!data.customIssueTitle || data.customIssueTitle.trim().length === 0)) {
+    return false
+  }
+  return true
+}, {
+  message: "Problem title is required for 'Other' category",
+  path: ["customIssueTitle"],
 })
 
 type TicketValues = z.infer<typeof ticketSchema>
@@ -282,6 +294,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
       valid = await trigger(["studentName", "year", "classYear", "instructorName"])
     } else if (currentStep === 2) {
       valid = await trigger(["deviceType", "deviceMacAddress"])
+    } else if (currentStep === 3) {
+      valid = await trigger(["issueCategory", "customIssueTitle", "priority", "issueDescription"])
     }
 
     if (valid) {
@@ -340,7 +354,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           issueType: data.issueCategory as any,
           issueCategory: data.issueCategory as any,
           priority: data.priority,
-          tags: data.tags,
+          tags: data.issueCategory === "other" && data.customIssueTitle
+            ? [...data.tags, data.customIssueTitle.toUpperCase()]
+            : data.tags,
         })
       } else {
 
@@ -363,7 +379,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
           priority: data.priority,
           status: "open",
           isExternal: false,
-          tags: data.tags,
+          tags: data.issueCategory === "other" && data.customIssueTitle
+            ? [...data.tags, data.customIssueTitle.toUpperCase()]
+            : data.tags,
         } as any)
       }
 
@@ -881,11 +899,32 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                                   <SelectItem value="software" className="font-black py-4">SOFTWARE / OPERATING SYSTEM</SelectItem>
                                   <SelectItem value="hardware" className="font-black py-4">HARDWARE / PERIPHERAL</SelectItem>
                                   <SelectItem value="network" className="font-black py-4">NETWORK / ARCHITECTURE</SelectItem>
+                                  <SelectItem value="other" className="font-black py-4">OTHER / MISC</SelectItem>
                                 </SelectContent>
                               </Select>
                             </FormItem>
                           )}
                         />
+
+                        {watch("issueCategory") === "other" && (
+                          <FormField
+                            control={form.control}
+                            name="customIssueTitle"
+                            render={({ field }) => (
+                              <FormItem className="space-y-2 animate-in fade-in slide-in-from-top-2">
+                                <FormLabel className="text-sm font-black text-muted-foreground tracking-widest uppercase">Short Problem Title (Max 4 Words)</FormLabel>
+                                <FormControl>
+                                  <Input
+                                    placeholder="e.g. Projector Not Working"
+                                    className="h-14 text-lg font-black border-2 rounded-xl bg-muted/20"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage className="font-bold" />
+                              </FormItem>
+                            )}
+                          />
+                        )}
 
                         <FormField
                           control={form.control}

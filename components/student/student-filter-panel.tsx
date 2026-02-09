@@ -205,7 +205,7 @@ export default function StudentFilterPanel({
                                     <SelectItem value="none">NONE</SelectItem>
                                     <SelectItem value="status">STATUS</SelectItem>
                                     <SelectItem value="priority">PRIORITY</SelectItem>
-                                    <SelectItem value="category">CATEGORY</SelectItem>
+                                    <SelectItem value="time_horizon">TIME HORIZON</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

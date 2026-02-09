@@ -1196,8 +1196,20 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                 "TicketList.useMemo[groupedTickets]": (acc, ticket)=>{
                     let key = "";
                     if (groupBy === "status") key = statusConfig[ticket.status]?.label || "OPEN";
-                    else if (groupBy === "priority") key = `${ticket.priority.toUpperCase()} PRIORITY`;
+                    else if (groupBy === "priority") key = `${(ticket.priority || "medium").toUpperCase()} PRIORITY`;
                     else if (groupBy === "category") key = ticket.issueCategory.toUpperCase();
+                    else if (groupBy === "device_type") key = ticket.deviceType.toUpperCase();
+                    else if (groupBy === "time_horizon") {
+                        const date = new Date(ticket.createdAt);
+                        const now = new Date();
+                        const diffTime = Math.abs(now.getTime() - date.getTime());
+                        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                        if (diffDays <= 1) key = "TODAY";
+                        else if (diffDays <= 2) key = "YESTERDAY";
+                        else if (diffDays <= 7) key = "THIS WEEK";
+                        else if (diffDays <= 30) key = "THIS MONTH";
+                        else key = "OLDER ARCHIVES";
+                    }
                     if (!acc[key]) acc[key] = [];
                     acc[key].push(ticket);
                     return acc;
@@ -1243,12 +1255,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
             className: "flex justify-center items-center h-64",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$loading$2d$logo$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LoadingLogo"], {}, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                lineNumber: 140,
+                lineNumber: 153,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-            lineNumber: 139,
+            lineNumber: 152,
             columnNumber: 7
         }, this);
     }
@@ -1267,12 +1279,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                 className: "w-12 h-12 text-muted-foreground"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                lineNumber: 152,
+                                lineNumber: 165,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                            lineNumber: 151,
+                            lineNumber: 164,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1280,7 +1292,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                             children: "NO MATCHING DISPATCHES"
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                            lineNumber: 154,
+                            lineNumber: 167,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1288,23 +1300,23 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                             children: "Try adjusting your search terms or filters to find the ticket you're looking for."
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                            lineNumber: 155,
+                            lineNumber: 168,
                             columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                    lineNumber: 150,
+                    lineNumber: 163,
                     columnNumber: 13
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                lineNumber: 149,
+                lineNumber: 162,
                 columnNumber: 11
             }, this)
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-            lineNumber: 148,
+            lineNumber: 161,
             columnNumber: 9
         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1318,7 +1330,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                     className: "h-4 w-1 bg-primary rounded-full"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                    lineNumber: 168,
+                                    lineNumber: 181,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1333,26 +1345,26 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 171,
+                                            lineNumber: 184,
                                             columnNumber: 23
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                    lineNumber: 169,
+                                    lineNumber: 182,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex-1 h-[2px] bg-gradient-to-r from-border/50 to-transparent"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                    lineNumber: 175,
+                                    lineNumber: 188,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, `header-${item.group}-${flatIndex}`, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                            lineNumber: 167,
+                            lineNumber: 180,
                             columnNumber: 19
                         }, this);
                     }
@@ -1368,7 +1380,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                 className: "w-5 h-5 text-amber-600"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                lineNumber: 189,
+                                lineNumber: 202,
                                 columnNumber: 25
                             }, this)
                         };
@@ -1388,7 +1400,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                     className: "absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                    lineNumber: 207,
+                                    lineNumber: 220,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -1408,7 +1420,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "ID#"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 213,
+                                                                    lineNumber: 226,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1416,13 +1428,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: ticket.id.split('-')[1]
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 214,
+                                                                    lineNumber: 227,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 212,
+                                                            lineNumber: 225,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1434,7 +1446,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("w-3 h-3 rounded-full animate-pulse", status.dotColor)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 218,
+                                                                            lineNumber: 231,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1442,13 +1454,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             children: status.label
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 219,
+                                                                            lineNumber: 232,
                                                                             columnNumber: 31
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 217,
+                                                                    lineNumber: 230,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1463,25 +1475,25 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 222,
+                                                                            lineNumber: 235,
                                                                             columnNumber: 45
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 221,
+                                                                    lineNumber: 234,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 216,
+                                                            lineNumber: 229,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 211,
+                                                    lineNumber: 224,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1492,7 +1504,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             children: ticket.issueCategory
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 228,
+                                                            lineNumber: 241,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1503,7 +1515,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 231,
+                                                            lineNumber: 244,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1519,14 +1531,14 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             className: "w-4 h-4"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 249,
+                                                                            lineNumber: 262,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         "Edit"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 243,
+                                                                    lineNumber: 256,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 isClosed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1539,32 +1551,32 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             className: "w-4 h-4"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 260,
+                                                                            lineNumber: 273,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         "Reopen"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 254,
+                                                                    lineNumber: 267,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 241,
+                                                            lineNumber: 254,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 227,
+                                                    lineNumber: 240,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 223,
                                             columnNumber: 23
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1579,12 +1591,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                 className: "w-8 h-8 text-foreground"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 272,
+                                                                lineNumber: 285,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 271,
+                                                            lineNumber: 284,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1594,7 +1606,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "Hardware Fingerprint"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 275,
+                                                                    lineNumber: 288,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1602,19 +1614,19 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: ticket.deviceMacAddress
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 276,
+                                                                    lineNumber: 289,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 274,
+                                                            lineNumber: 287,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 270,
+                                                    lineNumber: 283,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1626,12 +1638,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                 className: "w-8 h-8 text-foreground"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 282,
+                                                                lineNumber: 295,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 281,
+                                                            lineNumber: 294,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1641,7 +1653,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "Submitted On"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 285,
+                                                                    lineNumber: 298,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1653,19 +1665,19 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     })
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 286,
+                                                                    lineNumber: 299,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 284,
+                                                            lineNumber: 297,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 280,
+                                                    lineNumber: 293,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1677,12 +1689,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                 className: "w-8 h-8 text-foreground"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 292,
+                                                                lineNumber: 305,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 291,
+                                                            lineNumber: 304,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1692,7 +1704,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "Lead Instructor"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 295,
+                                                                    lineNumber: 308,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1700,25 +1712,25 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: ticket.instructorName || "UNASSIGNED"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 296,
+                                                                    lineNumber: 309,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 294,
+                                                            lineNumber: 307,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 290,
+                                                    lineNumber: 303,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 269,
+                                            lineNumber: 282,
                                             columnNumber: 23
                                         }, this),
                                         ticket.tags && ticket.tags.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1729,7 +1741,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                     children: "System Tags:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 304,
+                                                    lineNumber: 317,
                                                     columnNumber: 27
                                                 }, this),
                                                 ticket.tags.map((tag, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1737,13 +1749,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                         children: tag
                                                     }, `${tag}-${i}`, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                        lineNumber: 306,
+                                                        lineNumber: 319,
                                                         columnNumber: 29
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 303,
+                                            lineNumber: 316,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1759,7 +1771,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     className: "w-6 h-6 text-primary"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 317,
+                                                                    lineNumber: 330,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -1767,13 +1779,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "Technical Report"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 318,
+                                                                    lineNumber: 331,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 316,
+                                                            lineNumber: 329,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1785,13 +1797,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 320,
+                                                            lineNumber: 333,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 315,
+                                                    lineNumber: 328,
                                                     columnNumber: 25
                                                 }, this),
                                                 ticket.notes && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1803,12 +1815,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                 className: "w-16 h-16"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 328,
+                                                                lineNumber: 341,
                                                                 columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 327,
+                                                            lineNumber: 340,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1818,7 +1830,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     className: "w-6 h-6 text-zinc-100"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 331,
+                                                                    lineNumber: 344,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -1826,13 +1838,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     children: "IT COMMAND UPDATE"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 332,
+                                                                    lineNumber: 345,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 330,
+                                                            lineNumber: 343,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1840,19 +1852,19 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             children: ticket.notes
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 334,
+                                                            lineNumber: 347,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 326,
+                                                    lineNumber: 339,
                                                     columnNumber: 27
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 314,
+                                            lineNumber: 327,
                                             columnNumber: 23
                                         }, this),
                                         (ticket.status === "waiting-external" || ticket.isExternal) && ticket.approvalStatus === 'approved' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1869,12 +1881,12 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                     className: "w-6 h-6"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 347,
+                                                                    lineNumber: 360,
                                                                     columnNumber: 33
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 346,
+                                                                lineNumber: 359,
                                                                 columnNumber: 31
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1884,7 +1896,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                         children: "External Logicstics"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 350,
+                                                                        lineNumber: 363,
                                                                         columnNumber: 33
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1892,19 +1904,19 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                         children: "Device is with 3rd party vendor"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 351,
+                                                                        lineNumber: 364,
                                                                         columnNumber: 33
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 349,
+                                                                lineNumber: 362,
                                                                 columnNumber: 31
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                        lineNumber: 345,
+                                                        lineNumber: 358,
                                                         columnNumber: 29
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1920,14 +1932,14 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                                 className: "w-3 h-3"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                                lineNumber: 358,
+                                                                                lineNumber: 371,
                                                                                 columnNumber: 35
                                                                             }, this),
                                                                             " Vendor / Company"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 357,
+                                                                        lineNumber: 370,
                                                                         columnNumber: 33
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1935,13 +1947,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                         children: ticket.externalRepairCompany || "Pending Assignment"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 360,
+                                                                        lineNumber: 373,
                                                                         columnNumber: 33
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 356,
+                                                                lineNumber: 369,
                                                                 columnNumber: 31
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1954,14 +1966,14 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                                 className: "w-3 h-3"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                                lineNumber: 366,
+                                                                                lineNumber: 379,
                                                                                 columnNumber: 35
                                                                             }, this),
                                                                             " Tracking Reference"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 365,
+                                                                        lineNumber: 378,
                                                                         columnNumber: 33
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1969,30 +1981,30 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                         children: ticket.externalTrackingNumber || "---"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                        lineNumber: 368,
+                                                                        lineNumber: 381,
                                                                         columnNumber: 33
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                lineNumber: 364,
+                                                                lineNumber: 377,
                                                                 columnNumber: 31
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                        lineNumber: 355,
+                                                        lineNumber: 368,
                                                         columnNumber: 29
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                lineNumber: 344,
+                                                lineNumber: 357,
                                                 columnNumber: 27
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 343,
+                                            lineNumber: 356,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2005,7 +2017,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             className: "w-4 h-4 text-red-600"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 380,
+                                                            lineNumber: 393,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2013,13 +2025,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             children: "Workflow Status"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 381,
+                                                            lineNumber: 394,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 379,
+                                                    lineNumber: 392,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2029,7 +2041,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             className: "absolute top-5 left-0 right-0 h-0.5 bg-zinc-200 dark:bg-zinc-800"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 386,
+                                                            lineNumber: 399,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2039,7 +2051,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 387,
+                                                            lineNumber: 400,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2057,18 +2069,18 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                                 className: "w-5 h-5 text-green-600 dark:text-black"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                                lineNumber: 409,
+                                                                                lineNumber: 422,
                                                                                 columnNumber: 39
                                                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
                                                                                 className: "w-5 h-5"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                                lineNumber: 411,
+                                                                                lineNumber: 424,
                                                                                 columnNumber: 39
                                                                             }, this)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 402,
+                                                                            lineNumber: 415,
                                                                             columnNumber: 35
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2076,31 +2088,31 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                                             children: stage.label
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                            lineNumber: 416,
+                                                                            lineNumber: 429,
                                                                             columnNumber: 35
                                                                         }, this)
                                                                     ]
                                                                 }, stage.status, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                                    lineNumber: 400,
+                                                                    lineNumber: 413,
                                                                     columnNumber: 33
                                                                 }, this);
                                                             })
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 393,
+                                                            lineNumber: 406,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 384,
+                                                    lineNumber: 397,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 378,
+                                            lineNumber: 391,
                                             columnNumber: 23
                                         }, this),
                                         ticket.estimatedRepairTime && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2113,7 +2125,7 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             className: "w-5 h-5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 433,
+                                                            lineNumber: 446,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2121,13 +2133,13 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                             children: "Est. Resolution Time:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                            lineNumber: 434,
+                                                            lineNumber: 447,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 432,
+                                                    lineNumber: 445,
                                                     columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2135,42 +2147,42 @@ function TicketList({ filteredTickets, onEdit, groupBy, isLoading }) {
                                                     children: ticket.estimatedRepairTime
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                                    lineNumber: 436,
+                                                    lineNumber: 449,
                                                     columnNumber: 27
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                            lineNumber: 431,
+                                            lineNumber: 444,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                                    lineNumber: 209,
+                                    lineNumber: 222,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                            lineNumber: 199,
+                            lineNumber: 212,
                             columnNumber: 19
                         }, this)
                     }, ticket.id, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                        lineNumber: 198,
+                        lineNumber: 211,
                         columnNumber: 17
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-                lineNumber: 163,
+                lineNumber: 176,
                 columnNumber: 11
             }, this)
         }, void 0, false)
     }, void 0, false, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-list.tsx",
-        lineNumber: 146,
+        lineNumber: 159,
         columnNumber: 5
     }, this);
 }
@@ -9144,6 +9156,22 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
                                                             lineNumber: 208,
                                                             columnNumber: 37
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "time_horizon",
+                                                            children: "TIME HORIZON"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                            lineNumber: 209,
+                                                            columnNumber: 37
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
+                                                            value: "device_type",
+                                                            children: "DEVICE TYPE"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
+                                                            lineNumber: 210,
+                                                            columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
@@ -9173,14 +9201,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 216,
+                                                    lineNumber: 218,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Sort Order"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 215,
+                                            lineNumber: 217,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -9193,12 +9221,12 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         placeholder: "NEWEST FIRST"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 220,
+                                                        lineNumber: 222,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 219,
+                                                    lineNumber: 221,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -9209,7 +9237,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "NEWEST FIRST"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 223,
+                                                            lineNumber: 225,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -9217,25 +9245,25 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                             children: "OLDEST FIRST"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                            lineNumber: 224,
+                                                            lineNumber: 226,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 222,
+                                                    lineNumber: 224,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 218,
+                                            lineNumber: 220,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 214,
+                                    lineNumber: 216,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9248,14 +9276,14 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-3 h-3 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 232,
+                                                    lineNumber: 234,
                                                     columnNumber: 33
                                                 }, this),
                                                 " Period"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 231,
+                                            lineNumber: 233,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Popover"], {
@@ -9270,7 +9298,7 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                 className: "mr-2 h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 243,
+                                                                lineNumber: 245,
                                                                 columnNumber: 41
                                                             }, this),
                                                             dateRange.from ? dateRange.to ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -9282,24 +9310,24 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 246,
+                                                                lineNumber: 248,
                                                                 columnNumber: 49
                                                             }, this) : (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$date$2d$fns$2f$format$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["format"])(dateRange.from, "dd/MM") : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "TIME RANGE"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                                lineNumber: 253,
+                                                                lineNumber: 255,
                                                                 columnNumber: 45
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 236,
+                                                        lineNumber: 238,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 235,
+                                                    lineNumber: 237,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PopoverContent"], {
@@ -9319,24 +9347,24 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                         className: "rounded-2xl"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                        lineNumber: 258,
+                                                        lineNumber: 260,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 257,
+                                                    lineNumber: 259,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 234,
+                                            lineNumber: 236,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 230,
+                                    lineNumber: 232,
                                     columnNumber: 25
                                 }, this)
                             ]
@@ -9358,20 +9386,20 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                                     className: "w-2 h-2 rounded-full bg-primary animate-ping"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 274,
+                                                    lineNumber: 276,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "w-2 h-2 rounded-full bg-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                                    lineNumber: 275,
+                                                    lineNumber: 277,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 273,
+                                            lineNumber: 275,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -9385,13 +9413,13 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                            lineNumber: 277,
+                                            lineNumber: 279,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 272,
+                                    lineNumber: 274,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -9399,13 +9427,13 @@ function StudentFilterPanel({ searchId, onSearchIdChange, priorityFilter, onPrio
                                     children: "READY FOR INPUT"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                                    lineNumber: 281,
+                                    lineNumber: 283,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/student-filter-panel.tsx",
-                            lineNumber: 271,
+                            lineNumber: 273,
                             columnNumber: 21
                         }, this)
                     ]

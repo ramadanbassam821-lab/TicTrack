@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Plus, Bell, Command, Search, ShieldAlert } from "lucide-react"
+import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown } from "lucide-react"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
 import DashboardOverview from "@/components/it/dashboard-overview"
 import { getTickets, generateRandomTickets } from "@/lib/ticket-data"
@@ -15,6 +15,7 @@ import ExportTicketsModal from "@/components/it/export-tickets-modal"
 import ITFilterPanel from "@/components/it/it-filter-panel"
 import { RefreshCcw, Download } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -151,11 +152,11 @@ export default function ITDashboard() {
     }
 
     if (categoryFilter !== "all") {
-      list = list.filter(t => t.issueCategory === categoryFilter)
+      list = list.filter(t => (t.issueCategory || "").toLowerCase() === categoryFilter.toLowerCase())
     }
 
     if (gradeFilter !== "all") {
-      list = list.filter(t => t.year === gradeFilter)
+      list = list.filter(t => (t.year || "").toLowerCase() === gradeFilter.toLowerCase())
     }
 
     if (tagFilter !== "all") {
@@ -359,8 +360,19 @@ export default function ITDashboard() {
                           let key = ""
                           if (groupBy === "status") key = t.status.toUpperCase().replace("-", " ")
                           else if (groupBy === "priority") key = `${(t.priority || "medium").toUpperCase()} THREAT LEVEL`
-                          else if (groupBy === "category") key = `${t.issueCategory.toUpperCase()} SECTOR`
                           else if (groupBy === "grade") key = `${t.year.toUpperCase()} SEGMENT`
+                          else if (groupBy === "time_horizon") {
+                            const date = new Date(t.createdAt)
+                            const now = new Date()
+                            const diffTime = Math.abs(now.getTime() - date.getTime())
+                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+
+                            if (diffDays <= 1) key = "TODAY"
+                            else if (diffDays <= 2) key = "YESTERDAY"
+                            else if (diffDays <= 7) key = "THIS WEEK"
+                            else if (diffDays <= 30) key = "THIS MONTH"
+                            else key = "OLDER ARCHIVES"
+                          }
 
                           if (!acc[key]) acc[key] = []
                           acc[key].push(t)
@@ -368,9 +380,9 @@ export default function ITDashboard() {
                         }, {} as Record<string, typeof filteredTickets>)
 
                       return Object.entries(grouped).map(([group, tickets]) => (
-                        <div key={group} className="space-y-8">
+                        <Collapsible key={group} defaultOpen={false} className="space-y-4">
                           {groupBy !== "none" && (
-                            <div className="flex items-center gap-4">
+                            <CollapsibleTrigger className="flex items-center gap-4 w-full group/trigger hover:opacity-80 transition-opacity">
                               <div className="h-4 w-1 bg-red-600 rounded-full" />
                               <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-3">
                                 {group}
@@ -379,16 +391,30 @@ export default function ITDashboard() {
                                 </span>
                               </h3>
                               <div className="flex-1 h-[1px] bg-gradient-to-r from-border to-transparent" />
+                              <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform duration-300 group-data-[state=open]/trigger:rotate-180" />
+                            </CollapsibleTrigger>
+                          )}
+
+                          <CollapsibleContent className="space-y-8 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
+                            <div className="grid grid-cols-1 gap-6 pt-4">
+                              {tickets.map((ticket, index) => (
+                                <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                                  <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                                </div>
+                              ))}
+                            </div>
+                          </CollapsibleContent>
+
+                          {groupBy === "none" && (
+                            <div className="grid grid-cols-1 gap-6">
+                              {tickets.map((ticket, index) => (
+                                <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                                  <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                                </div>
+                              ))}
                             </div>
                           )}
-                          <div className="grid grid-cols-1 gap-6">
-                            {tickets.map((ticket, index) => (
-                              <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
-                                <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                        </Collapsible>
                       ))
                     })()}
                   </div>

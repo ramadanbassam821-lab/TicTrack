@@ -1,6 +1,6 @@
 export type Department = "IS" | "CS"
 export type TicketStatus = "open" | "assigned" | "in-progress" | "waiting-external" | "resolved" | "closed" | "reopened"
-export type IssueCategory = "software" | "hardware"
+export type IssueCategory = "software" | "hardware" | "other"
 export type IssueType = "software" | "hardware" | "other"
 export type Priority = "low" | "medium" | "high" | "critical"
 export type StudentYear = "senior" | "wheeler" | "junior"
