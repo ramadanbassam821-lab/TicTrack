@@ -20,7 +20,6 @@ const AVAILABLE_COLUMNS: { id: keyof Ticket | "tags_list"; label: string }[] = [
     { id: "studentName", label: "Student Name" },
     { id: "studentEmail", label: "Student Email" },
     { id: "studentId", label: "Student ID" },
-    { id: "department", label: "Department" },
     { id: "year", label: "Year" },
     { id: "classYear", label: "Class Year" },
     { id: "deviceType", label: "Device Type" },
@@ -29,15 +28,11 @@ const AVAILABLE_COLUMNS: { id: keyof Ticket | "tags_list"; label: string }[] = [
     { id: "issueDescription", label: "Description" },
     { id: "status", label: "Status" },
     { id: "priority", label: "Priority" },
-    { id: "createdAt", label: "Created Date" },
-    { id: "updatedAt", label: "Last Updated" },
-    { id: "deviceIpAddress", label: "IP Address" },
     { id: "deviceMacAddress", label: "MAC Address" },
     { id: "tags_list", label: "Tags" },
     { id: "notes", label: "Notes" },
     { id: "internalNotes", label: "Internal Notes" },
     { id: "estimatedRepairTime", label: "Est. Repair Time" },
-    { id: "assignedEngineer", label: "Assigned Engineer" },
     { id: "isExternal", label: "Is External" },
     { id: "externalRepairCompany", label: "External Company" },
     { id: "externalTrackingNumber", label: "Tracking Number" },
@@ -51,7 +46,6 @@ export default function ExportTicketsModal({ isOpen, onClose, tickets }: ExportT
             "issueCategory",
             "status",
             "priority",
-            "createdAt",
             "deviceType",
         ])
     )
@@ -108,7 +102,7 @@ export default function ExportTicketsModal({ isOpen, onClose, tickets }: ExportT
         const url = URL.createObjectURL(blob)
         const link = document.createElement("a")
         link.setAttribute("href", url)
-        link.setAttribute("download", `tickets_export_${format(new Date(), "yyyyMMdd_HHmm")}.csv`)
+        link.setAttribute("download", `IT_Tickets_Export_${format(new Date(), "yyyy-MM-dd_HH-mm")}.csv`)
         document.body.appendChild(link)
         link.click()
         document.body.removeChild(link)
