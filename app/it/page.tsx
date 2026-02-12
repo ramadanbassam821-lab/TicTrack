@@ -2,15 +2,16 @@
 
 import { useState, useMemo, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown } from "lucide-react"
+import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown, Wrench, Activity, Layers } from "lucide-react"
+import { cn } from "@/lib/utils"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
 import DashboardOverview from "@/components/it/dashboard-overview"
 import { getTickets, generateRandomTickets } from "@/lib/ticket-data"
 import type { Ticket } from "@/lib/types"
 import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
-import AddCommonIssueModal from "@/components/it/add-common-issue-modal"
 import ITSidebar from "@/components/it/it-sidebar"
+import ProtocolCanvas from "@/components/it/protocol-canvas"
 import ExportTicketsModal from "@/components/it/export-tickets-modal"
 import ITFilterPanel from "@/components/it/it-filter-panel"
 import { RefreshCcw, Download } from "lucide-react"
@@ -28,8 +29,8 @@ export default function ITDashboard() {
   const [hasNotificationPermission, setHasNotificationPermission] = useState(false)
   const [showNotificationPrompt, setShowNotificationPrompt] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
-  const [showAddIssueModal, setShowAddIssueModal] = useState(false)
   const [showExportModal, setShowExportModal] = useState(false)
+  const [viewMode, setViewMode] = useState<"feed" | "protocols">("feed")
 
   const [searchQuery, setSearchQuery] = useState("")
   const [priorityFilter, setPriorityFilter] = useState("all")
@@ -266,15 +267,32 @@ export default function ITDashboard() {
               Simulate Traffic
             </Button>
 
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setShowAddIssueModal(true)}
-              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3"
-            >
-              <Plus className="w-5 h-5" />
-              Log Manual Issue
-            </Button>
+            <div className="flex p-1 bg-muted rounded-2xl border-2 border-border gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setViewMode("feed")}
+                className={cn(
+                  "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
+                  viewMode === 'feed' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:bg-background/50"
+                )}
+              >
+                <Search className="w-4 h-4" />
+                Signals Feed
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setViewMode("protocols")}
+                className={cn(
+                  "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
+                  viewMode === 'protocols' ? "bg-red-600 text-white shadow-lg shadow-red-600/20" : "text-muted-foreground hover:bg-red-600/10 hover:text-red-500"
+                )}
+              >
+                <Layers className="w-4 h-4" />
+                Protocol Canvas
+              </Button>
+            </div>
 
             <Button
               variant="outline"
@@ -305,133 +323,134 @@ export default function ITDashboard() {
         <div className="flex-1 p-8 relative z-10">
           <div className="max-w-7xl mx-auto space-y-10">
 
-            { }
-            <div className="animate-in fade-in slide-in-from-top-4 duration-500">
-              <ITFilterPanel
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                priorityFilter={priorityFilter}
-                onPriorityFilterChange={setPriorityFilter}
-                categoryFilter={categoryFilter}
-                onCategoryFilterChange={setCategoryFilter}
-                gradeFilter={gradeFilter}
-                onGradeFilterChange={setGradeFilter}
-                tagFilter={tagFilter}
-                onTagFilterChange={setTagFilter}
-                dateRange={dateRange}
-                onDateRangeChange={setDateRange}
-                onReset={resetFilters}
-                groupBy={groupBy}
-                onGroupByChange={setGroupBy}
-                sortOrder={sortOrder}
-                onSortOrderChange={setSortOrder}
-              />
-            </div>
+            {viewMode === 'protocols' && (
+              <ProtocolCanvas onUpdate={handleTicketUpdate} />
+            )}
 
-            { }
-            {activeTab === "overview" ? (
-              <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-                <DashboardOverview tickets={filteredTickets} />
-              </div>
-            ) : (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <ShieldAlert className="w-6 h-6 text-red-500" />
-                    <h3 className="text-xl font-black tracking-tight uppercase italic">{filteredTickets.length} Identified Signals</h3>
-                  </div>
+            {viewMode === 'feed' && (
+              <>
+                <div className="animate-in fade-in slide-in-from-top-4 duration-500">
+                  <ITFilterPanel
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    priorityFilter={priorityFilter}
+                    onPriorityFilterChange={setPriorityFilter}
+                    categoryFilter={categoryFilter}
+                    onCategoryFilterChange={setCategoryFilter}
+                    gradeFilter={gradeFilter}
+                    onGradeFilterChange={setGradeFilter}
+                    tagFilter={tagFilter}
+                    onTagFilterChange={setTagFilter}
+                    dateRange={dateRange}
+                    onDateRangeChange={setDateRange}
+                    onReset={resetFilters}
+                    groupBy={groupBy}
+                    onGroupByChange={setGroupBy}
+                    sortOrder={sortOrder}
+                    onSortOrderChange={setSortOrder}
+                  />
                 </div>
 
-                {isInitialLoading ? (
-                  <div className="flex flex-col items-center justify-center py-32 gap-6">
-                    <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]" />
-                    <p className="font-black text-muted-foreground uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
-                  </div>
-                ) : filteredTickets.length === 0 ? (
-                  <div className="text-center py-32 bg-muted/20 border-2 border-dashed border-border rounded-[3rem] animate-pulse">
-                    <Search className="w-16 h-16 text-muted-foreground/30 mx-auto mb-6" />
-                    <p className="text-2xl font-black text-muted-foreground uppercase tracking-tighter">No matching signatures found</p>
-                    <p className="text-sm font-bold text-muted-foreground/60 mt-2 uppercase tracking-widest">Adjust your filters to scan broader sectors</p>
+                {activeTab === "overview" ? (
+                  <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
+                    <DashboardOverview tickets={filteredTickets} />
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-12">
-                    {(() => {
-                      const grouped = groupBy === "none"
-                        ? { "ACTIVE SIGNALS": filteredTickets }
-                        : filteredTickets.reduce((acc, t) => {
-                          let key = ""
-                          if (groupBy === "status") key = t.status.toUpperCase().replace("-", " ")
-                          else if (groupBy === "priority") key = `${(t.priority || "medium").toUpperCase()} THREAT LEVEL`
-                          else if (groupBy === "grade") key = `${t.year.toUpperCase()} SEGMENT`
-                          else if (groupBy === "time_horizon") {
-                            const date = new Date(t.createdAt)
-                            const now = new Date()
-                            const diffTime = Math.abs(now.getTime() - date.getTime())
-                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <ShieldAlert className="w-6 h-6 text-red-500" />
+                        <h3 className="text-xl font-black tracking-tight uppercase italic">{filteredTickets.length} Identified Signals</h3>
+                      </div>
+                    </div>
 
-                            if (diffDays <= 1) key = "TODAY"
-                            else if (diffDays <= 2) key = "YESTERDAY"
-                            else if (diffDays <= 7) key = "THIS WEEK"
-                            else if (diffDays <= 30) key = "THIS MONTH"
-                            else key = "OLDER ARCHIVES"
-                          }
+                    {isInitialLoading ? (
+                      <div className="flex flex-col items-center justify-center py-32 gap-6">
+                        <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]" />
+                        <p className="font-black text-muted-foreground uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
+                      </div>
+                    ) : filteredTickets.length === 0 ? (
+                      <div className="text-center py-32 bg-muted/20 border-2 border-dashed border-border rounded-[3rem] animate-pulse">
+                        <Search className="w-16 h-16 text-muted-foreground/30 mx-auto mb-6" />
+                        <p className="text-2xl font-black text-muted-foreground uppercase tracking-tighter">No matching signatures found</p>
+                        <p className="text-sm font-bold text-muted-foreground/60 mt-2 uppercase tracking-widest">Adjust your filters to scan broader sectors</p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 gap-12">
+                        {(() => {
+                          const grouped = groupBy === "none"
+                            ? { "ACTIVE SIGNALS": filteredTickets }
+                            : filteredTickets.reduce((acc, t) => {
+                              let key = ""
+                              if (groupBy === "status") key = t.status.toUpperCase().replace("-", " ")
+                              else if (groupBy === "priority") key = `${(t.priority || "medium").toUpperCase()} THREAT LEVEL`
+                              else if (groupBy === "grade") key = `${t.year.toUpperCase()} SEGMENT`
+                              else if (groupBy === "time_horizon") {
+                                const date = new Date(t.createdAt)
+                                const now = new Date()
+                                const diffTime = Math.abs(now.getTime() - date.getTime())
+                                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
 
-                          if (!acc[key]) acc[key] = []
-                          acc[key].push(t)
-                          return acc
-                        }, {} as Record<string, typeof filteredTickets>)
+                                if (diffDays <= 1) key = "TODAY"
+                                else if (diffDays <= 2) key = "YESTERDAY"
+                                else if (diffDays <= 7) key = "THIS WEEK"
+                                else if (diffDays <= 30) key = "THIS MONTH"
+                                else key = "OLDER ARCHIVES"
+                              }
 
-                      return Object.entries(grouped).map(([group, tickets]) => (
-                        <Collapsible key={group} defaultOpen={false} className="space-y-4">
-                          {groupBy !== "none" && (
-                            <CollapsibleTrigger className="flex items-center gap-4 w-full group/trigger hover:opacity-80 transition-opacity">
-                              <div className="h-4 w-1 bg-red-600 rounded-full" />
-                              <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-3">
-                                {group}
-                                <span className="text-[10px] text-muted-foreground/60 font-black px-2 py-0.5 bg-muted border border-border rounded-full">
-                                  {tickets.length} SIGNATURES
-                                </span>
-                              </h3>
-                              <div className="flex-1 h-[1px] bg-gradient-to-r from-border to-transparent" />
-                              <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform duration-300 group-data-[state=open]/trigger:rotate-180" />
-                            </CollapsibleTrigger>
-                          )}
+                              if (!acc[key]) acc[key] = []
+                              acc[key].push(t)
+                              return acc
+                            }, {} as Record<string, typeof filteredTickets>)
 
-                          <CollapsibleContent className="space-y-8 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                            <div className="grid grid-cols-1 gap-6 pt-4">
-                              {tickets.map((ticket, index) => (
-                                <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
-                                  <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                          return Object.entries(grouped).map(([group, tickets]) => (
+                            <Collapsible key={group} defaultOpen={false} className="space-y-4">
+                              {groupBy !== "none" && (
+                                <CollapsibleTrigger className="flex items-center gap-4 w-full group/trigger hover:opacity-80 transition-opacity">
+                                  <div className="h-4 w-1 bg-red-600 rounded-full" />
+                                  <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-3">
+                                    {group}
+                                    <span className="text-[10px] text-muted-foreground/60 font-black px-2 py-0.5 bg-muted border border-border rounded-full">
+                                      {tickets.length} SIGNATURES
+                                    </span>
+                                  </h3>
+                                  <div className="flex-1 h-[1px] bg-gradient-to-r from-border to-transparent" />
+                                  <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform duration-300 group-data-[state=open]/trigger:rotate-180" />
+                                </CollapsibleTrigger>
+                              )}
+
+                              <CollapsibleContent className="space-y-8 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
+                                <div className="grid grid-cols-1 gap-6 pt-4">
+                                  {tickets.map((ticket, index) => (
+                                    <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                                      <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                                    </div>
+                                  ))}
                                 </div>
-                              ))}
-                            </div>
-                          </CollapsibleContent>
+                              </CollapsibleContent>
 
-                          {groupBy === "none" && (
-                            <div className="grid grid-cols-1 gap-6">
-                              {tickets.map((ticket, index) => (
-                                <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
-                                  <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                              {groupBy === "none" && (
+                                <div className="grid grid-cols-1 gap-6">
+                                  {tickets.map((ticket, index) => (
+                                    <div key={ticket.id} className="animate-in fade-in slide-in-from-right-8 duration-500" style={{ animationDelay: `${index * 50}ms` }}>
+                                      <LazyTicketCard ticket={ticket} onUpdate={handleTicketUpdate} />
+                                    </div>
+                                  ))}
                                 </div>
-                              ))}
-                            </div>
-                          )}
-                        </Collapsible>
-                      ))
-                    })()}
+                              )}
+                            </Collapsible>
+                          ))
+                        })()}
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
+              </>
             )}
           </div>
         </div>
       </main>
 
-      <AddCommonIssueModal
-        isOpen={showAddIssueModal}
-        onClose={() => setShowAddIssueModal(false)}
-        onAdd={() => { }}
-      />
 
       <ExportTicketsModal
         isOpen={showExportModal}

@@ -2374,18 +2374,20 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 __turbopack_context__.s([
     "addCommonIssue",
     ()=>addCommonIssue,
-    "deleteCommonIssue",
-    ()=>deleteCommonIssue,
+    "deleteCommonIssueById",
+    ()=>deleteCommonIssueById,
     "getCommonIssues",
     ()=>getCommonIssues,
-    "updateCommonIssue",
-    ()=>updateCommonIssue
+    "updateCommonIssueById",
+    ()=>updateCommonIssueById
 ]);
 let commonIssuesList = [];
 const DEFAULT_ISSUES = [
     {
+        id: "wifi-001",
         issue: "Wi-Fi Not Connecting",
         category: "software",
+        createdAt: 1700000000000,
         fixSteps: [
             "Check if Wi-Fi is enabled on your device",
             "Restart your Wi-Fi adapter (turn off and on)",
@@ -2396,8 +2398,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "power-001",
         issue: "Laptop Won't Turn On",
         category: "hardware",
+        createdAt: 1700000000001,
         fixSteps: [
             "Check if the power adapter is properly connected",
             "Try a different power outlet",
@@ -2408,8 +2412,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "display-001",
         issue: "Screen Stays Black",
         category: "hardware",
+        createdAt: 1700000000002,
         fixSteps: [
             "Check if the device is actually on (listen for fan sounds)",
             "Try connecting to an external monitor",
@@ -2420,8 +2426,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "keyboard-001",
         issue: "Keyboard Keys Not Responding",
         category: "hardware",
+        createdAt: 1700000000003,
         fixSteps: [
             "Restart your device",
             "Check if specific keys or all keys are affected",
@@ -2432,8 +2440,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "software-001",
         issue: "Software Crashes Frequently",
         category: "software",
+        createdAt: 1700000000004,
         fixSteps: [
             "Close all running applications",
             "Update Windows and all software to latest versions",
@@ -2445,8 +2455,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "perf-001",
         issue: "Slow Performance",
         category: "software",
+        createdAt: 1700000000005,
         fixSteps: [
             "Close unnecessary programs running in background",
             "Check available disk space (need at least 10% free)",
@@ -2459,8 +2471,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "audio-001",
         issue: "No Sound/Audio",
         category: "hardware",
+        createdAt: 1700000000006,
         fixSteps: [
             "Check if volume is muted or turned down",
             "Verify audio output device is selected correctly",
@@ -2472,8 +2486,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "touch-001",
         issue: "Touchpad Not Working",
         category: "hardware",
+        createdAt: 1700000000007,
         fixSteps: [
             "Check if touchpad is disabled (usually Fn + F key)",
             "Restart your device",
@@ -2484,8 +2500,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "battery-001",
         issue: "Battery Not Charging",
         category: "hardware",
+        createdAt: 1700000000008,
         fixSteps: [
             "Check if the charging cable is properly connected",
             "Try a different power outlet",
@@ -2498,8 +2516,10 @@ const DEFAULT_ISSUES = [
         ]
     },
     {
+        id: "bsod-001",
         issue: "Blue Screen of Death (BSOD)",
         category: "software",
+        createdAt: 1700000000009,
         fixSteps: [
             "Note the error code displayed on the blue screen",
             "Restart your device and see if the issue persists",
@@ -2538,24 +2558,23 @@ function getCommonIssues() {
     initializeIssues();
     return [
         ...commonIssuesList
-    ];
+    ].sort((a, b)=>(b.createdAt || 0) - (a.createdAt || 0));
 }
 function addCommonIssue(issue) {
     initializeIssues();
     commonIssuesList.push(issue);
     saveIssues();
 }
-function deleteCommonIssue(index) {
+function deleteCommonIssueById(id) {
     initializeIssues();
-    if (index >= 0 && index < commonIssuesList.length) {
-        commonIssuesList.splice(index, 1);
-        saveIssues();
-    }
+    commonIssuesList = commonIssuesList.filter((issue)=>issue.id !== id);
+    saveIssues();
 }
-function updateCommonIssue(index, issue) {
+function updateCommonIssueById(id, updatedIssue) {
     initializeIssues();
-    if (index >= 0 && index < commonIssuesList.length) {
-        commonIssuesList[index] = issue;
+    const index = commonIssuesList.findIndex((issue)=>issue.id === id);
+    if (index !== -1) {
+        commonIssuesList[index] = updatedIssue;
         saveIssues();
     }
 }
@@ -2612,7 +2631,7 @@ function CommonIssueCard({ issue, index }) {
                                     children: String(index + 1).padStart(2, '0')
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 24,
+                                    lineNumber: 26,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2621,29 +2640,29 @@ function CommonIssueCard({ issue, index }) {
                                         className: "w-6 h-6 text-white/10 group-hover:text-white transition-all scale-150 rotate-12 opacity-0 group-hover:opacity-100"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 28,
+                                        lineNumber: 30,
                                         columnNumber: 50
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Code$3e$__["Code"], {
                                         className: "w-6 h-6 text-white/10 group-hover:text-white transition-all scale-150 -rotate-12 opacity-0 group-hover:opacity-100"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 28,
+                                        lineNumber: 30,
                                         columnNumber: 186
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 27,
+                                    lineNumber: 29,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                            lineNumber: 23,
+                            lineNumber: 25,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 22,
+                        lineNumber: 24,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2663,7 +2682,7 @@ function CommonIssueCard({ issue, index }) {
                                                     children: issue.category === 'hardware' ? 'Hardware' : 'Software'
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                    lineNumber: 37,
+                                                    lineNumber: 39,
                                                     columnNumber: 19
                                                 }, this),
                                                 index === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2673,7 +2692,7 @@ function CommonIssueCard({ issue, index }) {
                                                             className: "w-3 h-3 fill-current"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                            lineNumber: 42,
+                                                            lineNumber: 44,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2681,19 +2700,19 @@ function CommonIssueCard({ issue, index }) {
                                                             children: "Priority Fix"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                            lineNumber: 43,
+                                                            lineNumber: 45,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                    lineNumber: 41,
+                                                    lineNumber: 43,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                            lineNumber: 36,
+                                            lineNumber: 38,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2701,18 +2720,18 @@ function CommonIssueCard({ issue, index }) {
                                             children: issue.issue
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                            lineNumber: 47,
+                                            lineNumber: 49,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 35,
+                                    lineNumber: 37,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 34,
+                                lineNumber: 36,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2728,14 +2747,14 @@ function CommonIssueCard({ issue, index }) {
                                                         className: "w-3 h-3 text-primary"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                        lineNumber: 56,
+                                                        lineNumber: 58,
                                                         columnNumber: 19
                                                     }, this),
                                                     "Resolution Protocol"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                lineNumber: 55,
+                                                lineNumber: 57,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2751,7 +2770,7 @@ function CommonIssueCard({ issue, index }) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                                lineNumber: 62,
+                                                                lineNumber: 64,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2759,24 +2778,24 @@ function CommonIssueCard({ issue, index }) {
                                                                 children: step
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                                lineNumber: 63,
+                                                                lineNumber: 65,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, sIdx, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                        lineNumber: 61,
+                                                        lineNumber: 63,
                                                         columnNumber: 21
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                lineNumber: 59,
+                                                lineNumber: 61,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 54,
+                                        lineNumber: 56,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2791,14 +2810,14 @@ function CommonIssueCard({ issue, index }) {
                                                             className: "w-3 h-3"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                            lineNumber: 74,
+                                                            lineNumber: 76,
                                                             columnNumber: 21
                                                         }, this),
                                                         " Pro Tip"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                    lineNumber: 73,
+                                                    lineNumber: 75,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2806,46 +2825,46 @@ function CommonIssueCard({ issue, index }) {
                                                     children: "If this doesn't resolve the issue, please file a ticket for technician intervention."
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                                    lineNumber: 76,
+                                                    lineNumber: 78,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                            lineNumber: 72,
+                                            lineNumber: 74,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 71,
+                                        lineNumber: 73,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 53,
+                                lineNumber: 55,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 33,
+                        lineNumber: 35,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                lineNumber: 20,
+                lineNumber: 22,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-            lineNumber: 19,
+            lineNumber: 21,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-        lineNumber: 18,
+        lineNumber: 20,
         columnNumber: 5
     }, this);
 }
@@ -2890,12 +2909,12 @@ function CommonIssues() {
                                             className: "w-6 h-6 text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                            lineNumber: 109,
+                                            lineNumber: 111,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 108,
+                                        lineNumber: 110,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -2903,13 +2922,13 @@ function CommonIssues() {
                                         children: "Knowledge Base"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 111,
+                                        lineNumber: 113,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 107,
+                                lineNumber: 109,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2921,19 +2940,19 @@ function CommonIssues() {
                                         children: " Faster than filing a ticket."
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 115,
+                                        lineNumber: 117,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 113,
+                                lineNumber: 115,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 106,
+                        lineNumber: 108,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2943,7 +2962,7 @@ function CommonIssues() {
                                 className: "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 120,
+                                lineNumber: 122,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2954,19 +2973,19 @@ function CommonIssues() {
                                 className: "w-full h-14 pl-12 pr-4 bg-card border-2 border-border/50 focus:border-primary/30 rounded-2xl font-bold text-sm outline-none transition-all shadow-lg"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 121,
+                                lineNumber: 123,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 119,
+                        lineNumber: 121,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                lineNumber: 105,
+                lineNumber: 107,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Tabs"], {
@@ -2984,7 +3003,7 @@ function CommonIssues() {
                                 children: "All Protocols"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 133,
+                                lineNumber: 135,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsTrigger"], {
@@ -2993,7 +3012,7 @@ function CommonIssues() {
                                 children: "Hardware Fixes"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 136,
+                                lineNumber: 138,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsTrigger"], {
@@ -3002,13 +3021,13 @@ function CommonIssues() {
                                 children: "Software Fixes"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 139,
+                                lineNumber: 141,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 132,
+                        lineNumber: 134,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3016,9 +3035,9 @@ function CommonIssues() {
                         children: filteredIssues.length > 0 ? filteredIssues.map((issue, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CommonIssueCard, {
                                 issue: issue,
                                 index: idx
-                            }, issue.issue, false, {
+                            }, issue.id || issue.issue, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                lineNumber: 147,
+                                lineNumber: 149,
                                 columnNumber: 15
                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "text-center py-24 bg-muted/20 border-4 border-dashed rounded-[3rem] border-border/50",
@@ -3029,12 +3048,12 @@ function CommonIssues() {
                                         className: "w-10 h-10"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                        lineNumber: 152,
+                                        lineNumber: 154,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 151,
+                                    lineNumber: 153,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3042,7 +3061,7 @@ function CommonIssues() {
                                     children: "Discovery Failed"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 154,
+                                    lineNumber: 156,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3054,30 +3073,30 @@ function CommonIssues() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                                    lineNumber: 155,
+                                    lineNumber: 157,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                            lineNumber: 150,
+                            lineNumber: 152,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                        lineNumber: 144,
+                        lineNumber: 146,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-                lineNumber: 131,
+                lineNumber: 133,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/common-issues.tsx",
-        lineNumber: 104,
+        lineNumber: 106,
         columnNumber: 5
     }, this);
 }

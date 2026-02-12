@@ -8,9 +8,11 @@ import { getCommonIssues } from "@/lib/common-issues-data"
 import { cn } from "@/lib/utils"
 
 export interface CommonIssue {
+  id?: string
   issue: string
   fixSteps: string[]
   category: "hardware" | "software"
+  createdAt?: number
 }
 
 export function CommonIssueCard({ issue, index }: { issue: CommonIssue; index: number }) {
@@ -18,7 +20,7 @@ export function CommonIssueCard({ issue, index }: { issue: CommonIssue; index: n
     <Card className="group overflow-hidden border-2 border-border/50 hover:border-primary/50 transition-all duration-300 rounded-3xl bg-card/50 backdrop-blur-sm">
       <CardContent className="p-0">
         <div className="flex flex-col md:flex-row">
-          {}
+          { }
           <div className="md:w-20 bg-zinc-900 flex items-center justify-center p-6 md:p-0">
             <div className="relative">
               <div className="text-2xl font-black text-white/20 group-hover:text-primary transition-colors duration-500">
@@ -144,7 +146,7 @@ export default function CommonIssues() {
         <div className="grid grid-cols-1 gap-6">
           {filteredIssues.length > 0 ? (
             filteredIssues.map((issue, idx) => (
-              <CommonIssueCard key={issue.issue} issue={issue} index={idx} />
+              <CommonIssueCard key={issue.id || issue.issue} issue={issue} index={idx} />
             ))
           ) : (
             <div className="text-center py-24 bg-muted/20 border-4 border-dashed rounded-[3rem] border-border/50">

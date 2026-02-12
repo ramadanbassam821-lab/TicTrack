@@ -4,8 +4,10 @@ let commonIssuesList: CommonIssue[] = []
 
 const DEFAULT_ISSUES: CommonIssue[] = [
   {
+    id: "wifi-001",
     issue: "Wi-Fi Not Connecting",
     category: "software",
+    createdAt: 1700000000000,
     fixSteps: [
       "Check if Wi-Fi is enabled on your device",
       "Restart your Wi-Fi adapter (turn off and on)",
@@ -16,8 +18,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "power-001",
     issue: "Laptop Won't Turn On",
     category: "hardware",
+    createdAt: 1700000000001,
     fixSteps: [
       "Check if the power adapter is properly connected",
       "Try a different power outlet",
@@ -28,8 +32,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "display-001",
     issue: "Screen Stays Black",
     category: "hardware",
+    createdAt: 1700000000002,
     fixSteps: [
       "Check if the device is actually on (listen for fan sounds)",
       "Try connecting to an external monitor",
@@ -40,8 +46,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "keyboard-001",
     issue: "Keyboard Keys Not Responding",
     category: "hardware",
+    createdAt: 1700000000003,
     fixSteps: [
       "Restart your device",
       "Check if specific keys or all keys are affected",
@@ -52,8 +60,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "software-001",
     issue: "Software Crashes Frequently",
     category: "software",
+    createdAt: 1700000000004,
     fixSteps: [
       "Close all running applications",
       "Update Windows and all software to latest versions",
@@ -65,8 +75,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "perf-001",
     issue: "Slow Performance",
     category: "software",
+    createdAt: 1700000000005,
     fixSteps: [
       "Close unnecessary programs running in background",
       "Check available disk space (need at least 10% free)",
@@ -79,8 +91,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "audio-001",
     issue: "No Sound/Audio",
     category: "hardware",
+    createdAt: 1700000000006,
     fixSteps: [
       "Check if volume is muted or turned down",
       "Verify audio output device is selected correctly",
@@ -92,8 +106,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "touch-001",
     issue: "Touchpad Not Working",
     category: "hardware",
+    createdAt: 1700000000007,
     fixSteps: [
       "Check if touchpad is disabled (usually Fn + F key)",
       "Restart your device",
@@ -104,8 +120,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "battery-001",
     issue: "Battery Not Charging",
     category: "hardware",
+    createdAt: 1700000000008,
     fixSteps: [
       "Check if the charging cable is properly connected",
       "Try a different power outlet",
@@ -118,8 +136,10 @@ const DEFAULT_ISSUES: CommonIssue[] = [
     ],
   },
   {
+    id: "bsod-001",
     issue: "Blue Screen of Death (BSOD)",
     category: "software",
+    createdAt: 1700000000009,
     fixSteps: [
       "Note the error code displayed on the blue screen",
       "Restart your device and see if the issue persists",
@@ -148,7 +168,8 @@ const initializeIssues = () => {
     } catch (e) {
       console.error("Error parsing stored common issues:", e)
     }
-  }
+  }
+
   commonIssuesList = DEFAULT_ISSUES
   saveIssues()
 }
@@ -161,7 +182,7 @@ const saveIssues = () => {
 
 export function getCommonIssues(): CommonIssue[] {
   initializeIssues()
-  return [...commonIssuesList]
+  return [...commonIssuesList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
 }
 
 export function addCommonIssue(issue: CommonIssue): void {
@@ -170,18 +191,17 @@ export function addCommonIssue(issue: CommonIssue): void {
   saveIssues()
 }
 
-export function deleteCommonIssue(index: number): void {
+export function deleteCommonIssueById(id: string): void {
   initializeIssues()
-  if (index >= 0 && index < commonIssuesList.length) {
-    commonIssuesList.splice(index, 1)
-    saveIssues()
-  }
+  commonIssuesList = commonIssuesList.filter(issue => issue.id !== id)
+  saveIssues()
 }
 
-export function updateCommonIssue(index: number, issue: CommonIssue): void {
+export function updateCommonIssueById(id: string, updatedIssue: CommonIssue): void {
   initializeIssues()
-  if (index >= 0 && index < commonIssuesList.length) {
-    commonIssuesList[index] = issue
+  const index = commonIssuesList.findIndex(issue => issue.id === id)
+  if (index !== -1) {
+    commonIssuesList[index] = updatedIssue
     saveIssues()
   }
 }
