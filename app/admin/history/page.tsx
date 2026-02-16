@@ -17,14 +17,16 @@ import type { Ticket } from "@/lib/types"
 import AdminFilterPanel from "@/components/admin/admin-filter-panel"
 
 export default function ApprovalHistoryPage() {
-    const [tickets, setTickets] = useState<Ticket[]>([])
+    const [tickets, setTickets] = useState<Ticket[]>([])
+
     const [searchQuery, setSearchQuery] = useState("")
     const [statusFilter, setStatusFilter] = useState<'all' | 'approved' | 'rejected'>('all')
     const [deviceFilter, setDeviceFilter] = useState("all")
 
     useEffect(() => {
-        const loadData = () => {
-            const allTickets = getTickets()
+        const loadData = async () => {
+            const allTickets = await getTickets()
+
             const relevant = allTickets.filter(
                 t => (t.approvalStatus === 'approved' || t.approvalStatus === 'rejected')
             )
@@ -89,12 +91,12 @@ export default function ApprovalHistoryPage() {
                     filteredTickets.map(ticket => (
                         <Card key={ticket.id} className="overflow-hidden border-2 border-zinc-800 bg-[#09090b] rounded-[2rem] hover:border-zinc-700 transition-all duration-300">
                             <div className="flex flex-col lg:flex-row">
-                                {}
+                                { }
                                 <div className={`w-full lg:w-4 ${ticket.approvalStatus === 'approved' ? 'bg-green-600' : 'bg-red-600'}`} />
 
                                 <div className="p-8 flex-1 flex flex-col lg:flex-row gap-8">
 
-                                    {}
+                                    { }
                                     <div className="flex-1 space-y-6">
                                         <div className="flex items-start justify-between">
                                             <div className="flex items-center gap-4">
@@ -133,7 +135,7 @@ export default function ApprovalHistoryPage() {
                                         </div>
                                     </div>
 
-                                    {}
+                                    { }
                                     <div className="flex flex-col justify-center gap-3 min-w-[300px] border-l border-zinc-800 lg:pl-8">
                                         {ticket.approvalStatus === 'approved' ? (
                                             <div className="space-y-4">

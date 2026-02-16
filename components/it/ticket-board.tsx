@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -23,7 +23,20 @@ const statusLabels: Record<TicketStatus, string> = {
 import { LazyTicketColumn } from './lazy-ticket-column'
 
 export default function TicketBoard() {
-  const tickets = useMemo(() => getTickets(), [])
+  const [tickets, setTickets] = useState<Ticket[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchTickets = async () => {
+      const data = await getTickets()
+      setTickets(data)
+      setLoading(false)
+    }
+    fetchTickets()
+    // Poll every 5 seconds to keep board updated
+    const interval = setInterval(fetchTickets, 5000)
+    return () => clearInterval(interval)
+  }, [])
   const [expandedTicket, setExpandedTicket] = useState<string | null>(null)
 
   const ticketsByStatus = useMemo(() => {
