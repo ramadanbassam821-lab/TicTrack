@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -91,7 +91,17 @@ export function CommonIssueCard({ issue, index }: { issue: CommonIssue; index: n
 export default function CommonIssues() {
   const [searchQuery, setSearchQuery] = useState("")
   const [activeCategory, setActiveCategory] = useState("all")
-  const issues = getCommonIssues()
+  const [issues, setIssues] = useState<CommonIssue[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const loadIssues = async () => {
+      const data = await getCommonIssues()
+      setIssues(data)
+      setIsLoading(false)
+    }
+    loadIssues()
+  }, [])
 
   const filteredIssues = useMemo(() => {
     return issues.filter(issue => {

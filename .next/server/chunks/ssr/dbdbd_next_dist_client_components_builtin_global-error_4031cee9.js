@@ -1,3 +1,0 @@
-module.exports=[84044,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(86433);a.n(d("[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},40544,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(86433);a.n(d("[project]/Downloads/ITSys/TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d/node_modules/next/dist/client/components/builtin/global-error.js"))},55710,a=>{"use strict";a.i(84044);var b=a.i(40544);a.n(b)}];
-
-//# sourceMappingURL=dbdbd_next_dist_client_components_builtin_global-error_4031cee9.js.map

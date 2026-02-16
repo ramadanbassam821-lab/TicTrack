@@ -10,12 +10,17 @@ import type { CommonIssue } from "@/components/student/common-issues"
 export default function ProtocolCanvas({ onUpdate }: { onUpdate: () => void }) {
     const [issues, setIssues] = useState<CommonIssue[]>([])
 
+    const loadIssues = async () => {
+        const data = await getCommonIssues()
+        setIssues(data)
+    }
+
     useEffect(() => {
-        setIssues(getCommonIssues())
+        loadIssues()
     }, [])
 
-    const refresh = () => {
-        setIssues(getCommonIssues())
+    const refresh = async () => {
+        await loadIssues()
         onUpdate()
     }
 
@@ -51,7 +56,7 @@ function GhostCard({ onCreated }: { onCreated: () => void }) {
     const [steps, setSteps] = useState<string[]>([""])
     const [category, setCategory] = useState<"software" | "hardware">("software")
 
-    const handleCreate = () => {
+    const handleCreate = async () => {
         if (!issue.trim()) {
             setIsExpanding(false)
             return
@@ -68,7 +73,7 @@ function GhostCard({ onCreated }: { onCreated: () => void }) {
             createdAt: Date.now()
         }
 
-        addCommonIssue(newIssue)
+        await addCommonIssue(newIssue)
         setIssue("")
         setSteps([""])
         setIsExpanding(false)
@@ -192,9 +197,9 @@ function ProtocolCard({ issue, onUpdate }: { issue: CommonIssue, onUpdate: () =>
     const addStep = () => setSteps([...steps, ""])
     const removeStep = (index: number) => setSteps(steps.filter((_, i) => i !== index))
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (!issue.id) return
-        updateCommonIssueById(issue.id, {
+        await updateCommonIssueById(issue.id, {
             ...issue,
             issue: title,
             category: category,
@@ -204,10 +209,10 @@ function ProtocolCard({ issue, onUpdate }: { issue: CommonIssue, onUpdate: () =>
         onUpdate()
     }
 
-    const handleDelete = () => {
+    const handleDelete = async () => {
         if (!issue.id) return
         if (confirm("Permanently purge this protocol from the registry?")) {
-            deleteCommonIssueById(issue.id)
+            await deleteCommonIssueById(issue.id)
             onUpdate()
         }
     }

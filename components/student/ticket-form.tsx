@@ -20,7 +20,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { createTicket, getTags, addTag } from "@/lib/ticket-data"
+import { createTicket, updateTicket } from "@/lib/ticket-data"
 import {
   CheckCircle, ChevronLeft, ChevronRight, HelpCircle, Monitor, Wifi,
   Battery, MousePointer, X, Check, ChevronsUpDown, ShieldCheck, Lock,
@@ -139,7 +139,20 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const [allTags, setAllTags] = useState<string[]>([])
 
   useEffect(() => {
-    setAllTags(getTags())
+    // Fetch tags from backend API
+    const fetchTags = async () => {
+      try {
+        const response = await fetch('http://localhost:5286/api/tickets/tags')
+        if (response.ok) {
+          const tags = await response.json()
+          setAllTags(tags)
+        }
+      } catch (error) {
+        console.error('Failed to fetch tags:', error)
+        setAllTags([]) // Fallback to empty array
+      }
+    }
+    fetchTags()
   }, [])
 
   const form = useForm<TicketValues>({
@@ -264,8 +277,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const addNewTag = () => {
     const trimmed = tagSearch.trim()
     if (trimmed) {
-      addTag(trimmed)
-      setAllTags(getTags())
+      // Add tag to local state only (will be saved with ticket)
+      setAllTags(prev => prev.includes(trimmed) ? prev : [...prev, trimmed])
       if (!selectedTags.includes(trimmed)) {
         toggleTag(trimmed)
       }
@@ -279,8 +292,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     const currentTags = [...selectedTags]
     pick.tags.forEach(tag => {
       if (!allTags.includes(tag)) {
-        addTag(tag)
-        setAllTags(getTags())
+        // Add tag to local state
+        setAllTags(prev => prev.includes(tag) ? prev : [...prev, tag])
       }
       if (!currentTags.includes(tag)) currentTags.push(tag)
     })
@@ -337,12 +350,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     if (currentStep < 3) return;
     setLoading(true)
     try {
-      await new Promise((resolve) => setTimeout(resolve, 800))
-
       if (editingTicketId) {
-
-        const { updateTicket } = await import("@/lib/ticket-data")
-        updateTicket(editingTicketId, {
+        await updateTicket(editingTicketId, {
           studentName: data.studentName,
           year: data.year as any,
           classYear: data.classYear,
@@ -359,10 +368,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
             : data.tags,
         })
       } else {
-
         const studentId = `STU-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
-
-        createTicket({
+        await createTicket({
           studentId,
           studentName: data.studentName,
           studentEmail: `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,

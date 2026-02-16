@@ -38,12 +38,13 @@ export default function StudentPortal() {
   })
 
   useEffect(() => {
-    const loadTickets = () => {
-      setTickets(getTickets())
+    const loadTickets = async () => {
+      const data = await getTickets()
+      setTickets(data)
       setIsLoading(false)
     }
     loadTickets()
-    const interval = setInterval(loadTickets, 2000)
+    const interval = setInterval(loadTickets, 5000) // Increased interval for backend efficiency
     return () => clearInterval(interval)
   }, [])
 

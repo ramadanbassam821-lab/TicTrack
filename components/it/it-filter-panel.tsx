@@ -15,7 +15,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
-import { getAllUniqueTags as getUniqueTags } from "@/lib/ticket-data"
 import type { DateRange } from "react-day-picker"
 
 interface ITFilterPanelProps {
@@ -60,7 +59,20 @@ export default function ITFilterPanel({
     const [availableTags, setAvailableTags] = useState<string[]>([])
 
     useEffect(() => {
-        setAvailableTags(getUniqueTags())
+        // Fetch tags from backend API
+        const fetchTags = async () => {
+            try {
+                const response = await fetch('http://localhost:5286/api/tickets/tags')
+                if (response.ok) {
+                    const tags = await response.json()
+                    setAvailableTags(tags)
+                }
+            } catch (error) {
+                console.error('Failed to fetch tags:', error)
+                setAvailableTags([])
+            }
+        }
+        fetchTags()
     }, [])
 
     return (

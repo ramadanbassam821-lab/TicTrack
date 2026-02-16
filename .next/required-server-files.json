@@ -293,8 +293,8 @@
     },
     "distDirRoot": ".next"
   },
-  "appDir": "C:\\Users\\hp\\Downloads\\ITSys\\TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d",
-  "relativeAppDir": "Downloads\\ITSys\\TicktingSys-437f4bad327a97e25be02cf2cc3868acdc47c38d",
+  "appDir": "C:\\Users\\hp\\Downloads\\ITSys\\ITSystem",
+  "relativeAppDir": "Downloads\\ITSys\\ITSystem",
   "files": [
     ".next\\routes-manifest.json",
     ".next\\server\\pages-manifest.json",

@@ -15,7 +15,7 @@ import {
     ShieldAlert, Settings, FileText, Check,
     X, AlertTriangle, Truck, Hash, RotateCcw
 } from "lucide-react"
-import { getTicketById, updateTicket, getTags, addTag } from "@/lib/ticket-data"
+import { getTicketById, updateTicket } from "@/lib/ticket-data"
 import type { Ticket, TicketStatus, Priority } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { useFireworksStore } from "@/lib/fireworks-store"
@@ -56,22 +56,25 @@ export default function UpdateTicketPage() {
     const [estimatedRepairTime, setEstimatedRepairTime] = useState("")
 
     useEffect(() => {
-        if (params.id) {
-            const foundTicket = getTicketById(params.id as string)
-            if (foundTicket) {
-                setTicket(foundTicket)
-                setStatus(foundTicket.status)
-                setPriority(foundTicket.priority || "low")
-                setNotes(foundTicket.notes || "")
-                setInternalNotes(foundTicket.internalNotes || "")
-                setTags(foundTicket.tags || [])
-                setIsExternal(foundTicket.isExternal || false)
-                setExternalCompany(foundTicket.externalRepairCompany || "")
-                setTrackingNumber(foundTicket.externalTrackingNumber || "")
-                setEstimatedRepairTime(foundTicket.estimatedRepairTime || "")
+        const loadTicket = async () => {
+            if (params.id) {
+                const foundTicket = await getTicketById(params.id as string)
+                if (foundTicket) {
+                    setTicket(foundTicket)
+                    setStatus(foundTicket.status)
+                    setPriority(foundTicket.priority || "low")
+                    setNotes(foundTicket.notes || "")
+                    setInternalNotes(foundTicket.internalNotes || "")
+                    setTags(foundTicket.tags || [])
+                    setIsExternal(foundTicket.isExternal || false)
+                    setExternalCompany(foundTicket.externalRepairCompany || "")
+                    setTrackingNumber(foundTicket.externalTrackingNumber || "")
+                    setEstimatedRepairTime(foundTicket.estimatedRepairTime || "")
+                }
+                setLoading(false)
             }
-            setLoading(false)
         }
+        loadTicket()
     }, [params.id])
 
 
@@ -110,7 +113,7 @@ export default function UpdateTicketPage() {
         const trimmed = tagInput.trim()
         if (trimmed && !tags.includes(trimmed)) {
             setTags([...tags, trimmed])
-            addTag(trimmed)
+            // Tags will be persisted when the ticket is saved via handleSave
             setTagInput("")
         }
     }
@@ -472,6 +475,10 @@ export default function UpdateTicketPage() {
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground/60">Device</span>
                                     <span className="text-foreground/80 text-right">{ticket.deviceType}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-muted-foreground/60">Host Name</span>
+                                    <span className="text-foreground/80 text-right font-mono text-xs">{ticket.hostName || "N/A"}</span>
                                 </div>
                             </div>
                         </div>

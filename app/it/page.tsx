@@ -6,7 +6,7 @@ import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown, Wrench, Activity
 import { cn } from "@/lib/utils"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
 import DashboardOverview from "@/components/it/dashboard-overview"
-import { getTickets, generateRandomTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/ticket-data"
 import type { Ticket } from "@/lib/types"
 import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
@@ -31,6 +31,9 @@ export default function ITDashboard() {
   const [isMounted, setIsMounted] = useState(false)
   const [showExportModal, setShowExportModal] = useState(false)
   const [viewMode, setViewMode] = useState<"feed" | "protocols">("feed")
+  const [statusCounts, setStatusCounts] = useState({
+    all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0
+  })
 
   const [searchQuery, setSearchQuery] = useState("")
   const [priorityFilter, setPriorityFilter] = useState("all")
@@ -52,12 +55,39 @@ export default function ITDashboard() {
   }, [])
 
   useEffect(() => {
-    const loadTickets = () => {
-      setTickets(getTickets())
+    const loadTicketsData = async () => {
+      const data = await getTickets()
+      setTickets(data)
       setIsInitialLoading(false)
     }
-    const timeout = setTimeout(loadTickets, 200)
-    return () => clearTimeout(timeout)
+    loadTicketsData()
+
+    // Fetch analytics from backend
+    const fetchAnalytics = async () => {
+      try {
+        const response = await fetch('http://localhost:5286/api/analytics/dashboard')
+        if (response.ok) {
+          const stats = await response.json()
+          setStatusCounts({
+            all: stats.totalTickets,
+            open: stats.byStatus.open || 0,
+            reopened: stats.byStatus.reopened || 0,
+            "in-progress": stats.byStatus["in-progress"] || 0,
+            "waiting-external": stats.byStatus["waiting-external"] || 0,
+            resolved: stats.byStatus.resolved || 0,
+            closed: stats.byStatus.closed || 0,
+            overdue: stats.overdueCount || 0
+          })
+        }
+      } catch (error) {
+        console.error('Failed to fetch analytics:', error)
+      }
+    }
+    fetchAnalytics()
+
+    // Refresh analytics every 30 seconds
+    const analyticsInterval = setInterval(fetchAnalytics, 30000)
+    return () => clearInterval(analyticsInterval)
   }, [])
 
   useEffect(() => {
@@ -89,10 +119,10 @@ export default function ITDashboard() {
       }
     }
 
-    const interval = setInterval(() => {
-      const currentTickets = getTickets()
+    const interval = setInterval(async () => {
+      const currentTickets = await getTickets()
       setTickets(currentTickets)
-      setRefreshKey((prev) => prev + 1)
+      setRefreshKey((prev) => prev)
       checkOverdueAndNotify(currentTickets)
     }, 5000)
 
@@ -185,26 +215,14 @@ export default function ITDashboard() {
     })
   }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange, sortOrder])
 
-  const handleTicketUpdate = () => {
-    setTickets(getTickets())
-    setRefreshKey((prev) => prev + 1)
+  const handleTicketUpdate = async () => {
+    const data = await getTickets()
+    setTickets(data)
+    setRefreshKey((prev) => prev)
   }
 
-  const statusCounts = useMemo(() => {
-    if (!isMounted) return { all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0 }
-
-    const all = getTickets()
-    return {
-      all: all.length,
-      open: all.filter((t) => t.status === "open").length,
-      reopened: all.filter((t) => t.status === "reopened").length,
-      "in-progress": all.filter((t) => t.status === "in-progress").length,
-      "waiting-external": all.filter((t) => t.status === "waiting-external").length,
-      resolved: all.filter((t) => t.status === "resolved").length,
-      closed: all.filter((t) => t.status === "closed").length,
-      overdue: all.filter(isOverdue).length
-    }
-  }, [tickets, isMounted])
+  // Status counts are now fetched from backend analytics (see useEffect above)
+  // This improves performance by avoiding client-side calculations
 
   const resetFilters = () => {
     setSearchQuery("")
@@ -257,14 +275,11 @@ export default function ITDashboard() {
             <Button
               variant="outline"
               size="lg"
-              onClick={() => {
-                generateRandomTickets(20)
-                handleTicketUpdate()
-              }}
-              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all gap-3"
+              onClick={handleTicketUpdate}
+              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-red-600 hover:border-red-600 hover:text-white transition-all gap-3"
             >
               <RefreshCcw className="w-5 h-5" />
-              Simulate Traffic
+              Sync Stream
             </Button>
 
             <div className="flex p-1 bg-muted rounded-2xl border-2 border-border gap-1">
