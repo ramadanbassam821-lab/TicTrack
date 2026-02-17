@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
 import type { Ticket } from "@/lib/types"
 import {
     PieChart,
@@ -24,7 +24,7 @@ import {
     Clock,
     CheckCircle2,
     XCircle,
-    DollarSign,
+    Banknote,
     TrendingUp,
     Activity,
     Layers,
@@ -118,8 +118,8 @@ export default function AdminOverviewPage() {
                 />
                 <StatCard
                     label="Est. Liability"
-                    value={`$${stats.totalCost.toLocaleString()}`}
-                    icon={DollarSign}
+                    value={`${stats.totalCost.toLocaleString()} EGP`}
+                    icon={Banknote}
                     sub="Total Approved Cost"
                     color="white"
                     isCurrency

@@ -20,7 +20,7 @@ import {
     ArrowUpRight,
     Search
 } from "lucide-react"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
 import type { Ticket } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import {

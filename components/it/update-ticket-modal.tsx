@@ -3,7 +3,7 @@
 import type React from "react"
 import { useState } from "react"
 import type { Ticket, TicketStatus, Priority, Engineer } from "@/lib/types"
-import { updateTicket } from "@/lib/ticket-data"
+import { updateTicket } from "@/lib/api/tickets"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -99,7 +99,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
         }
       }
 
-      const updated = updateTicket(ticket.id, {
+      const updated = await updateTicket(ticket.id, {
         status,
         priority,
         estimatedRepairTime: estimatedTime,

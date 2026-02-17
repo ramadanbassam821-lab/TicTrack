@@ -174,6 +174,62 @@ namespace TicTrack.Api.Controllers
         }
 
         /// <summary>
+        /// Partial update for specific ticket properties (e.g., approval status, cost)
+        /// </summary>
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> PatchTicket(string id, [FromBody] IDictionary<string, object> updates)
+        {
+            var ticket = await _context.Tickets.FindAsync(id);
+            if (ticket == null)
+            {
+                return NotFound();
+            }
+
+            foreach (var update in updates)
+            {
+                var propertyName = update.Key;
+                var propertyValue = update.Value?.ToString();
+
+                switch (propertyName.ToLower())
+                {
+                    case "status":
+                        if (Enum.TryParse<TicketStatus>(propertyValue, true, out var status))
+                            ticket.Status = status;
+                        break;
+                    case "priority":
+                        if (Enum.TryParse<Priority>(propertyValue, true, out var priority))
+                            ticket.Priority = priority;
+                        break;
+                    case "approvalstatus":
+                        if (Enum.TryParse<ApprovalStatus>(propertyValue, true, out var approval))
+                            ticket.ApprovalStatus = approval;
+                        break;
+                    case "repaircost":
+                        if (decimal.TryParse(propertyValue, out var cost))
+                            ticket.RepairCost = cost;
+                        break;
+                    case "rejectionreason":
+                        ticket.RejectionReason = propertyValue;
+                        break;
+                    case "notes":
+                        ticket.Notes = propertyValue;
+                        break;
+                    case "internalnotes":
+                        ticket.InternalNotes = propertyValue;
+                        break;
+                    case "assignedengineer":
+                        ticket.AssignedEngineer = propertyValue;
+                        break;
+                }
+            }
+
+            ticket.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+
+            return Ok(ticket);
+        }
+
+        /// <summary>
         /// Bulk update multiple tickets at once
         /// </summary>
         [HttpPatch("bulk-update")]

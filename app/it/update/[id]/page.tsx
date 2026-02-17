@@ -15,7 +15,7 @@ import {
     ShieldAlert, Settings, FileText, Check,
     X, AlertTriangle, Truck, Hash, RotateCcw
 } from "lucide-react"
-import { getTicketById, updateTicket } from "@/lib/ticket-data"
+import { getTicketById, updateTicket } from "@/lib/api/tickets"
 import type { Ticket, TicketStatus, Priority } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { useFireworksStore } from "@/lib/fireworks-store"

@@ -6,7 +6,8 @@ import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown, Wrench, Activity
 import { cn } from "@/lib/utils"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
 import DashboardOverview from "@/components/it/dashboard-overview"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
+import { getDashboardStats } from "@/lib/api/analytics"
 import type { Ticket } from "@/lib/types"
 import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
@@ -65,9 +66,8 @@ export default function ITDashboard() {
     // Fetch analytics from backend
     const fetchAnalytics = async () => {
       try {
-        const response = await fetch('http://localhost:5286/api/analytics/dashboard')
-        if (response.ok) {
-          const stats = await response.json()
+        const stats = await getDashboardStats()
+        if (stats) {
           setStatusCounts({
             all: stats.totalTickets,
             open: stats.byStatus.open || 0,

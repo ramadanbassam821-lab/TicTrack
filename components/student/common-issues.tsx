@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { AlertCircle, ChevronRight, HelpCircle, Lightbulb, Zap, Search, Monitor, Cpu, Code, ShieldCheck, Wrench } from "lucide-react"
-import { getCommonIssues } from "@/lib/common-issues-data"
+import { getCommonIssues } from "@/lib/api/common-issues"
 import { cn } from "@/lib/utils"
 
 export interface CommonIssue {

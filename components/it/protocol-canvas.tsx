@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Plus, X, Terminal, Wrench, ShieldAlert, CheckCircle, Cpu, Monitor, Save, Trash2, Layers, Sparkles, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { getCommonIssues, addCommonIssue, deleteCommonIssueById, updateCommonIssueById } from "@/lib/common-issues-data"
+import { getCommonIssues, addCommonIssue, deleteCommonIssueById, updateCommonIssueById } from "@/lib/api/common-issues"
 import type { CommonIssue } from "@/components/student/common-issues"
 
 export default function ProtocolCanvas({ onUpdate }: { onUpdate: () => void }) {

@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
 import type { Ticket } from "@/lib/types"
 import {
   BarChart,

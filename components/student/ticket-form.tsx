@@ -20,7 +20,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { createTicket, updateTicket } from "@/lib/ticket-data"
+import { createTicket, updateTicket } from "@/lib/api/tickets"
 import {
   CheckCircle, ChevronLeft, ChevronRight, HelpCircle, Monitor, Wifi,
   Battery, MousePointer, X, Check, ChevronsUpDown, ShieldCheck, Lock,
@@ -63,12 +63,17 @@ const ticketSchema = z.object({
 type TicketValues = z.infer<typeof ticketSchema>
 
 const defaultValues: Partial<TicketValues> = {
+  studentName: "",
   year: "senior",
+  classYear: "",
+  instructorName: "",
   deviceType: "HP Zbook G3",
-  priority: "low",
-  issueCategory: "software",
   deviceMacAddress: "",
   hostName: "",
+  priority: "low",
+  issueCategory: "software",
+  issueDescription: "",
+  customIssueTitle: "",
   tags: [],
 }
 

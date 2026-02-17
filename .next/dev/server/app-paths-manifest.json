@@ -1,5 +1,4 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
   "/admin/approval/page": "app/admin/approval/page.js",
   "/admin/history/page": "app/admin/history/page.js",
   "/admin/overview/page": "app/admin/overview/page.js",

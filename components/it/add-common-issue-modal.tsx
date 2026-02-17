@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog"
 import { Plus, X, CheckCircle, ShieldAlert, Terminal, Wrench, Zap, Monitor, Cpu } from "lucide-react"
 import type { CommonIssue } from "@/components/student/common-issues"
-import { addCommonIssue } from "@/lib/common-issues-data"
+import { addCommonIssue } from "@/lib/api/common-issues"
 import { cn } from "@/lib/utils"
 
 interface AddCommonIssueModalProps {

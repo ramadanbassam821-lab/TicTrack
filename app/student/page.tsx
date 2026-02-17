@@ -14,7 +14,7 @@ import StudentSidebar from "@/components/student/student-sidebar"
 import StudentOverview from "@/components/student/student-overview"
 import StudentFilterPanel from "@/components/student/student-filter-panel"
 import { useEffect } from "react"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
 import { ModeToggle } from "@/components/mode-toggle"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 

@@ -304,7 +304,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/lib/notification.ts [app-ssr] (ecmascript)");
 ;
-const API_BASE_URL = "http://localhost:5287/api";
+const API_BASE_URL = "http://localhost:5286/api";
 async function getTickets() {
     try {
         const response = await fetch(`${API_BASE_URL}/tickets`);
@@ -3522,12 +3522,17 @@ const ticketSchema = __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2
     ]
 });
 const defaultValues = {
+    studentName: "",
     year: "senior",
+    classYear: "",
+    instructorName: "",
     deviceType: "HP Zbook G3",
-    priority: "low",
-    issueCategory: "software",
     deviceMacAddress: "",
     hostName: "",
+    priority: "low",
+    issueCategory: "software",
+    issueDescription: "",
+    customIssueTitle: "",
     tags: []
 };
 const QUICK_PICKS = [
@@ -3536,7 +3541,7 @@ const QUICK_PICKS = [
             className: "w-5 h-5"
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-            lineNumber: 83,
+            lineNumber: 88,
             columnNumber: 11
         }, ("TURBOPACK compile-time value", void 0)),
         label: "No Wi-Fi",
@@ -3552,7 +3557,7 @@ const QUICK_PICKS = [
             className: "w-5 h-5"
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-            lineNumber: 90,
+            lineNumber: 95,
             columnNumber: 11
         }, ("TURBOPACK compile-time value", void 0)),
         label: "Broken Screen",
@@ -3568,7 +3573,7 @@ const QUICK_PICKS = [
             className: "w-5 h-5"
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-            lineNumber: 97,
+            lineNumber: 102,
             columnNumber: 11
         }, ("TURBOPACK compile-time value", void 0)),
         label: "Battery Issue",
@@ -3584,7 +3589,7 @@ const QUICK_PICKS = [
             className: "w-5 h-5"
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-            lineNumber: 104,
+            lineNumber: 109,
             columnNumber: 11
         }, ("TURBOPACK compile-time value", void 0)),
         label: "Trackpad/Mouse",
@@ -3902,7 +3907,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                 className: "w-5 h-5"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 405,
+                lineNumber: 410,
                 columnNumber: 43
             }, this)
         },
@@ -3913,7 +3918,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                 className: "w-5 h-5"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 406,
+                lineNumber: 411,
                 columnNumber: 43
             }, this)
         },
@@ -3924,7 +3929,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                 className: "w-5 h-5"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 407,
+                lineNumber: 412,
                 columnNumber: 48
             }, this)
         }
@@ -3943,12 +3948,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                 className: "w-12 h-12 text-green-600 dark:text-green-400"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 416,
+                                lineNumber: 421,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 415,
+                            lineNumber: 420,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3959,7 +3964,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: editingTicketId ? "UPDATE COMPLETE!" : "MISSION SUCCESS!"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 419,
+                                    lineNumber: 424,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3967,24 +3972,24 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: editingTicketId ? "Your ticket has been updated successfully." : "Your ticket has been dispatched to IT COMMAND."
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 420,
+                                    lineNumber: 425,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 418,
+                            lineNumber: 423,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                    lineNumber: 414,
+                    lineNumber: 419,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 413,
+                lineNumber: 418,
                 columnNumber: 9
             }, this),
             showPermissionModal && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4001,12 +4006,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         className: "w-8 h-8 text-primary animate-pulse"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 431,
+                                        lineNumber: 436,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 430,
+                                    lineNumber: 435,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
@@ -4014,7 +4019,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "Access Required"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 433,
+                                    lineNumber: 438,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -4022,13 +4027,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "Device Hardware Identification"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 434,
+                                    lineNumber: 439,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 429,
+                            lineNumber: 434,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -4045,12 +4050,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                     className: "w-3.5 h-3.5 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                    lineNumber: 440,
+                                                    lineNumber: 445,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 439,
+                                                lineNumber: 444,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4060,7 +4065,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "What we fetch"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 443,
+                                                        lineNumber: 448,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4068,19 +4073,19 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Physical MAC Address"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 444,
+                                                        lineNumber: 449,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 442,
+                                                lineNumber: 447,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 438,
+                                        lineNumber: 443,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4092,12 +4097,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                     className: "w-3.5 h-3.5 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                    lineNumber: 449,
+                                                    lineNumber: 454,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 448,
+                                                lineNumber: 453,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4107,7 +4112,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Why we need it"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 452,
+                                                        lineNumber: 457,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4115,30 +4120,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "To uniquely identify your laptop and provide specific technical support."
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 453,
+                                                        lineNumber: 458,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 451,
+                                                lineNumber: 456,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 447,
+                                        lineNumber: 452,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 437,
+                                lineNumber: 442,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 436,
+                            lineNumber: 441,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardFooter"], {
@@ -4150,7 +4155,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "Allow & Get MAC"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 459,
+                                    lineNumber: 464,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4160,24 +4165,24 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "Enter Manually Instead"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 460,
+                                    lineNumber: 465,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 458,
+                            lineNumber: 463,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                    lineNumber: 428,
+                    lineNumber: 433,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 427,
+                lineNumber: 432,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -4193,7 +4198,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         className: "w-5 h-5 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 471,
+                                        lineNumber: 476,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -4201,13 +4206,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         children: "Progress"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 472,
+                                        lineNumber: 477,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 470,
+                                lineNumber: 475,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4224,12 +4229,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-5 h-5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 486,
+                                                            lineNumber: 491,
                                                             columnNumber: 50
                                                         }, this) : step.icon
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 482,
+                                                        lineNumber: 487,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4242,7 +4247,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 489,
+                                                                lineNumber: 494,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4250,43 +4255,43 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 children: step.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 490,
+                                                                lineNumber: 495,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 488,
+                                                        lineNumber: 493,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 478,
+                                                lineNumber: 483,
                                                 columnNumber: 17
                                             }, this),
                                             step.number < 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "absolute left-8 top-12 w-0.5 h-4 bg-border/50"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 494,
+                                                lineNumber: 499,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, step.number, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 477,
+                                        lineNumber: 482,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 475,
+                                lineNumber: 480,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                        lineNumber: 469,
+                        lineNumber: 474,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4296,7 +4301,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                 className: "absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 503,
+                                lineNumber: 508,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4306,7 +4311,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         className: "w-5 h-5 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 505,
+                                        lineNumber: 510,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -4314,13 +4319,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         children: "Live Summary"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 506,
+                                        lineNumber: 511,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 504,
+                                lineNumber: 509,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4331,7 +4336,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         children: "STUDENT"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 510,
+                                        lineNumber: 515,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4339,7 +4344,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                         children: watchedValues.studentName || "---"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 511,
+                                        lineNumber: 516,
                                         columnNumber: 13
                                     }, this),
                                     currentStep > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -4349,7 +4354,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                 children: "HARDWARE"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 515,
+                                                lineNumber: 520,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4357,7 +4362,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                 children: watchedValues.deviceType
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 516,
+                                                lineNumber: 521,
                                                 columnNumber: 17
                                             }, this)
                                         ]
@@ -4369,7 +4374,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                 children: "ISSUE"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 522,
+                                                lineNumber: 527,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4377,7 +4382,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                 children: watchedValues.issueCategory
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 523,
+                                                lineNumber: 528,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4387,12 +4392,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: tag
                                                     }, tag, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 526,
+                                                        lineNumber: 531,
                                                         columnNumber: 21
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 524,
+                                                lineNumber: 529,
                                                 columnNumber: 17
                                             }, this)
                                         ]
@@ -4400,19 +4405,19 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 509,
+                                lineNumber: 514,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                        lineNumber: 502,
+                        lineNumber: 507,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 467,
+                lineNumber: 472,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -4436,7 +4441,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Mission Progress"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 544,
+                                                        lineNumber: 549,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4449,25 +4454,25 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-1.5 w-8 rounded-full transition-all duration-500", currentStep >= s ? "bg-primary shadow-[0_0_10px_rgba(239,68,68,0.3)]" : "bg-muted")
                                                             }, s, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 547,
+                                                                lineNumber: 552,
                                                                 columnNumber: 23
                                                             }, this))
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 545,
+                                                        lineNumber: 550,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 543,
+                                                lineNumber: 548,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "sm:h-8 sm:w-[1px] bg-border/50 hidden sm:block"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 557,
+                                                lineNumber: 562,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4480,7 +4485,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 559,
+                                                        lineNumber: 564,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4488,19 +4493,19 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: steps[currentStep - 1].title
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 560,
+                                                        lineNumber: 565,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 558,
+                                                lineNumber: 563,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 542,
+                                        lineNumber: 547,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4517,14 +4522,14 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         className: "w-4 h-4 group-hover:-translate-x-1 transition-transform"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 574,
+                                                        lineNumber: 579,
                                                         columnNumber: 19
                                                     }, this),
                                                     "PREVIOUS"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 567,
+                                                lineNumber: 572,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4539,7 +4544,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 590,
+                                                            lineNumber: 595,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
@@ -4550,26 +4555,26 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-5 h-5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 595,
+                                                            lineNumber: 600,
                                                             columnNumber: 36
                                                         }, this)
                                                     ]
                                                 }, void 0, true)
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 578,
+                                                lineNumber: 583,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 566,
+                                        lineNumber: 571,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 541,
+                                lineNumber: 546,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4586,7 +4591,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Who are you?"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 610,
+                                                        lineNumber: 615,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4594,13 +4599,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Verify your identity to proceed with support."
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 611,
+                                                        lineNumber: 616,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 609,
+                                                lineNumber: 614,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4612,12 +4617,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-6 h-6"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 616,
+                                                            lineNumber: 621,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 615,
+                                                        lineNumber: 620,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -4631,7 +4636,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: "Full Name"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 623,
+                                                                        lineNumber: 628,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormControl"], {
@@ -4641,30 +4646,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                             ...field
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 625,
+                                                                            lineNumber: 630,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 624,
+                                                                        lineNumber: 629,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {
                                                                         className: "font-bold"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 627,
+                                                                        lineNumber: 632,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 622,
+                                                                lineNumber: 627,
                                                                 columnNumber: 25
                                                             }, void 0)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 618,
+                                                        lineNumber: 623,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -4678,7 +4683,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: "Session Instructor"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 637,
+                                                                        lineNumber: 642,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Popover"], {
@@ -4697,23 +4702,23 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 className: "ml-2 h-6 w-6 shrink-0 opacity-50 group-hover:text-primary transition-colors"
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 646,
+                                                                                                lineNumber: 651,
                                                                                                 columnNumber: 35
                                                                                             }, void 0)
                                                                                         ]
                                                                                     }, void 0, true, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 641,
+                                                                                        lineNumber: 646,
                                                                                         columnNumber: 33
                                                                                     }, void 0)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 640,
+                                                                                    lineNumber: 645,
                                                                                     columnNumber: 31
                                                                                 }, void 0)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 639,
+                                                                                lineNumber: 644,
                                                                                 columnNumber: 29
                                                                             }, void 0),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$popover$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PopoverContent"], {
@@ -4727,7 +4732,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                             className: "h-12 font-bold"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 652,
+                                                                                            lineNumber: 657,
                                                                                             columnNumber: 33
                                                                                         }, void 0),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$command$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CommandList"], {
@@ -4738,7 +4743,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "Technician not found"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 654,
+                                                                                                    lineNumber: 659,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 INSTRUCTORS.map((group)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$command$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CommandGroup"], {
@@ -4758,60 +4763,60 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                                         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mr-3 h-5 w-5 text-primary", name === field.value ? "opacity-100" : "opacity-0")
                                                                                                                     }, void 0, false, {
                                                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                                        lineNumber: 667,
+                                                                                                                        lineNumber: 672,
                                                                                                                         columnNumber: 43
                                                                                                                     }, void 0),
                                                                                                                     name
                                                                                                                 ]
                                                                                                             }, name, true, {
                                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                                lineNumber: 658,
+                                                                                                                lineNumber: 663,
                                                                                                                 columnNumber: 41
                                                                                                             }, void 0))
                                                                                                     }, group.label, false, {
                                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                        lineNumber: 656,
+                                                                                                        lineNumber: 661,
                                                                                                         columnNumber: 37
                                                                                                     }, void 0))
                                                                                             ]
                                                                                         }, void 0, true, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 653,
+                                                                                            lineNumber: 658,
                                                                                             columnNumber: 33
                                                                                         }, void 0)
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 651,
+                                                                                    lineNumber: 656,
                                                                                     columnNumber: 31
                                                                                 }, void 0)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 650,
+                                                                                lineNumber: 655,
                                                                                 columnNumber: 29
                                                                             }, void 0)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 638,
+                                                                        lineNumber: 643,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {
                                                                         className: "font-bold"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 677,
+                                                                        lineNumber: 682,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 636,
+                                                                lineNumber: 641,
                                                                 columnNumber: 25
                                                             }, void 0)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 632,
+                                                        lineNumber: 637,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4828,7 +4833,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 children: "Grade Year"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 689,
+                                                                                lineNumber: 694,
                                                                                 columnNumber: 29
                                                                             }, void 0),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -4843,17 +4848,17 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                             className: "h-14 font-black border-2 rounded-xl bg-card",
                                                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 693,
+                                                                                                lineNumber: 698,
                                                                                                 columnNumber: 35
                                                                                             }, void 0)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 692,
+                                                                                            lineNumber: 697,
                                                                                             columnNumber: 33
                                                                                         }, void 0)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 691,
+                                                                                        lineNumber: 696,
                                                                                         columnNumber: 31
                                                                                     }, void 0),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -4865,7 +4870,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 children: "SENIOR"
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 697,
+                                                                                                lineNumber: 702,
                                                                                                 columnNumber: 33
                                                                                             }, void 0),
                                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -4874,7 +4879,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 children: "WHEELER"
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 698,
+                                                                                                lineNumber: 703,
                                                                                                 columnNumber: 33
                                                                                             }, void 0),
                                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -4883,30 +4888,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 children: "JUNIOR"
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 699,
+                                                                                                lineNumber: 704,
                                                                                                 columnNumber: 33
                                                                                             }, void 0)
                                                                                         ]
                                                                                     }, void 0, true, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 696,
+                                                                                        lineNumber: 701,
                                                                                         columnNumber: 31
                                                                                     }, void 0)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 690,
+                                                                                lineNumber: 695,
                                                                                 columnNumber: 29
                                                                             }, void 0)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 688,
+                                                                        lineNumber: 693,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 684,
+                                                                lineNumber: 689,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -4920,7 +4925,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 children: "Specific Class"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 711,
+                                                                                lineNumber: 716,
                                                                                 columnNumber: 29
                                                                             }, void 0),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -4934,17 +4939,17 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 placeholder: "Select..."
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 715,
+                                                                                                lineNumber: 720,
                                                                                                 columnNumber: 35
                                                                                             }, void 0)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 714,
+                                                                                            lineNumber: 719,
                                                                                             columnNumber: 33
                                                                                         }, void 0)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 713,
+                                                                                        lineNumber: 718,
                                                                                         columnNumber: 31
                                                                                     }, void 0),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -4955,47 +4960,47 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 children: opt.label
                                                                                             }, opt.value, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 720,
+                                                                                                lineNumber: 725,
                                                                                                 columnNumber: 35
                                                                                             }, void 0))
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 718,
+                                                                                        lineNumber: 723,
                                                                                         columnNumber: 31
                                                                                     }, void 0)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 712,
+                                                                                lineNumber: 717,
                                                                                 columnNumber: 29
                                                                             }, void 0)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 710,
+                                                                        lineNumber: 715,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 706,
+                                                                lineNumber: 711,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 682,
+                                                        lineNumber: 687,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 614,
+                                                lineNumber: 619,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 608,
+                                        lineNumber: 613,
                                         columnNumber: 17
                                     }, this),
                                     currentStep === 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5009,7 +5014,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Your Machine"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 736,
+                                                        lineNumber: 741,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5017,13 +5022,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "We need to identify the exact hardware you're using."
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 737,
+                                                        lineNumber: 742,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 735,
+                                                lineNumber: 740,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5035,12 +5040,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-6 h-6"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 742,
+                                                            lineNumber: 747,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 741,
+                                                        lineNumber: 746,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -5054,7 +5059,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: "Select Device Model"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 750,
+                                                                        lineNumber: 755,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5073,12 +5078,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                             className: "w-10 h-10"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 767,
+                                                                                            lineNumber: 772,
                                                                                             columnNumber: 35
                                                                                         }, void 0)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 763,
+                                                                                        lineNumber: 768,
                                                                                         columnNumber: 33
                                                                                     }, void 0),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5086,29 +5091,29 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                         children: device
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 769,
+                                                                                        lineNumber: 774,
                                                                                         columnNumber: 33
                                                                                     }, void 0)
                                                                                 ]
                                                                             }, device, true, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 753,
+                                                                                lineNumber: 758,
                                                                                 columnNumber: 31
                                                                             }, void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 751,
+                                                                        lineNumber: 756,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 749,
+                                                                lineNumber: 754,
                                                                 columnNumber: 25
                                                             }, void 0)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 745,
+                                                        lineNumber: 750,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5127,7 +5132,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                     children: "Hardware ID (MAC Address)"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 784,
+                                                                                    lineNumber: 789,
                                                                                     columnNumber: 31
                                                                                 }, void 0),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5139,20 +5144,20 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                             className: "w-4 h-4"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 790,
+                                                                                            lineNumber: 795,
                                                                                             columnNumber: 33
                                                                                         }, void 0),
                                                                                         "MANUAL INSTRUCTIONS"
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 785,
+                                                                                    lineNumber: 790,
                                                                                     columnNumber: 31
                                                                                 }, void 0)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 783,
+                                                                            lineNumber: 788,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormControl"], {
@@ -5167,7 +5172,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                         className: "h-20 text-4xl font-black font-mono tracking-[0.2em] uppercase border-4 text-center rounded-2xl bg-muted/20 focus-visible:ring-primary/20 transition-all flex-1"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 796,
+                                                                                        lineNumber: 801,
                                                                                         columnNumber: 33
                                                                                     }, void 0),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -5179,23 +5184,23 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                             className: "w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 809,
+                                                                                            lineNumber: 814,
                                                                                             columnNumber: 53
                                                                                         }, void 0) : "AUTO FETCH"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 803,
+                                                                                        lineNumber: 808,
                                                                                         columnNumber: 33
                                                                                     }, void 0)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 795,
+                                                                                lineNumber: 800,
                                                                                 columnNumber: 31
                                                                             }, void 0)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 794,
+                                                                            lineNumber: 799,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormDescription"], {
@@ -5205,37 +5210,37 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                     className: "w-4 h-4 text-green-500"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 814,
+                                                                                    lineNumber: 819,
                                                                                     columnNumber: 31
                                                                                 }, void 0),
                                                                                 " Standard IT protocol for hardware audit and precise remote support."
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 813,
+                                                                            lineNumber: 818,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {
                                                                             className: "font-bold"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 816,
+                                                                            lineNumber: 821,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                    lineNumber: 782,
+                                                                    lineNumber: 787,
                                                                     columnNumber: 27
                                                                 }, void 0)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 778,
+                                                            lineNumber: 783,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 777,
+                                                        lineNumber: 782,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5251,7 +5256,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                             children: "Host Name"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 828,
+                                                                            lineNumber: 833,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormControl"], {
@@ -5262,12 +5267,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 className: "h-16 text-2xl font-black rounded-2xl bg-muted/40 border-2"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 830,
+                                                                                lineNumber: 835,
                                                                                 columnNumber: 31
                                                                             }, void 0)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 829,
+                                                                            lineNumber: 834,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormDescription"], {
@@ -5275,40 +5280,40 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                             children: "Automatically detected computer name."
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 837,
+                                                                            lineNumber: 842,
                                                                             columnNumber: 29
                                                                         }, void 0),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {}, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 840,
+                                                                            lineNumber: 845,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                    lineNumber: 827,
+                                                                    lineNumber: 832,
                                                                     columnNumber: 27
                                                                 }, void 0)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 823,
+                                                            lineNumber: 828,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 822,
+                                                        lineNumber: 827,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 740,
+                                                lineNumber: 745,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 734,
+                                        lineNumber: 739,
                                         columnNumber: 17
                                     }, this),
                                     currentStep === 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5322,7 +5327,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Issue Report"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 853,
+                                                        lineNumber: 858,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5330,13 +5335,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                         children: "Describe the exact nature of the digital malfunction."
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 854,
+                                                        lineNumber: 859,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 852,
+                                                lineNumber: 857,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5348,12 +5353,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-6 h-6"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 860,
+                                                            lineNumber: 865,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 859,
+                                                        lineNumber: 864,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5364,7 +5369,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 children: "Quick Assist Hub"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 864,
+                                                                lineNumber: 869,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5372,13 +5377,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 children: "Select a preset to auto-fill common issues."
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 865,
+                                                                lineNumber: 870,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 863,
+                                                        lineNumber: 868,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5393,7 +5398,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: pick.icon
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 876,
+                                                                        lineNumber: 881,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5403,7 +5408,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 children: pick.label
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 880,
+                                                                                lineNumber: 885,
                                                                                 columnNumber: 29
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5411,30 +5416,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 children: pick.description
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 881,
+                                                                                lineNumber: 886,
                                                                                 columnNumber: 29
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 879,
+                                                                        lineNumber: 884,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, pick.label, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 870,
+                                                                lineNumber: 875,
                                                                 columnNumber: 25
                                                             }, this))
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 868,
+                                                        lineNumber: 873,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 858,
+                                                lineNumber: 863,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5456,7 +5461,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                     children: "Target Domain"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 898,
+                                                                                    lineNumber: 903,
                                                                                     columnNumber: 31
                                                                                 }, void 0),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -5468,17 +5473,17 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 className: "h-14 text-lg font-black border-2 rounded-xl bg-muted/20",
                                                                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 902,
+                                                                                                    lineNumber: 907,
                                                                                                     columnNumber: 37
                                                                                                 }, void 0)
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 901,
+                                                                                                lineNumber: 906,
                                                                                                 columnNumber: 35
                                                                                             }, void 0)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 900,
+                                                                                            lineNumber: 905,
                                                                                             columnNumber: 33
                                                                                         }, void 0),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5490,7 +5495,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "SOFTWARE / OPERATING SYSTEM"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 906,
+                                                                                                    lineNumber: 911,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5499,7 +5504,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "HARDWARE / PERIPHERAL"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 907,
+                                                                                                    lineNumber: 912,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5508,7 +5513,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "NETWORK / ARCHITECTURE"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 908,
+                                                                                                    lineNumber: 913,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5517,30 +5522,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "OTHER / MISC"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 909,
+                                                                                                    lineNumber: 914,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0)
                                                                                             ]
                                                                                         }, void 0, true, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 905,
+                                                                                            lineNumber: 910,
                                                                                             columnNumber: 33
                                                                                         }, void 0)
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 899,
+                                                                                    lineNumber: 904,
                                                                                     columnNumber: 31
                                                                                 }, void 0)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 897,
+                                                                            lineNumber: 902,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                    lineNumber: 893,
+                                                                    lineNumber: 898,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 watch("issueCategory") === "other" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -5554,7 +5559,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                     children: "Short Problem Title (Max 4 Words)"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 922,
+                                                                                    lineNumber: 927,
                                                                                     columnNumber: 33
                                                                                 }, void 0),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormControl"], {
@@ -5564,30 +5569,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                         ...field
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 924,
+                                                                                        lineNumber: 929,
                                                                                         columnNumber: 35
                                                                                     }, void 0)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 923,
+                                                                                    lineNumber: 928,
                                                                                     columnNumber: 33
                                                                                 }, void 0),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {
                                                                                     className: "font-bold"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 930,
+                                                                                    lineNumber: 935,
                                                                                     columnNumber: 33
                                                                                 }, void 0)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 921,
+                                                                            lineNumber: 926,
                                                                             columnNumber: 31
                                                                         }, void 0)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                    lineNumber: 917,
+                                                                    lineNumber: 922,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -5601,7 +5606,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                     children: "Impact Severity"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 941,
+                                                                                    lineNumber: 946,
                                                                                     columnNumber: 31
                                                                                 }, void 0),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -5613,17 +5618,17 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                 className: "h-14 text-lg font-black border-2 rounded-xl bg-muted/20",
                                                                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 945,
+                                                                                                    lineNumber: 950,
                                                                                                     columnNumber: 37
                                                                                                 }, void 0)
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                lineNumber: 944,
+                                                                                                lineNumber: 949,
                                                                                                 columnNumber: 35
                                                                                             }, void 0)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 943,
+                                                                                            lineNumber: 948,
                                                                                             columnNumber: 33
                                                                                         }, void 0),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -5635,7 +5640,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "LOW (NORMAL OPERATIONS)"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 949,
+                                                                                                    lineNumber: 954,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5644,7 +5649,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "MEDIUM (IMPEDED)"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 950,
+                                                                                                    lineNumber: 955,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5653,7 +5658,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "HIGH (NON-OPERATIONAL)"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 951,
+                                                                                                    lineNumber: 956,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0),
                                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -5662,41 +5667,41 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                                     children: "CRITICAL (SYSTEM OUTAGE)"
                                                                                                 }, void 0, false, {
                                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                                    lineNumber: 952,
+                                                                                                    lineNumber: 957,
                                                                                                     columnNumber: 35
                                                                                                 }, void 0)
                                                                                             ]
                                                                                         }, void 0, true, {
                                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                            lineNumber: 948,
+                                                                                            lineNumber: 953,
                                                                                             columnNumber: 33
                                                                                         }, void 0)
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 942,
+                                                                                    lineNumber: 947,
                                                                                     columnNumber: 31
                                                                                 }, void 0)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 940,
+                                                                            lineNumber: 945,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                    lineNumber: 936,
+                                                                    lineNumber: 941,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 892,
+                                                            lineNumber: 897,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 891,
+                                                        lineNumber: 896,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5710,7 +5715,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: "Global Issue Tags"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 964,
+                                                                        lineNumber: 969,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5721,13 +5726,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 965,
+                                                                        lineNumber: 970,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 963,
+                                                                lineNumber: 968,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5740,7 +5745,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 className: "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 970,
+                                                                                lineNumber: 975,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -5756,13 +5761,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 }
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 971,
+                                                                                lineNumber: 976,
                                                                                 columnNumber: 27
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 969,
+                                                                        lineNumber: 974,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -5775,20 +5780,20 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                 className: "w-5 h-5"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                lineNumber: 985,
+                                                                                lineNumber: 990,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             " Save Global"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 979,
+                                                                        lineNumber: 984,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 968,
+                                                                lineNumber: 973,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5808,18 +5813,18 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                                         className: "w-2 h-2 stroke-[4]"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                        lineNumber: 1005,
+                                                                                        lineNumber: 1010,
                                                                                         columnNumber: 165
                                                                                     }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                                    lineNumber: 1005,
+                                                                                    lineNumber: 1010,
                                                                                     columnNumber: 46
                                                                                 }, this)
                                                                             ]
                                                                         }, tag, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 993,
+                                                                            lineNumber: 998,
                                                                             columnNumber: 29
                                                                         }, this);
                                                                     }),
@@ -5828,25 +5833,25 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: 'No records. Use "Save Global" to contribute!'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 1009,
+                                                                        lineNumber: 1014,
                                                                         columnNumber: 55
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 989,
+                                                                lineNumber: 994,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 962,
+                                                        lineNumber: 967,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 889,
+                                                lineNumber: 894,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5858,12 +5863,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                             className: "w-6 h-6"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                            lineNumber: 1017,
+                                                            lineNumber: 1022,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 1016,
+                                                        lineNumber: 1021,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormField"], {
@@ -5877,7 +5882,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                         children: "Technical Description"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 1024,
+                                                                        lineNumber: 1029,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormControl"], {
@@ -5887,30 +5892,30 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                             ...field
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                            lineNumber: 1026,
+                                                                            lineNumber: 1031,
                                                                             columnNumber: 29
                                                                         }, void 0)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 1025,
+                                                                        lineNumber: 1030,
                                                                         columnNumber: 27
                                                                     }, void 0),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FormMessage"], {
                                                                         className: "font-bold"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                        lineNumber: 1032,
+                                                                        lineNumber: 1037,
                                                                         columnNumber: 27
                                                                     }, void 0)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 1023,
+                                                                lineNumber: 1028,
                                                                 columnNumber: 25
                                                             }, void 0)
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 1019,
+                                                        lineNumber: 1024,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5920,7 +5925,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 className: "w-6 h-6 text-yellow-600 dark:text-yellow-400 shrink-0 mt-1"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 1038,
+                                                                lineNumber: 1043,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5928,47 +5933,47 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                                 children: "By submitting this ticket, you certify that the described problem is inhibiting your academic work and that you will be available for device inspection if called."
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                                lineNumber: 1039,
+                                                                lineNumber: 1044,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                        lineNumber: 1037,
+                                                        lineNumber: 1042,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                lineNumber: 1015,
+                                                lineNumber: 1020,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                        lineNumber: 851,
+                                        lineNumber: 856,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 602,
+                                lineNumber: 607,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                        lineNumber: 539,
+                        lineNumber: 544,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                    lineNumber: 538,
+                    lineNumber: 543,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 537,
+                lineNumber: 542,
                 columnNumber: 7
             }, this),
             showMacHelper && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5983,12 +5988,12 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                 className: "w-8 h-8"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 1060,
+                                lineNumber: 1065,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 1056,
+                            lineNumber: 1061,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardHeader"], {
@@ -5999,7 +6004,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "Technician Guide"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 1063,
+                                    lineNumber: 1068,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -6007,13 +6012,13 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                     children: "How to extract your hardware fingerprint"
                                 }, void 0, false, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 1064,
+                                    lineNumber: 1069,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 1062,
+                            lineNumber: 1067,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -6027,7 +6032,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                             children: "1"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1068,
+                                            lineNumber: 1073,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6039,20 +6044,20 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                     children: "CMD"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                    lineNumber: 1069,
+                                                    lineNumber: 1074,
                                                     columnNumber: 75
                                                 }, this),
                                                 " in the start menu."
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1069,
+                                            lineNumber: 1074,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 1067,
+                                    lineNumber: 1072,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6063,7 +6068,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                             children: "2"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1072,
+                                            lineNumber: 1077,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6075,19 +6080,19 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                     children: "getmac /v"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                    lineNumber: 1073,
+                                                    lineNumber: 1078,
                                                     columnNumber: 106
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1073,
+                                            lineNumber: 1078,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 1071,
+                                    lineNumber: 1076,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6098,7 +6103,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                             children: "3"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1076,
+                                            lineNumber: 1081,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6109,26 +6114,26 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                                     children: "Physical Address"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                                    lineNumber: 1077,
+                                                    lineNumber: 1082,
                                                     columnNumber: 73
                                                 }, this),
                                                 " of your Wi-Fi device."
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                            lineNumber: 1077,
+                                            lineNumber: 1082,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                    lineNumber: 1075,
+                                    lineNumber: 1080,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 1066,
+                            lineNumber: 1071,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardFooter"], {
@@ -6140,29 +6145,29 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
                                 children: "Acknowledged"
                             }, void 0, false, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                                lineNumber: 1081,
+                                lineNumber: 1086,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                            lineNumber: 1080,
+                            lineNumber: 1085,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                    lineNumber: 1055,
+                    lineNumber: 1060,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-                lineNumber: 1054,
+                lineNumber: 1059,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/components/student/ticket-form.tsx",
-        lineNumber: 411,
+        lineNumber: 416,
         columnNumber: 5
     }, this);
 }

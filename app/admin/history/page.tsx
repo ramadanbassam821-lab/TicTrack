@@ -10,9 +10,9 @@ import {
     User,
     Monitor,
     Truck,
-    DollarSign
+    Banknote
 } from "lucide-react"
-import { getTickets } from "@/lib/ticket-data"
+import { getTickets } from "@/lib/api/tickets"
 import type { Ticket } from "@/lib/types"
 import AdminFilterPanel from "@/components/admin/admin-filter-panel"
 
@@ -141,11 +141,11 @@ export default function ApprovalHistoryPage() {
                                             <div className="space-y-4">
                                                 <div className="bg-green-950/20 p-6 rounded-2xl border border-green-900/30 flex items-center gap-4">
                                                     <div className="p-3 bg-green-900/40 rounded-xl text-green-500">
-                                                        <DollarSign className="w-6 h-6" />
+                                                        <Banknote className="w-6 h-6" />
                                                     </div>
                                                     <div>
                                                         <p className="text-[10px] font-black text-green-600 uppercase tracking-widest">Authorized Cost</p>
-                                                        <p className="text-3xl font-black text-white">${ticket.repairCost?.toFixed(2) || '0.00'}</p>
+                                                        <p className="text-3xl font-black text-white">{ticket.repairCost?.toFixed(2) || '0.00'} EGP</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-2 text-zinc-500 text-xs font-bold px-2">

@@ -22,9 +22,9 @@ import {
     Monitor,
     AlertTriangle,
     Truck,
-    DollarSign
+    Banknote
 } from "lucide-react"
-import { getTickets, updateTicket } from "@/lib/ticket-data"
+import { getTickets, updateTicket } from "@/lib/api/tickets"
 import type { Ticket } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import AdminFilterPanel from "@/components/admin/admin-filter-panel"
@@ -249,7 +249,7 @@ export default function AwaitingApprovalPage() {
                 <DialogContent className="sm:max-w-md bg-zinc-900 border-2 border-zinc-800 text-white p-0 overflow-hidden">
                     <DialogHeader className="p-6 bg-green-950/20 border-b border-green-900/20">
                         <DialogTitle className="flex items-center gap-3 text-green-500 text-xl font-black uppercase tracking-tight">
-                            <DollarSign className="w-6 h-6" />
+                            <Banknote className="w-6 h-6" />
                             Authorize Cost
                         </DialogTitle>
                         <DialogDescription className="text-green-200/60 font-medium">
@@ -258,15 +258,15 @@ export default function AwaitingApprovalPage() {
                     </DialogHeader>
                     <div className="p-8 space-y-6">
                         <div className="space-y-2">
-                            <label className="text-xs font-black text-zinc-500 uppercase tracking-wider">Estimated Cost (USD)</label>
+                            <label className="text-xs font-black text-zinc-500 uppercase tracking-wider">Estimated Cost (EGP)</label>
                             <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 font-black text-lg">$</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 font-black text-lg">EGP</span>
                                 <Input
                                     type="number"
                                     placeholder="0.00"
                                     value={repairCost}
                                     onChange={(e) => setRepairCost(e.target.value)}
-                                    className="h-16 pl-8 text-3xl font-black bg-black/50 border-zinc-800 text-white rounded-xl focus-visible:border-green-500/50 focus-visible:ring-green-500/20"
+                                    className="h-16 pl-20 text-3xl font-black bg-black/50 border-zinc-800 text-white rounded-xl focus-visible:border-green-500/50 focus-visible:ring-green-500/20"
                                     autoFocus
                                 />
                             </div>
