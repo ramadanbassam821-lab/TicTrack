@@ -168,7 +168,10 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">Technician</p>
                         </div>
                         <button
-                            onClick={() => window.location.href = "/"}
+                            onClick={() => {
+                                localStorage.removeItem("currentUser")
+                                window.location.href = "/"
+                            }}
                             className="text-zinc-500 hover:text-red-500 transition-colors"
                         >
                             <LogOut className="w-5 h-5" />

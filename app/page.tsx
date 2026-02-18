@@ -49,10 +49,13 @@ export default function LoginPage() {
 
     setTimeout(() => {
       if (email === "student@it.com" && password === "student123") {
+        localStorage.setItem("currentUser", email)
         window.location.href = `/student?email=${encodeURIComponent(email)}`
       } else if (email === "it@it.com" && password === "it123") {
+        localStorage.setItem("currentUser", email)
         window.location.href = `/it?user=admin`
       } else if (email === "reviewer@it.com" && password === "reviewer123") {
+        localStorage.setItem("currentUser", email)
         window.location.href = `/admin/approval`
       } else {
         setError("Invalid email or password")

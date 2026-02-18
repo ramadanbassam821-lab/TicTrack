@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 }
 
 import Fireworks from "@/components/ui/fireworks"
-import { ThemeProvider } from "@/components/theme-provider"
+import { UserThemeProvider } from "@/components/theme-provider"
 
 export default function RootLayout({
   children,
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans antialiased`}>
-        <ThemeProvider
+        <UserThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
@@ -38,7 +38,7 @@ export default function RootLayout({
           {children}
           <Analytics />
           <Fireworks />
-        </ThemeProvider>
+        </UserThemeProvider>
       </body>
     </html>
   )

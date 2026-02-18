@@ -102,6 +102,7 @@ export default function StudentPortal() {
   }
 
   const handleLogout = () => {
+    localStorage.removeItem("currentUser")
     window.location.href = "/"
   }
 

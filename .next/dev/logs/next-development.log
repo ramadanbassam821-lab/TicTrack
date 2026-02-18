@@ -1,1703 +1,363 @@
-[00:00:03.427] Server  LOG      ✓ Ready in 2.3s
-[00:00:46.263] Server  LOG      ○ Compiling / ...
-[00:00:49.636] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:50.786] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:50.786] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:50.786] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771328574589}
-[00:12:40.950] Server  LOG      ○ Compiling /student ...
-[00:12:42.970] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:12:43.840] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:12:43.841] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:12:43.841] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329287636}
-[00:12:46.033] Browser ERROR   Error fetching tickets: {}
-[00:12:51.018] Browser ERROR   Error fetching tickets: {}
-[00:12:56.051] Browser ERROR   Error fetching tickets: {}
-[00:12:59.658] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329303384}
-[00:13:01.018] Browser ERROR   Error fetching tickets: {}
-[00:13:02.116] Browser ERROR   A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
-[00:13:19.202] Browser ERROR   unhandledRejection: TypeError: Failed to fetch
-[00:13:56.121] Server  LOG      ✓ Compiled in 336ms
-[00:14:33.816] Server  LOG      ✓ Compiled in 241ms
-[00:15:05.232] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329428930}
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:05.275] Server  LOG      ✓ Ready in 3.4s
+[00:00:11.897] Server  LOG      ○ Compiling / ...
+[00:00:18.279] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:19.407] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:19.407] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:19.407] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771401377020} /_vercel/insights/view
+[00:00:29.844] Server  LOG      ○ Compiling /student ...
+[00:00:37.407] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:38.343] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:38.344] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:00:38.344] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771401395952} /_vercel/insights/view
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:15:05.733] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:39.598] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:16:35.386] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329519131}
-[00:17:08.370] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:17:10.854] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:00.517] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.854] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.854] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.854] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.854] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.855] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.855] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.855] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.166] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:10.963] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:17:10.963] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:17:10.963] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329554763}
-[00:17:30.320] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:01:02.837] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:01:02.837] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:01:02.837] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771401420532} /_vercel/insights/view
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.326] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:03:22.453] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:17:32.441] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:17:32.441] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
-[00:17:32.441] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it?user=student color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it?user=student","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329576237}
-[00:18:11.558] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329615363}
-[00:18:14.650] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329618157}
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.580] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:14.650] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:18:07.581] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:20.135] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329623930}
-[00:18:25.295] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329628359}
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:24.272] Server  LOG      ✓ Compiled in 595ms
+[00:20:24.282] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./components/theme-provider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:20:24.985] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./components/theme-provider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:20:25.632] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:20:26.627] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:20:26.688] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:20:26.688] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:20:26.688] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402584604} /_vercel/insights/view
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:25.296] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:26.688] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:33.671] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329637458}
-[00:18:53.280] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329656314}
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:20:29.178] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:20:29.178] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402586153} /_vercel/insights/view
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.178] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:53.280] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:29.179] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:18:55.877] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329659605}
-[00:19:16.982] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329680755}
-[00:19:21.285] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329684021}
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402595168} /_vercel/insights/view
+[00:20:37.376] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402595173} /_vercel/insights/view
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:21.285] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:37.376] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329693620}
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402595069} /_vercel/insights/view
+[00:20:38.203] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402595081} /_vercel/insights/view
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:30.173] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:20:38.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:36.491] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student/new-ticket color: rgb(120, 120, 120) color: inherit {"dp":"/student/new-ticket","o":"http://localhost:3000/student/new-ticket","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329700234}
-[00:19:50.783] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/student color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329714303}
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:05.757] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:21:05.952] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:21:05.952] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:21:05.952] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402624139} /_vercel/insights/view
+[00:21:12.228] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:50.783] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.521] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:20:06.380] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771329730183}
-[00:23:49.728] Server  LOG      ✓ Compiled in 491ms
-[00:24:41.333] Server  LOG      ✓ Compiled in 274ms
-[00:24:47.685] Server  LOG      ✓ Compiled in 262ms
-[00:24:55.321] Server  LOG      ✓ Compiled in 412ms
-[00:25:23.947] Server  LOG      ✓ Compiled in 195ms
-[00:25:41.201] Server  LOG      ✓ Compiled in 329ms
-[00:25:58.189] Server  LOG      ✓ Compiled in 271ms
-[00:26:14.060] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.078] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.089] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.099] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.110] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.123] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.139] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.149] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.158] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.168] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.178] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.192] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.204] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.213] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.223] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.232] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.242] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.251] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.266] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.277] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.287] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.297] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.312] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.325] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.335] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.344] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.356] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.369] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.386] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.396] Server  ERROR    ⨯ ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:26:14.405] Server  LOG      ✓ Compiled in 276ms
-[00:26:15.287] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:15.287] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:15.287] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:15.287] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.289] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/student/page.tsx:17:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  15 | import StudentFilterPanel from "@/components/student/student-filter-panel"
-  16 | import { useEffect } from "react"
-> 17 | import { getTickets } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  18 | import { ModeToggle } from "@/components/mode-toggle"
-  19 | import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
-  20 |
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/student/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:34.290] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:36.408] Server  LOG      ✓ Compiled in 181ms
-[00:26:37.289] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:37.289] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:39.285] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:26:39.285] Browser ERROR   ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx:18:1
-Module not found: Can't resolve '@/lib/ticket-data'
-  16 |     X, AlertTriangle, Truck, Hash, RotateCcw
-  17 | } from "lucide-react"
-> 18 | import { getTicketById, updateTicket } from "@/lib/ticket-data"
-     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  19 | import type { Ticket, TicketStatus, Priority } from "@/lib/types"
-  20 | import { cn } from "@/lib/utils"
-  21 | import { useFireworksStore } from "@/lib/fireworks-store"
-
-Import map: aliased to relative './lib/ticket-data' inside of [project]/Downloads/ITSys/ITSystem
-
-Import traces:
-  Client Component Browser:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component Browser]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Client Component SSR]
-    ./Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [Server Component]
-
-https://nextjs.org/docs/messages/module-not-found
-[00:27:27.674] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330170762}
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:27.674] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:27:36.274] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:27:37.393] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:27:37.393] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/admin/approval","route":"/admin/approval"}
-[00:27:37.393] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/approval color: rgb(120, 120, 120) color: inherit {"dp":"/admin/approval","o":"http://localhost:3000/admin/approval","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330181198}
-[00:28:00.891] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/overview color: rgb(120, 120, 120) color: inherit {"dp":"/admin/overview","o":"http://localhost:3000/admin/overview","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330204690}
-[00:28:01.211] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:28:01.211] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:28:04.778] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/approval color: rgb(120, 120, 120) color: inherit {"dp":"/admin/approval","o":"http://localhost:3000/admin/approval","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330208549}
-[00:28:07.486] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/history color: rgb(120, 120, 120) color: inherit {"dp":"/admin/history","o":"http://localhost:3000/admin/history","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330211255}
-[00:28:08.922] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/approval color: rgb(120, 120, 120) color: inherit {"dp":"/admin/approval","o":"http://localhost:3000/admin/approval","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330212707}
-[00:28:18.060] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/history color: rgb(120, 120, 120) color: inherit {"dp":"/admin/history","o":"http://localhost:3000/admin/history","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330221831}
-[00:28:23.501] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it/update/TKT-009 color: rgb(120, 120, 120) color: inherit {"dp":"/it/update/[id]","o":"http://localhost:3000/it/update/TKT-009","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330227277}
-[00:28:38.442] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/admin/approval color: rgb(120, 120, 120) color: inherit {"dp":"/admin/approval","o":"http://localhost:3000/admin/approval","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330242215}
-[00:29:05.949] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771330269353}
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:29:05.950] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:21:13.631] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:21:13.631] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
+[00:21:13.632] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402631813} /_vercel/insights/view
+[00:21:34.930] Server  LOG      ✓ Compiled in 230ms
+[00:22:11.484] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.374] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:22:12.476] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:22:12.476] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:22:12.476] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1771402690665} /_vercel/insights/view
