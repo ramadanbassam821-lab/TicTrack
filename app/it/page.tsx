@@ -259,14 +259,14 @@ export default function ITDashboard() {
             </div>
             <div>
               <h2 className="text-2xl font-black tracking-tighter uppercase italic">
-                {activeTab === 'overview' ? 'Operational Overview' :
+                {activeTab === 'overview' ? 'Management Dashboard' :
                   activeTab === 'overdue' ? 'Overdue Feed' :
-                    activeTab === 'all' ? 'All Dispatch Feed' :
-                      `All Dispatch / ${activeTab.replace('-', ' ')}`}
+                    activeTab === 'all' ? 'All Tickets Feed' :
+                      `All Tickets / ${activeTab.replace('-', ' ')}`}
               </h2>
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-                Live System Pulse / {tickets.length} Registered Nodes
+                Live System Pulse / {tickets.length} Registered Tickets
               </p>
             </div>
           </div>
@@ -293,7 +293,7 @@ export default function ITDashboard() {
                 )}
               >
                 <Search className="w-4 h-4" />
-                Signals Feed
+                Tickets Feed
               </Button>
               <Button
                 variant="ghost"
@@ -375,7 +375,7 @@ export default function ITDashboard() {
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <ShieldAlert className="w-6 h-6 text-red-500" />
-                        <h3 className="text-xl font-black tracking-tight uppercase italic">{filteredTickets.length} Identified Signals</h3>
+                        <h3 className="text-xl font-black tracking-tight uppercase italic">{filteredTickets.length} Active Tickets</h3>
                       </div>
                     </div>
 

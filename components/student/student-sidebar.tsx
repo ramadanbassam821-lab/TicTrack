@@ -51,7 +51,7 @@ interface StudentSidebarProps {
 
 export default function StudentSidebar({ activeTab, onTabChange }: StudentSidebarProps) {
     const navItems = [
-        { id: "overview", label: "Overview", icon: LayoutDashboard },
+        { id: "overview", label: "Dashboard", icon: LayoutDashboard },
         { id: "tickets", label: "My Tickets", icon: TicketIcon },
         { id: "common-issues", label: "Common Issues", icon: Wrench },
     ]

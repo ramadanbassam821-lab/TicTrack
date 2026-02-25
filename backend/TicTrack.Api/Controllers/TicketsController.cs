@@ -190,12 +190,17 @@ namespace TicTrack.Api.Controllers
                 var propertyName = update.Key;
                 var propertyValue = update.Value?.ToString();
 
+                if (propertyName.ToLower() == "status")
+                {
+                    // Normalize "in-progress" to "InProgress" and "waiting-external" to "WaitingExternal"
+                    var normalizedValue = propertyValue.Replace("-", "");
+                    if (Enum.TryParse<TicketStatus>(normalizedValue, true, out var status))
+                        ticket.Status = status;
+                    continue;
+                }
+
                 switch (propertyName.ToLower())
                 {
-                    case "status":
-                        if (Enum.TryParse<TicketStatus>(propertyValue, true, out var status))
-                            ticket.Status = status;
-                        break;
                     case "priority":
                         if (Enum.TryParse<Priority>(propertyValue, true, out var priority))
                             ticket.Priority = priority;
@@ -216,6 +221,23 @@ namespace TicTrack.Api.Controllers
                         break;
                     case "internalnotes":
                         ticket.InternalNotes = propertyValue;
+                        break;
+                    case "estimatedrepairtime":
+                        ticket.EstimatedRepairTime = propertyValue;
+                        break;
+                    case "isexternal":
+                        if (bool.TryParse(propertyValue, out var isExt))
+                            ticket.IsExternal = isExt;
+                        break;
+                    case "externalrepaircompany":
+                        ticket.ExternalRepairCompany = propertyValue;
+                        break;
+                    case "externaltrackingnumber":
+                        ticket.ExternalTrackingNumber = propertyValue;
+                        break;
+                    case "reportfile":
+                        // Minimal handling for ReportFile if sent as raw JSON string 
+                        // In a real app, this might need a more complex object mapping
                         break;
                     case "assignedengineer":
                         ticket.AssignedEngineer = propertyValue;

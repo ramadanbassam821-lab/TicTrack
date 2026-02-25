@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils"
 
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
+  { status: "assigned", label: "Assigned", icon: User },
   { status: "reopened", label: "Reopened", icon: RotateCcw },
   { status: "in-progress", label: "In Progress", icon: Monitor },
   { status: "waiting-external", label: "Waiting External", icon: Clock },

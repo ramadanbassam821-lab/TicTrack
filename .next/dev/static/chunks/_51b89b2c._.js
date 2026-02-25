@@ -6569,7 +6569,7 @@ function StudentSidebar({ activeTab, onTabChange }) {
     const navItems = [
         {
             id: "overview",
-            label: "Overview",
+            label: "Dashboard",
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layout$2d$dashboard$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LayoutDashboard$3e$__["LayoutDashboard"]
         },
         {

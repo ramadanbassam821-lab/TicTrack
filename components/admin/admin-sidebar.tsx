@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button"
 const sidebarItems = [
     {
         icon: LayoutDashboard,
-        label: "Overview",
+        label: "Dashboard",
         href: "/admin/overview",
         color: "text-zinc-100",
     },

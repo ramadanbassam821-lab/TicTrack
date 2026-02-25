@@ -297,6 +297,11 @@ const workflowStages = [
         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertCircle$3e$__["AlertCircle"]
     },
     {
+        status: "assigned",
+        label: "Assigned",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"]
+    },
+    {
         status: "reopened",
         label: "Reopened",
         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__["RotateCcw"]
@@ -458,7 +463,7 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: "DIDN'T PICKUP YET"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 163,
+                                                lineNumber: 164,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -466,7 +471,7 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: ticket.id
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 167,
+                                                lineNumber: 168,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -474,7 +479,7 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: status.label
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 170,
+                                                lineNumber: 171,
                                                 columnNumber: 17
                                             }, this),
                                             isOverdue && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -482,13 +487,13 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: "OVERDUE"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 174,
+                                                lineNumber: 175,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 161,
+                                        lineNumber: 162,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -496,7 +501,7 @@ function TicketCard({ ticket, onUpdate }) {
                                         children: ticket.studentName
                                     }, void 0, false, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 181,
+                                        lineNumber: 182,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -509,27 +514,27 @@ function TicketCard({ ticket, onUpdate }) {
                                                         className: "w-3.5 h-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                                        lineNumber: 188,
+                                                        lineNumber: 189,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: ticket.studentId || 'N/A'
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                                        lineNumber: 189,
+                                                        lineNumber: 190,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 187,
+                                                lineNumber: 188,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "w-1 h-1 bg-border rounded-full"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 191,
+                                                lineNumber: 192,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -537,19 +542,19 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: ticket.studentEmail
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 192,
+                                                lineNumber: 193,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 186,
+                                        lineNumber: 187,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                lineNumber: 159,
+                                lineNumber: 160,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -563,7 +568,7 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: "Priority"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 202,
+                                                lineNumber: 203,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -571,13 +576,13 @@ function TicketCard({ ticket, onUpdate }) {
                                                 children: priority.label
                                             }, void 0, false, {
                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                lineNumber: 203,
+                                                lineNumber: 204,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 198,
+                                        lineNumber: 199,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -586,29 +591,29 @@ function TicketCard({ ticket, onUpdate }) {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 211,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 206,
+                                        lineNumber: 207,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                lineNumber: 197,
+                                lineNumber: 198,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/it/ticket-card.tsx",
-                        lineNumber: 156,
+                        lineNumber: 157,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/it/ticket-card.tsx",
-                    lineNumber: 155,
+                    lineNumber: 156,
                     columnNumber: 9
                 }, this),
                 expanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -623,7 +628,7 @@ function TicketCard({ ticket, onUpdate }) {
                                     value: ticket.year
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 222,
+                                    lineNumber: 223,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InfoBox, {
@@ -632,7 +637,7 @@ function TicketCard({ ticket, onUpdate }) {
                                     value: ticket.deviceType
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 223,
+                                    lineNumber: 224,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InfoBox, {
@@ -641,7 +646,7 @@ function TicketCard({ ticket, onUpdate }) {
                                     value: ticket.hostName || "N/A"
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 224,
+                                    lineNumber: 225,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InfoBox, {
@@ -650,7 +655,7 @@ function TicketCard({ ticket, onUpdate }) {
                                     value: ticket.issueCategory
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 225,
+                                    lineNumber: 226,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InfoBox, {
@@ -659,13 +664,13 @@ function TicketCard({ ticket, onUpdate }) {
                                     value: new Date(ticket.createdAt).toLocaleDateString()
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 226,
+                                    lineNumber: 227,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/it/ticket-card.tsx",
-                            lineNumber: 221,
+                            lineNumber: 222,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -678,7 +683,7 @@ function TicketCard({ ticket, onUpdate }) {
                                             className: "w-4 h-4 text-red-500"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 232,
+                                            lineNumber: 233,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -686,13 +691,13 @@ function TicketCard({ ticket, onUpdate }) {
                                             children: "Issue Description"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 233,
+                                            lineNumber: 234,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 231,
+                                    lineNumber: 232,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -700,13 +705,13 @@ function TicketCard({ ticket, onUpdate }) {
                                     children: ticket.issueDescription
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 235,
+                                    lineNumber: 236,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/it/ticket-card.tsx",
-                            lineNumber: 230,
+                            lineNumber: 231,
                             columnNumber: 13
                         }, this),
                         ticket.tags && ticket.tags.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -716,7 +721,7 @@ function TicketCard({ ticket, onUpdate }) {
                                     className: "w-4 h-4 text-muted-foreground"
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 241,
+                                    lineNumber: 242,
                                     columnNumber: 17
                                 }, this),
                                 ticket.tags.map((tag, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -724,13 +729,13 @@ function TicketCard({ ticket, onUpdate }) {
                                         children: tag
                                     }, i, false, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 243,
+                                        lineNumber: 244,
                                         columnNumber: 19
                                     }, this))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/it/ticket-card.tsx",
-                            lineNumber: 240,
+                            lineNumber: 241,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -748,14 +753,14 @@ function TicketCard({ ticket, onUpdate }) {
                                             className: "w-4 h-4 mr-2"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 261,
+                                            lineNumber: 262,
                                             columnNumber: 19
                                         }, this),
                                         "Report"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 253,
+                                    lineNumber: 254,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -767,18 +772,18 @@ function TicketCard({ ticket, onUpdate }) {
                                         children: "Update Status"
                                     }, void 0, false, {
                                         fileName: "[project]/components/it/ticket-card.tsx",
-                                        lineNumber: 267,
+                                        lineNumber: 268,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 266,
+                                    lineNumber: 267,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/it/ticket-card.tsx",
-                            lineNumber: 251,
+                            lineNumber: 252,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -791,7 +796,7 @@ function TicketCard({ ticket, onUpdate }) {
                                             className: "w-4 h-4 text-red-500"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 276,
+                                            lineNumber: 277,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -799,13 +804,13 @@ function TicketCard({ ticket, onUpdate }) {
                                             children: "Workflow Status"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 277,
+                                            lineNumber: 278,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 275,
+                                    lineNumber: 276,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -815,7 +820,7 @@ function TicketCard({ ticket, onUpdate }) {
                                             className: "absolute top-5 left-0 right-0 h-0.5 bg-border"
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 282,
+                                            lineNumber: 283,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -825,7 +830,7 @@ function TicketCard({ ticket, onUpdate }) {
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 283,
+                                            lineNumber: 284,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -843,18 +848,18 @@ function TicketCard({ ticket, onUpdate }) {
                                                                 className: "w-5 h-5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                                lineNumber: 305,
+                                                                lineNumber: 306,
                                                                 columnNumber: 29
                                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
                                                                 className: "w-5 h-5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/it/ticket-card.tsx",
-                                                                lineNumber: 307,
+                                                                lineNumber: 308,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                                            lineNumber: 298,
+                                                            lineNumber: 299,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -862,43 +867,43 @@ function TicketCard({ ticket, onUpdate }) {
                                                             children: stage.label
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                                            lineNumber: 312,
+                                                            lineNumber: 313,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, stage.status, true, {
                                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                                    lineNumber: 296,
+                                                    lineNumber: 297,
                                                     columnNumber: 23
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/components/it/ticket-card.tsx",
-                                            lineNumber: 289,
+                                            lineNumber: 290,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/it/ticket-card.tsx",
-                                    lineNumber: 280,
+                                    lineNumber: 281,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/it/ticket-card.tsx",
-                            lineNumber: 274,
+                            lineNumber: 275,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/it/ticket-card.tsx",
-                    lineNumber: 218,
+                    lineNumber: 219,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/it/ticket-card.tsx",
-            lineNumber: 147,
+            lineNumber: 148,
             columnNumber: 7
         }, this)
     }, void 0, false);
@@ -916,7 +921,7 @@ function InfoBox({ icon: Icon, label, value }) {
                         className: "w-3.5 h-3.5 text-muted-foreground/60"
                     }, void 0, false, {
                         fileName: "[project]/components/it/ticket-card.tsx",
-                        lineNumber: 340,
+                        lineNumber: 341,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -924,13 +929,13 @@ function InfoBox({ icon: Icon, label, value }) {
                         children: label
                     }, void 0, false, {
                         fileName: "[project]/components/it/ticket-card.tsx",
-                        lineNumber: 341,
+                        lineNumber: 342,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/it/ticket-card.tsx",
-                lineNumber: 339,
+                lineNumber: 340,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -938,13 +943,13 @@ function InfoBox({ icon: Icon, label, value }) {
                 children: value
             }, void 0, false, {
                 fileName: "[project]/components/it/ticket-card.tsx",
-                lineNumber: 343,
+                lineNumber: 344,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/it/ticket-card.tsx",
-        lineNumber: 338,
+        lineNumber: 339,
         columnNumber: 5
     }, this);
 }
@@ -1335,7 +1340,7 @@ function DashboardOverview({ tickets }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                             className: "text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2 shadow-sm",
-                            children: "No Active Signals Detected"
+                            children: "No Active Tickets"
                         }, void 0, false, {
                             fileName: "[project]/components/it/dashboard-overview.tsx",
                             lineNumber: 114,
@@ -1414,7 +1419,7 @@ function DashboardOverview({ tickets }) {
                                                     lineNumber: 135,
                                                     columnNumber: 19
                                                 }, this),
-                                                " Critical Node(s) Exceeded 15m Response Threshold"
+                                                " Critical Ticket(s) Exceeded 15m Response Threshold"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/it/dashboard-overview.tsx",
@@ -1577,7 +1582,7 @@ function DashboardOverview({ tickets }) {
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$polar$2f$Radar$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Radar"], {
-                                                    name: "Signals",
+                                                    name: "Tickets",
                                                     dataKey: "A",
                                                     stroke: "#ef4444",
                                                     strokeWidth: 3,
@@ -1606,7 +1611,7 @@ function DashboardOverview({ tickets }) {
                                                                         className: "text-2xl font-black text-foreground",
                                                                         children: [
                                                                             payload[0].value,
-                                                                            " INCIDENTS"
+                                                                            " TICKETS"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/it/dashboard-overview.tsx",
@@ -1765,7 +1770,7 @@ function DashboardOverview({ tickets }) {
                                                                         className: "text-2xl font-black text-foreground",
                                                                         children: [
                                                                             payload[0].value,
-                                                                            " DETECTIONS"
+                                                                            " TICKETS"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/it/dashboard-overview.tsx",
@@ -2329,7 +2334,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent }) {
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "text-xs font-black text-muted-foreground uppercase tracking-widest",
-                                children: "Signatures"
+                                children: "Tickets"
                             }, void 0, false, {
                                 fileName: "[project]/components/it/dashboard-overview.tsx",
                                 lineNumber: 410,
@@ -2670,7 +2675,7 @@ function ITSidebar({ activeTab, onTabChange, statusCounts }) {
     const mainItems = [
         {
             id: "overview",
-            label: "Overview",
+            label: "Dashboard",
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$zap$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Zap$3e$__["Zap"]
         },
         {
@@ -2819,7 +2824,7 @@ function ITSidebar({ activeTab, onTabChange, statusCounts }) {
                                         }, this)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SidebarItem, {
                                         id: "all",
-                                        label: "All Dispatch",
+                                        label: "All Tickets",
                                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layout$2d$dashboard$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LayoutDashboard$3e$__["LayoutDashboard"],
                                         active: isAllDispatchActive,
                                         onClick: ()=>onTabChange("all"),
@@ -6574,7 +6579,7 @@ function ITDashboard() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                                 className: "text-2xl font-black tracking-tighter uppercase italic",
-                                                children: activeTab === 'overview' ? 'Operational Overview' : activeTab === 'overdue' ? 'Overdue Feed' : activeTab === 'all' ? 'All Dispatch Feed' : `All Dispatch / ${activeTab.replace('-', ' ')}`
+                                                children: activeTab === 'overview' ? 'Management Dashboard' : activeTab === 'overdue' ? 'Overdue Feed' : activeTab === 'all' ? 'All Tickets Feed' : `All Tickets / ${activeTab.replace('-', ' ')}`
                                             }, void 0, false, {
                                                 fileName: "[project]/app/it/page.tsx",
                                                 lineNumber: 261,
@@ -6592,7 +6597,7 @@ function ITDashboard() {
                                                     }, this),
                                                     "Live System Pulse / ",
                                                     tickets.length,
-                                                    " Registered Nodes"
+                                                    " Registered Tickets"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/it/page.tsx",
@@ -6650,7 +6655,7 @@ function ITDashboard() {
                                                         lineNumber: 295,
                                                         columnNumber: 17
                                                     }, this),
-                                                    "Signals Feed"
+                                                    "Tickets Feed"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/it/page.tsx",
@@ -6820,7 +6825,7 @@ function ITDashboard() {
                                                                 className: "text-xl font-black tracking-tight uppercase italic",
                                                                 children: [
                                                                     filteredTickets.length,
-                                                                    " Identified Signals"
+                                                                    " Active Tickets"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/it/page.tsx",

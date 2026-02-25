@@ -14,7 +14,8 @@ import {
     Zap,
     ShieldAlert,
     Sparkles,
-    TrendingUp
+    TrendingUp,
+    RotateCcw
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -45,6 +46,15 @@ const workflowStages = [
         textColor: "text-purple-400"
     },
     {
+        status: "reopened" as TicketStatus,
+        label: "Reopened",
+        icon: RotateCcw,
+        description: "Ticket reopened",
+        color: "from-orange-500 to-red-600",
+        glowColor: "shadow-orange-500/50",
+        textColor: "text-orange-400"
+    },
+    {
         status: "in-progress" as TicketStatus,
         label: "In Progress",
         icon: Settings,
@@ -52,6 +62,15 @@ const workflowStages = [
         color: "from-blue-500 to-cyan-600",
         glowColor: "shadow-blue-500/50",
         textColor: "text-blue-400"
+    },
+    {
+        status: "waiting-external" as TicketStatus,
+        label: "Waiting External",
+        icon: Clock,
+        description: "Sent for repair",
+        color: "from-amber-500 to-orange-600",
+        glowColor: "shadow-amber-500/50",
+        textColor: "text-amber-400"
     },
     {
         status: "resolved" as TicketStatus,
@@ -122,7 +141,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
 
                 { }
                 <div className="relative p-12">
-                    <div className="grid grid-cols-5 gap-6">
+                    <div className="grid grid-cols-7 gap-4">
                         {workflowStages.map((stage, index) => {
                             const isActive = index === currentStageIndex
                             const isCompleted = index < currentStageIndex

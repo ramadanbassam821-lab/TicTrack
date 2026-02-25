@@ -135,8 +135,8 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                 <Terminal className="w-8 h-8 text-white" />
               </div>
               <div>
-                <DialogTitle className="text-4xl font-black text-foreground tracking-tighter uppercase italic">Initialize Ticket Update</DialogTitle>
-                <DialogDescription className="text-sm font-bold text-red-500 uppercase tracking-widest mt-1">Modifying Dispatch Stream: {ticket.id}</DialogDescription>
+                <DialogTitle className="text-4xl font-black text-foreground tracking-tighter uppercase italic">Update Ticket</DialogTitle>
+                <DialogDescription className="text-sm font-bold text-red-500 uppercase tracking-widest mt-1">Modifying Ticket: {ticket.id}</DialogDescription>
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
           <div className="flex-1 overflow-y-auto p-10 space-y-12 custom-scrollbar">
             { }
             <div className="space-y-6">
-              <HeaderSection icon={ShieldAlert} title="Status & Priority Control" />
+              <HeaderSection icon={ShieldAlert} title="Status & Priority" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-3">
                   <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Operational Status</Label>
@@ -188,7 +188,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
             { }
             <div className="space-y-6">
-              <HeaderSection icon={Settings} title="Restoration Logistics" />
+              <HeaderSection icon={Settings} title="Repair Details" />
               <div className="space-y-3">
                 <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Estimated Restoration Timeframe</Label>
                 <Input
@@ -202,21 +202,21 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
             { }
             <div className="space-y-6">
-              <HeaderSection icon={MessageSquare} title="Incident Reporting" />
+              <HeaderSection icon={MessageSquare} title="Ticket Updates" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Transmissions for Student</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Update for Student</Label>
                   <Textarea
-                    placeholder="Public update for terminal access..."
+                    placeholder="Public update for student..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="min-h-[150px] bg-muted border-2 border-border rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-foreground placeholder:text-muted-foreground/50"
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Internal Malfunction Logs</Label>
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-2">Internal Notes</Label>
                   <Textarea
-                    placeholder="Sensitive IT diagnosis data..."
+                    placeholder="Sensitive IT internal data..."
                     value={internalNotes}
                     onChange={(e) => setInternalNotes(e.target.value)}
                     className="min-h-[150px] bg-muted border-2 border-border rounded-3xl p-6 font-bold text-sm leading-relaxed focus-visible:border-red-600 transition-all text-foreground placeholder:text-muted-foreground/50"
@@ -227,7 +227,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
             { }
             <div className="space-y-6">
-              <HeaderSection icon={Upload} title="Data Extraction Logs (CSV Only)" />
+              <HeaderSection icon={Upload} title="Ticket Data/Files (CSV Only)" />
               <div
                 className={cn(
                   "relative border-4 border-dashed rounded-[2.5rem] p-12 transition-all duration-300 group flex flex-col items-center justify-center gap-6",
@@ -313,9 +313,9 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                       />
                     </div>
                     <div className="space-y-3">
-                      <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Tracking Signature</Label>
+                      <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Tracking ID</Label>
                       <Input
-                        placeholder="TRACKING_ID_HASH..."
+                        placeholder="TRACKING_ID..."
                         value={trackingNumber}
                         onChange={(e) => setTrackingNumber(e.target.value)}
                         className="h-16 bg-background border-2 border-border rounded-2xl px-6 font-black text-sm uppercase tracking-[0.1em] focus-visible:border-red-600 transition-all text-foreground"

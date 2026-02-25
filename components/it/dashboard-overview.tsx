@@ -111,7 +111,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
           <Unplug className="w-10 h-10 text-muted-foreground/50 animate-pulse" />
         </div>
         <div className="text-center">
-          <h3 className="text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2 shadow-sm">No Active Signals Detected</h3>
+          <h3 className="text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2 shadow-sm">No Active Tickets</h3>
           <p className="font-bold text-muted-foreground/60 uppercase tracking-widest text-[10px]">Adjust time horizon or filter parameters to acquire data</p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
               <div>
                 <h3 className="text-3xl font-black text-white tracking-tighter uppercase italic">Immediate Response Required</h3>
                 <p className="text-sm font-bold text-red-500 uppercase tracking-widest mt-1">
-                  <CountUp end={stats.overdue} /> Critical Node(s) Exceeded 15m Response Threshold
+                  <CountUp end={stats.overdue} /> Critical Ticket(s) Exceeded 15m Response Threshold
                 </p>
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                     tick={{ fill: "var(--muted-foreground)", fontSize: 10, fontWeight: 900 }}
                   />
                   <Radar
-                    name="Signals"
+                    name="Tickets"
                     dataKey="A"
                     stroke="#ef4444"
                     strokeWidth={3}
@@ -208,7 +208,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                         return (
                           <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.subject}</p>
-                            <p className="text-2xl font-black text-foreground">{payload[0].value} INCIDENTS</p>
+                            <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                           </div>
                         )
                       }
@@ -250,7 +250,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                         return (
                           <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
-                            <p className="text-2xl font-black text-foreground">{payload[0].value} DETECTIONS</p>
+                            <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                           </div>
                         )
                       }
@@ -407,7 +407,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent }: any) {
             "text-5xl font-black tracking-tighter italic",
             color === 'white' ? "text-foreground" : color === 'red' ? "text-red-600" : "text-foreground"
           )}><CountUp end={value} /></span>
-          <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Signatures</span>
+          <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Tickets</span>
         </div>
         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-2">{sub}</p>
       </div>

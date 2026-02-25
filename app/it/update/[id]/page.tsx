@@ -83,17 +83,21 @@ export default function UpdateTicketPage() {
         if (!ticket) return
         setSaving(true)
 
-        updateTicket(ticket.id, {
-            status,
-            priority,
-            notes,
-            internalNotes,
-            tags,
-            isExternal: status === "waiting-external" ? true : isExternal,
-            externalRepairCompany: externalCompany,
-            externalTrackingNumber: trackingNumber,
-            estimatedRepairTime,
-        })
+        try {
+            await updateTicket(ticket.id, {
+                status,
+                priority,
+                notes,
+                internalNotes,
+                tags,
+                isExternal: status === "waiting-external" ? true : isExternal,
+                externalRepairCompany: externalCompany,
+                externalTrackingNumber: trackingNumber,
+                estimatedRepairTime,
+            })
+        } catch (error) {
+            console.error("Failed to update ticket:", error)
+        }
 
         if (status === "resolved" || status === "closed") {
             useFireworksStore.getState().trigger(5000)

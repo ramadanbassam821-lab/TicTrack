@@ -80,7 +80,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
     const [isOpen, setIsOpen] = useState(false)
 
     const mainItems = [
-        { id: "overview", label: "Overview", icon: Zap },
+        { id: "overview", label: "Dashboard", icon: Zap },
         { id: "overdue", label: "Overdue", icon: AlertCircle, urgent: true, count: statusCounts.overdue },
     ]
 
@@ -136,7 +136,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
 
                         <SidebarItem
                             id="all"
-                            label="All Dispatch"
+                            label="All Tickets"
                             icon={LayoutDashboard}
                             active={isAllDispatchActive}
                             onClick={() => onTabChange("all")}
