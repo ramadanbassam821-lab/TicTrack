@@ -24,6 +24,7 @@ interface WorkflowTreeModalProps {
     onClose: () => void
     currentStatus: TicketStatus
     createdAt: Date
+    reopenedAt?: Date
 }
 
 const workflowStages = [
@@ -35,15 +36,6 @@ const workflowStages = [
         color: "from-pink-500 to-rose-600",
         glowColor: "shadow-pink-500/50",
         textColor: "text-pink-400"
-    },
-    {
-        status: "assigned" as TicketStatus,
-        label: "Assigned",
-        icon: User,
-        description: "Technician assigned",
-        color: "from-purple-500 to-indigo-600",
-        glowColor: "shadow-purple-500/50",
-        textColor: "text-purple-400"
     },
     {
         status: "reopened" as TicketStatus,
@@ -92,8 +84,11 @@ const workflowStages = [
     },
 ]
 
-export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: WorkflowTreeModalProps) {
-    const currentStageIndex = workflowStages.findIndex(stage => stage.status === currentStatus)
+export default function WorkflowTreeModal({ isOpen, onClose, currentStatus, reopenedAt }: WorkflowTreeModalProps) {
+    const filteredStages = workflowStages.filter(stage =>
+        stage.status !== "reopened" || reopenedAt
+    )
+    const currentStageIndex = filteredStages.findIndex(stage => stage.status === currentStatus)
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
@@ -141,8 +136,8 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
 
                 { }
                 <div className="relative p-12">
-                    <div className="grid grid-cols-7 gap-4">
-                        {workflowStages.map((stage, index) => {
+                    <div className={`grid gap-4`} style={{ gridTemplateColumns: `repeat(${filteredStages.length}, minmax(0, 1fr))` }}>
+                        {filteredStages.map((stage, index) => {
                             const isActive = index === currentStageIndex
                             const isCompleted = index < currentStageIndex
                             const Icon = stage.icon
@@ -220,7 +215,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                         </div>
 
                                         { }
-                                        {index < workflowStages.length - 1 && (
+                                        {index < filteredStages.length - 1 && (
                                             <div className="absolute top-1/2 -right-3 w-6 h-1 -translate-y-1/2 z-20">
                                                 <div className={cn(
                                                     "h-full rounded-full transition-all duration-700",
@@ -262,7 +257,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                 Overall Progress
                             </span>
                             <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-                                {Math.round((currentStageIndex / (workflowStages.length - 1)) * 100)}%
+                                {filteredStages.length > 1 ? Math.round((currentStageIndex / (filteredStages.length - 1)) * 100) : 0}%
                             </span>
                         </div>
 
@@ -273,7 +268,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                             { }
                             <div
                                 className="relative h-full bg-gradient-to-r from-pink-500 via-purple-500 via-blue-500 via-emerald-500 to-amber-500 transition-all duration-1000 ease-out rounded-full shadow-2xl bg-[length:200%_100%] animate-shimmer"
-                                style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
+                                style={{ width: `${filteredStages.length > 1 ? (currentStageIndex / (filteredStages.length - 1)) * 100 : 0}%` }}
                             />
 
                             { }
@@ -288,7 +283,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                     <span className="text-xs font-black uppercase">Completed</span>
                                 </div>
                                 <span className="text-2xl font-black text-emerald-400">{currentStageIndex}</span>
-                                <span className="text-muted-foreground/60 text-sm font-bold"> / {workflowStages.length} stages</span>
+                                <span className="text-muted-foreground/60 text-sm font-bold"> / {filteredStages.length} stages</span>
                             </div>
 
                             <div className="bg-muted/50 rounded-2xl p-4 border-2 border-border">
@@ -296,7 +291,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                     <Zap className="w-4 h-4" />
                                     <span className="text-xs font-black uppercase">Current</span>
                                 </div>
-                                <span className="text-2xl font-black text-foreground">{workflowStages[currentStageIndex]?.label}</span>
+                                <span className="text-2xl font-black text-foreground">{filteredStages[currentStageIndex]?.label}</span>
                             </div>
 
                             <div className="bg-muted/50 rounded-2xl p-4 border-2 border-border">
@@ -304,7 +299,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
                                     <TrendingUp className="w-4 h-4" />
                                     <span className="text-xs font-black uppercase">Remaining</span>
                                 </div>
-                                <span className="text-2xl font-black text-amber-400">{workflowStages.length - currentStageIndex - 1}</span>
+                                <span className="text-2xl font-black text-amber-400">{filteredStages.length - currentStageIndex - 1}</span>
                                 <span className="text-muted-foreground/60 text-sm font-bold"> stages</span>
                             </div>
                         </div>
@@ -317,12 +312,16 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus }: Wo
 
 interface WorkflowTeaserProps {
     currentStatus: TicketStatus
+    reopenedAt?: Date
     onClick: () => void
 }
 
-export function WorkflowTeaser({ currentStatus, onClick }: WorkflowTeaserProps) {
-    const currentStage = workflowStages.find(s => s.status === currentStatus)
-    const currentIndex = workflowStages.findIndex(s => s.status === currentStatus)
+export function WorkflowTeaser({ currentStatus, reopenedAt, onClick }: WorkflowTeaserProps) {
+    const filteredStages = workflowStages.filter(stage =>
+        stage.status !== "reopened" || reopenedAt
+    )
+    const currentStage = filteredStages.find(s => s.status === currentStatus)
+    const currentIndex = filteredStages.findIndex(s => s.status === currentStatus)
     const Icon = currentStage?.icon || Circle
 
     return (
@@ -363,7 +362,7 @@ export function WorkflowTeaser({ currentStatus, onClick }: WorkflowTeaserProps) 
                 { }
                 <div className="flex flex-col items-end gap-3">
                     <div className="flex items-center gap-2">
-                        {workflowStages.map((stage, i) => (
+                        {filteredStages.map((stage, i) => (
                             <div
                                 key={i}
                                 className={cn(
@@ -371,8 +370,8 @@ export function WorkflowTeaser({ currentStatus, onClick }: WorkflowTeaserProps) 
                                     i < currentIndex && "w-3 h-3 bg-white shadow-lg",
                                     i === currentIndex && `w-4 h-4 bg-gradient-to-br ${stage.color} shadow-2xl ${stage.glowColor} animate-pulse`,
                                     i > currentIndex && "w-2 h-2 bg-zinc-700"
-                                )}
-                            />
+                                )}>
+                            </div>
                         ))}
                     </div>
 

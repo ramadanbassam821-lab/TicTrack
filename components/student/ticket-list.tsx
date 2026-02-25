@@ -216,7 +216,8 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
 
   const isClosed = ticket.status === "closed"
   const canEdit = ticket.status === "open"
-  const currentStageIndex = workflowStages.findIndex(stage => stage.status === ticket.status)
+  const filteredStages = workflowStages.filter(stage => stage.status !== "reopened" || ticket.reopenedAt)
+  const currentStageIndex = filteredStages.findIndex(stage => stage.status === ticket.status)
 
   return (
     <LazyTicketItem key={ticket.id} minHeight={500}>
@@ -411,12 +412,12 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
               {/* Active Progress Bar */}
               <div
                 className="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000 ease-out"
-                style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
+                style={{ width: `${filteredStages.length > 1 ? (currentStageIndex / (filteredStages.length - 1)) * 100 : 0}%` }}
               />
 
               {/* Steps */}
               <div className="relative flex justify-between">
-                {workflowStages.map((stage, index) => {
+                {filteredStages.map((stage, index) => {
                   const isActive = index === currentStageIndex
                   const isCompleted = index < currentStageIndex
                   const Icon = stage.icon

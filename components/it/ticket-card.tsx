@@ -21,10 +21,10 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import WorkflowTreeModal from "@/components/it/workflow-tree-modal"
 
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
-  { status: "assigned", label: "Assigned", icon: User },
   { status: "reopened", label: "Reopened", icon: RotateCcw },
   { status: "in-progress", label: "In Progress", icon: Monitor },
   { status: "waiting-external", label: "Waiting External", icon: Clock },
@@ -106,6 +106,15 @@ interface TicketCardProps {
 
 export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
   const [expanded, setExpanded] = useState(false)
+  const [showWorkflow, setShowWorkflow] = useState(false)
+
+  const filteredStages = useMemo(() => {
+    return workflowStages.filter(stage => stage.status !== "reopened" || ticket.reopenedAt)
+  }, [ticket.reopenedAt])
+
+  const currentStageIndex = filteredStages.findIndex((s) => s.status === ticket.status)
+  const status = statusConfig[ticket.status] || statusConfig.open
+  const priority = priorityConfig[ticket.priority || "medium"]
 
   const isOverdue = useMemo(() => {
     const startTime = (ticket.status === "reopened" && ticket.reopenedAt)
@@ -137,11 +146,6 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
     element.click()
     document.body.removeChild(element)
   }
-
-  const status = statusConfig[ticket.status] || statusConfig.open
-  const priority = (ticket.priority && priorityConfig[ticket.priority]) || priorityConfig.medium
-
-  const currentStageIndex = workflowStages.findIndex(stage => stage.status === ticket.status)
 
   return (
     <>
@@ -283,12 +287,12 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                 <div className="absolute top-5 left-0 right-0 h-0.5 bg-border" />
                 <div
                   className="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000 ease-out"
-                  style={{ width: `${(currentStageIndex / (workflowStages.length - 1)) * 100}%` }}
+                  style={{ width: `${filteredStages.length > 1 ? (currentStageIndex / (filteredStages.length - 1)) * 100 : 0}%` }}
                 />
 
-                { }
+                {/* Stages */}
                 <div className="relative flex justify-between">
-                  {workflowStages.map((stage, index) => {
+                  {filteredStages.map((stage, index) => {
                     const isActive = index === currentStageIndex
                     const isCompleted = index < currentStageIndex
                     const Icon = stage.icon
@@ -330,6 +334,13 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
         )}
       </Card>
 
+      <WorkflowTreeModal
+        isOpen={showWorkflow}
+        onClose={() => setShowWorkflow(false)}
+        currentStatus={ticket.status}
+        createdAt={new Date(ticket.createdAt)}
+        reopenedAt={ticket.reopenedAt ? new Date(ticket.reopenedAt) : undefined}
+      />
     </>
   )
 }
