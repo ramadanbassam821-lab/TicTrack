@@ -19,6 +19,7 @@ import { RefreshCcw, Download } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
+import { GreetingBanner } from "@/components/ui/greeting-banner"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -252,22 +253,25 @@ export default function ITDashboard() {
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-900/5 rounded-full blur-[120px] pointer-events-none" />
 
         { }
-        <header className="px-8 py-6 border-b border-border/50 flex items-center justify-between gap-6 backdrop-blur-md bg-background/40 relative z-20">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-red-600/10 rounded-2xl border border-red-600/20">
-              <Command className="w-6 h-6 text-red-500" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-black tracking-tighter uppercase italic">
-                {activeTab === 'overview' ? 'Management Dashboard' :
-                  activeTab === 'overdue' ? 'Overdue Feed' :
-                    activeTab === 'all' ? 'All Tickets Feed' :
-                      `All Tickets / ${activeTab.replace('-', ' ')}`}
-              </h2>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-                Live System Pulse / {tickets.length} Registered Tickets
-              </p>
+        <header className="px-8 py-6 border-b border-border/50 flex flex-col gap-6 backdrop-blur-md bg-background/40 relative z-20">
+          <GreetingBanner />
+          <div className="flex items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-red-600/10 rounded-2xl border border-red-600/20">
+                <Command className="w-6 h-6 text-red-500" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-xl font-black tracking-tighter uppercase italic">
+                  {activeTab === 'overview' ? 'Management Dashboard' :
+                    activeTab === 'overdue' ? 'Overdue Feed' :
+                      activeTab === 'all' ? 'All Tickets Feed' :
+                        `All Tickets / ${activeTab.replace('-', ' ')}`}
+                </h2>
+                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                  Live System Pulse / {tickets.length} Registered Tickets
+                </p>
+              </div>
             </div>
           </div>
 

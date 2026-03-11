@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "3IMvKJc8eLo=",
+  "dgSpecHash": "B/Xi3PKxHXA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\abdullah.younes\\Desktop\\ITTick\\TicTrack\\backend\\TicTrack.Api\\TicTrack.Api.csproj",
+  "projectFilePath": "C:\\Users\\abdullah.younes\\Desktop\\ITProject\\TicTrack\\server\\dotnet-api\\TicTrack.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\abdullah.younes\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.11\\microsoft.aspnetcore.openapi.9.0.11.nupkg.sha512",
     "C:\\Users\\abdullah.younes\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.0\\microsoft.entityframeworkcore.9.0.0.nupkg.sha512",

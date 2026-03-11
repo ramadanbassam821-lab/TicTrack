@@ -17,6 +17,7 @@ import { useEffect } from "react"
 import { getTickets } from "@/lib/api/tickets"
 import { ModeToggle } from "@/components/mode-toggle"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
+import { GreetingBanner } from "@/components/ui/greeting-banner"
 
 export default function StudentPortal() {
   const [tickets, setTickets] = useState<Ticket[]>([])
@@ -172,25 +173,28 @@ export default function StudentPortal() {
 
       <main id="main-scroll-container" className="flex-1 overflow-y-auto custom-scrollbar relative">
         <ScrollToTopButton scrollContainerSelector="#main-scroll-container" />
-        <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-black text-foreground tracking-tighter uppercase italic">
-                {activeTab === 'overview' ? 'Terminal Overview' :
-                  activeTab === 'tickets' ? 'Service Records' : 'Knowledge Base'}
-              </h1>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Student Access / Command Center</p>
-            </div>
-            <div className="flex items-center gap-4">
-              {activeTab === 'tickets' && (
-                <Link href="/student/new-ticket">
-                  <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all rounded-xl h-11 px-6">
-                    <Plus className="w-4 h-4" />
-                    <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
-                  </Button>
-                </Link>
-              )}
-              <ModeToggle />
+        <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-8 py-5">
+          <div className="flex flex-col gap-6">
+            <GreetingBanner />
+            <div className="flex items-center justify-between gap-6">
+              <div>
+                <h1 className="text-2xl font-black text-foreground tracking-tighter uppercase italic">
+                  {activeTab === 'overview' ? 'Terminal Overview' :
+                    activeTab === 'tickets' ? 'Service Records' : 'Knowledge Base'}
+                </h1>
+                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Student Access / Command Center</p>
+              </div>
+              <div className="flex items-center gap-4">
+                {activeTab === 'tickets' && (
+                  <Link href="/student/new-ticket">
+                    <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all rounded-xl h-11 px-6">
+                      <Plus className="w-4 h-4" />
+                      <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
+                    </Button>
+                  </Link>
+                )}
+                <ModeToggle />
+              </div>
             </div>
           </div>
         </header>

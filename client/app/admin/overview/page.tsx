@@ -31,6 +31,7 @@ import {
     PieChart as PieChartIcon
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { GreetingBanner } from "@/components/ui/greeting-banner"
 
 export default function AdminOverviewPage() {
     const [tickets, setTickets] = useState<Ticket[]>([])
@@ -81,10 +82,10 @@ export default function AdminOverviewPage() {
 
     return (
         <div className="p-8 space-y-10 min-h-screen bg-[#09090b] text-white">
-            { }
+            <GreetingBanner />
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-3xl font-black tracking-tighter uppercase italic text-white">Financial Command</h2>
+                    <h2 className="text-xl font-black tracking-tighter uppercase italic text-white">Financial Command</h2>
                     <p className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
                         Live Approval Metrics
