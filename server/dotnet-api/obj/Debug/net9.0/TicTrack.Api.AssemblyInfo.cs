@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TicTrack.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d575e00198b1af6ce2bd75b56a5ebfd1dbac8cc0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b19353b3516116d4ea144eab8c1fd41e57cc95c")]
 [assembly: System.Reflection.AssemblyProductAttribute("TicTrack.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TicTrack.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

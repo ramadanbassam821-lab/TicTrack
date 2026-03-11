@@ -20,6 +20,7 @@ import { ModeToggle } from "@/components/mode-toggle"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 import { GreetingBanner } from "@/components/ui/greeting-banner"
+import { WelcomeScreen } from "@/components/ui/welcome-screen"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
@@ -238,6 +239,7 @@ export default function ITDashboard() {
 
   return (
     <div className="flex h-screen bg-background text-foreground overflow-hidden">
+      <WelcomeScreen />
       { }
       <ITSidebar
         activeTab={activeTab}

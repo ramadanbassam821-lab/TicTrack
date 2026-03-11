@@ -18,6 +18,7 @@ import { getTickets } from "@/lib/api/tickets"
 import { ModeToggle } from "@/components/mode-toggle"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 import { GreetingBanner } from "@/components/ui/greeting-banner"
+import { WelcomeScreen } from "@/components/ui/welcome-screen"
 
 export default function StudentPortal() {
   const [tickets, setTickets] = useState<Ticket[]>([])
@@ -169,6 +170,7 @@ export default function StudentPortal() {
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
+      <WelcomeScreen />
       <StudentSidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
       <main id="main-scroll-container" className="flex-1 overflow-y-auto custom-scrollbar relative">

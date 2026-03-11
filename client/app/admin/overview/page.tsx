@@ -32,6 +32,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { GreetingBanner } from "@/components/ui/greeting-banner"
+import { WelcomeScreen } from "@/components/ui/welcome-screen"
 
 export default function AdminOverviewPage() {
     const [tickets, setTickets] = useState<Ticket[]>([])
@@ -82,6 +83,7 @@ export default function AdminOverviewPage() {
 
     return (
         <div className="p-8 space-y-10 min-h-screen bg-[#09090b] text-white">
+            <WelcomeScreen />
             <GreetingBanner />
             <div className="flex items-center justify-between">
                 <div>

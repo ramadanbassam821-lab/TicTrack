@@ -1,6 +1,4 @@
 {
-  "/admin/approval/page": "app/admin/approval/page.js",
-  "/admin/overview/page": "app/admin/overview/page.js",
   "/it/page": "app/it/page.js",
   "/page": "app/page.js",
   "/student/page": "app/student/page.js"
