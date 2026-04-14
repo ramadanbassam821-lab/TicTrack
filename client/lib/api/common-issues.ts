@@ -1,6 +1,6 @@
 import type { CommonIssue } from "@/components/student/common-issues"
 
-const API_BASE_URL = "http://localhost:5286/api"
+const API_BASE_URL = "http://localhost:5287/api"
 
 export async function getCommonIssues(): Promise<CommonIssue[]> {
     try {

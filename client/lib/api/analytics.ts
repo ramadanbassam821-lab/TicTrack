@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5286/api/analytics"
+const API_BASE_URL = "http://localhost:5287/api/analytics"
 
 export async function getDashboardStats() {
     const response = await fetch(`${API_BASE_URL}/dashboard`)

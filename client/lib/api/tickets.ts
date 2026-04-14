@@ -1,7 +1,7 @@
 import type { Ticket } from "../types"
 import { showNotification } from "../notification"
 
-const API_BASE_URL = "http://localhost:5286/api"
+const API_BASE_URL = "http://localhost:5287/api"
 
 export async function getTickets(): Promise<Ticket[]> {
     try {

@@ -342,7 +342,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$notification$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/notification.ts [app-client] (ecmascript)");
 ;
-const API_BASE_URL = "http://localhost:5286/api";
+const API_BASE_URL = "http://localhost:5287/api";
 async function getTickets() {
     try {
         const response = await fetch(`${API_BASE_URL}/tickets`);
@@ -2076,7 +2076,7 @@ __turbopack_context__.s([
     "updateCommonIssueById",
     ()=>updateCommonIssueById
 ]);
-const API_BASE_URL = "http://localhost:5286/api";
+const API_BASE_URL = "http://localhost:5287/api";
 async function getCommonIssues() {
     try {
         const response = await fetch(`${API_BASE_URL}/commonissues`);
@@ -9396,13 +9396,11 @@ __turbopack_context__.s([
     ()=>GreetingBanner
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/styled-jsx/style.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
-;
 ;
 ;
 function GreetingBanner() {
@@ -9418,19 +9416,16 @@ function GreetingBanner() {
             const email = localStorage.getItem("currentUser") || "";
             const name = email.split("@")[0];
             setDisplayName(name.charAt(0).toUpperCase() + name.slice(1));
-            // Role detection
             if (email.includes("student")) setRole("Student");
             else if (email.includes("reviewer")) setRole("Financial Manager");
             else if (email.includes("it")) setRole("IT Staff");
             else if (email.includes("teacher")) setRole("Teacher");
             else setRole("Authorized Personnel");
-            // Date formatting
             const now = new Date();
-            setCurrentDate(now.toLocaleDateString('en-US', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
+            setCurrentDate(now.toLocaleDateString("en-US", {
+                weekday: "short",
+                month: "short",
+                day: "numeric"
             }));
             const hour = now.getHours();
             if (hour < 12) setGreeting("Good Morning");
@@ -9442,214 +9437,93 @@ function GreetingBanner() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
         initial: {
             opacity: 0,
-            y: -20
+            y: -8
         },
         animate: {
             opacity: 1,
             y: 0
         },
         transition: {
-            duration: 0.8,
+            duration: 0.5,
             ease: "easeOut"
         },
-        className: "relative group mb-8",
+        className: "flex items-center gap-3 mb-6",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "jsx-279157275d4e92a5" + " " + "absolute -inset-0.5 bg-red-600 rounded-[2rem] blur opacity-20 group-hover:opacity-30 transition duration-1000"
-            }, void 0, false, {
-                fileName: "[project]/components/ui/greeting-banner.tsx",
-                lineNumber: 51,
-                columnNumber: 13
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "jsx-279157275d4e92a5" + " " + "relative flex items-center gap-6 bg-background/60 backdrop-blur-2xl border border-red-600/30 p-6 rounded-[2rem] overflow-hidden shadow-2xl",
+                className: "relative shrink-0",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "jsx-279157275d4e92a5" + " " + "absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full animate-[shimmer_4s_infinite] pointer-events-none"
+                        className: "w-9 h-9 rounded-xl bg-red-600/10 border border-red-600/30 flex items-center justify-center",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "text-sm font-bold text-red-500",
+                            children: displayName.charAt(0)
+                        }, void 0, false, {
+                            fileName: "[project]/components/ui/greeting-banner.tsx",
+                            lineNumber: 50,
+                            columnNumber: 21
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/ui/greeting-banner.tsx",
+                        lineNumber: 49,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-background"
                     }, void 0, false, {
                         fileName: "[project]/components/ui/greeting-banner.tsx",
                         lineNumber: 55,
-                        columnNumber: 17
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "jsx-279157275d4e92a5" + " " + "relative shrink-0 flex items-center justify-center",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "jsx-279157275d4e92a5" + " " + "absolute inset-0 bg-red-600 rounded-2xl blur-lg opacity-20 animate-pulse"
-                            }, void 0, false, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 59,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "jsx-279157275d4e92a5" + " " + "relative w-20 h-20 rounded-2xl bg-zinc-900 border-2 border-red-600/50 flex items-center justify-center shadow-2xl",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "jsx-279157275d4e92a5" + " " + "text-4xl font-black text-white italic tracking-tighter",
-                                    children: displayName.charAt(0)
-                                }, void 0, false, {
-                                    fileName: "[project]/components/ui/greeting-banner.tsx",
-                                    lineNumber: 61,
-                                    columnNumber: 25
-                                }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 60,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "jsx-279157275d4e92a5" + " " + "absolute -bottom-1 -right-1 flex items-center justify-center",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "jsx-279157275d4e92a5" + " " + "relative flex h-5 w-5",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "jsx-279157275d4e92a5" + " " + "animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/ui/greeting-banner.tsx",
-                                            lineNumber: 69,
-                                            columnNumber: 29
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "jsx-279157275d4e92a5" + " " + "relative inline-flex rounded-full h-5 w-5 bg-green-500 border-2 border-background"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/ui/greeting-banner.tsx",
-                                            lineNumber: 70,
-                                            columnNumber: 29
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/components/ui/greeting-banner.tsx",
-                                    lineNumber: 68,
-                                    columnNumber: 25
-                                }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 67,
-                                columnNumber: 21
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                        lineNumber: 58,
-                        columnNumber: 17
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "jsx-279157275d4e92a5" + " " + "flex-1 space-y-1",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "jsx-279157275d4e92a5" + " " + "flex items-center gap-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "jsx-279157275d4e92a5" + " " + "px-3 py-1 rounded-full bg-red-600/10 border border-red-600/30 text-[10px] font-black uppercase tracking-[0.2em] text-red-500",
-                                        children: [
-                                            "Logged in as ",
-                                            role
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                                        lineNumber: 78,
-                                        columnNumber: 25
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "jsx-279157275d4e92a5" + " " + "text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted/30 px-3 py-1 rounded-full border border-border",
-                                        children: currentDate
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                                        lineNumber: 81,
-                                        columnNumber: 25
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 77,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "jsx-279157275d4e92a5" + " " + "text-5xl font-black tracking-tighter flex items-center gap-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "jsx-279157275d4e92a5" + " " + "text-foreground/40",
-                                        children: [
-                                            greeting,
-                                            ","
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                                        lineNumber: 87,
-                                        columnNumber: 25
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "jsx-279157275d4e92a5" + " " + "text-foreground",
-                                        children: displayName
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                                        lineNumber: 88,
-                                        columnNumber: 25
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
-                                        initial: {
-                                            rotate: 0
-                                        },
-                                        animate: {
-                                            rotate: [
-                                                0,
-                                                20,
-                                                0,
-                                                20,
-                                                0
-                                            ]
-                                        },
-                                        transition: {
-                                            duration: 2,
-                                            repeat: Infinity,
-                                            repeatDelay: 3
-                                        },
-                                        className: "inline-block"
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                                        lineNumber: 91,
-                                        columnNumber: 25
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 86,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "jsx-279157275d4e92a5" + " " + "text-sm font-medium text-muted-foreground/80 flex items-center gap-2",
-                                children: "Secure connection established. All systems operational."
-                            }, void 0, false, {
-                                fileName: "[project]/components/ui/greeting-banner.tsx",
-                                lineNumber: 100,
-                                columnNumber: 21
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                        lineNumber: 76,
-                        columnNumber: 17
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "jsx-279157275d4e92a5" + " " + "absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-40 h-40 bg-red-600/10 rounded-full blur-3xl pointer-events-none"
-                    }, void 0, false, {
-                        fileName: "[project]/components/ui/greeting-banner.tsx",
-                        lineNumber: 106,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/ui/greeting-banner.tsx",
-                lineNumber: 53,
+                lineNumber: 48,
                 columnNumber: 13
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                id: "279157275d4e92a5",
-                children: "@keyframes shimmer{to{transform:translate(100%)}}"
-            }, void 0, false, void 0, this)
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex flex-col",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-base font-semibold text-foreground leading-tight",
+                        children: [
+                            greeting,
+                            ", ",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "text-red-500",
+                                children: displayName
+                            }, void 0, false, {
+                                fileName: "[project]/components/ui/greeting-banner.tsx",
+                                lineNumber: 61,
+                                columnNumber: 33
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/ui/greeting-banner.tsx",
+                        lineNumber: 60,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-xs text-muted-foreground",
+                        children: [
+                            role,
+                            " · ",
+                            currentDate
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/ui/greeting-banner.tsx",
+                        lineNumber: 63,
+                        columnNumber: 17
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ui/greeting-banner.tsx",
+                lineNumber: 59,
+                columnNumber: 13
+            }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/ui/greeting-banner.tsx",
-        lineNumber: 44,
+        lineNumber: 41,
         columnNumber: 9
     }, this);
 }

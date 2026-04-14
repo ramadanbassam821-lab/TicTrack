@@ -1,265 +1,100 @@
-[00:00:02.140] Server  LOG      ✓ Ready in 1396ms
-[00:00:08.829] Server  LOG      ○ Compiling / ...
-[00:00:12.576] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:12.785] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:12.785] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:12.785] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226896931} /_vercel/insights/view
-[00:00:23.693] Server  LOG      ○ Compiling /student ...
-[00:00:29.801] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:30.568] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:30.568] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:00:30.568] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226914715} /_vercel/insights/view
-[00:00:32.677] Browser ERROR   Error fetching tickets: {}
-[00:00:37.679] Browser ERROR   Error fetching tickets: {}
-[00:00:42.315] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:42.479] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:42.479] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:42.480] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226926613} /_vercel/insights/view
-[00:00:49.023] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:49.411] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:49.411] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:00:49.411] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226933548} /_vercel/insights/view
-[00:00:51.707] Browser ERROR   Error fetching tickets: {}
-[00:00:58.712] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:59.112] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:59.112] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:59.112] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226943246} /_vercel/insights/view
-[00:01:09.143] Server  LOG      ○ Compiling /it ...
-[00:01:10.870] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:11.752] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:01:11.752] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/it","route":"/it"}
-[00:01:11.752] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/it?user=admin color: rgb(120, 120, 120) color: inherit {"dp":"/it","o":"http://localhost:3000/it?user=admin","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773226955887} /_vercel/insights/view
-[00:01:13.816] Browser ERROR   Failed to fetch tags: {}
-[00:01:13.816] Browser ERROR   Error fetching tickets: {}
-[00:01:13.816] Browser ERROR   Failed to fetch analytics: {}
-[00:01:21.232] Browser ERROR   Error fetching tickets: {}
-[00:01:27.384] Browser ERROR   Error fetching tickets: {}
-[00:01:32.380] Browser ERROR   Error fetching tickets: {}
-[00:01:36.357] Browser ERROR   Error fetching tickets: {}
-[00:01:41.222] Browser ERROR   Error fetching tickets: {}
-[00:01:41.491] Browser ERROR   Failed to fetch analytics: {}
-[00:01:46.228] Browser ERROR   Error fetching tickets: {}
-[00:01:51.225] Browser ERROR   Error fetching tickets: {}
-[00:01:56.343] Browser ERROR   Error fetching tickets: {}
-[00:02:01.231] Browser ERROR   Error fetching tickets: {}
-[00:02:06.306] Browser ERROR   Error fetching tickets: {}
-[00:02:11.241] Browser ERROR   Error fetching tickets: {}
-[00:02:11.504] Browser ERROR   Failed to fetch analytics: {}
-[00:02:16.242] Browser ERROR   Error fetching tickets: {}
-[00:02:21.231] Browser ERROR   Error fetching tickets: {}
-[00:02:26.247] Browser ERROR   Error fetching tickets: {}
-[00:02:31.236] Browser ERROR   Error fetching tickets: {}
-[00:02:36.232] Browser ERROR   Error fetching tickets: {}
-[00:02:41.235] Browser ERROR   Error fetching tickets: {}
-[00:02:41.498] Browser ERROR   Failed to fetch analytics: {}
-[00:02:46.262] Browser ERROR   Error fetching tickets: {}
-[00:02:51.243] Browser ERROR   Error fetching tickets: {}
-[00:02:56.246] Browser ERROR   Error fetching tickets: {}
-[00:03:01.242] Browser ERROR   Error fetching tickets: {}
-[00:03:06.265] Browser ERROR   Error fetching tickets: {}
-[00:03:11.383] Browser ERROR   Error fetching tickets: {}
-[00:03:11.501] Browser ERROR   Failed to fetch analytics: {}
-[00:03:16.243] Browser ERROR   Error fetching tickets: {}
-[00:03:21.255] Browser ERROR   Error fetching tickets: {}
-[00:03:26.231] Browser ERROR   Error fetching tickets: {}
-[00:03:31.241] Browser ERROR   Error fetching tickets: {}
-[00:03:36.252] Browser ERROR   Error fetching tickets: {}
-[00:03:41.245] Browser ERROR   Error fetching tickets: {}
-[00:03:41.508] Browser ERROR   Failed to fetch analytics: {}
-[00:03:46.325] Browser ERROR   Error fetching tickets: {}
-[00:03:51.221] Browser ERROR   Error fetching tickets: {}
-[00:03:56.231] Browser ERROR   Error fetching tickets: {}
-[00:04:01.232] Browser ERROR   Error fetching tickets: {}
-[00:04:06.233] Browser ERROR   Error fetching tickets: {}
-[00:04:11.246] Browser ERROR   Error fetching tickets: {}
-[00:04:11.507] Browser ERROR   Failed to fetch analytics: {}
-[00:04:16.249] Browser ERROR   Error fetching tickets: {}
-[00:04:20.290] Browser ERROR   Error fetching common issues: {}
-[00:04:20.552] Browser ERROR   Error fetching tickets: {}
-[00:04:21.240] Browser ERROR   Error fetching common issues: {}
-[00:04:22.645] Browser ERROR   Failed to fetch tags: {}
-[00:04:24.209] Browser ERROR   Failed to fetch tags: {}
-[00:04:25.002] Browser ERROR   Error fetching tickets: {}
-[00:04:31.240] Browser ERROR   Error fetching tickets: {}
-[00:04:36.238] Browser ERROR   Error fetching tickets: {}
-[00:04:36.506] Browser ERROR   Error fetching common issues: {}
-[00:04:37.267] Browser ERROR   Failed to fetch tags: {}
-[00:04:38.289] Browser ERROR   Error fetching common issues: {}
-[00:04:38.854] Browser ERROR   Failed to fetch tags: {}
-[00:04:39.630] Browser ERROR   Error fetching tickets: {}
-[00:04:43.736] Browser ERROR   Failed to fetch analytics: {}
-[00:04:44.002] Browser ERROR   Error fetching tickets: {}
-[00:04:51.226] Browser ERROR   Error fetching tickets: {}
-[00:04:56.210] Browser ERROR   Error fetching tickets: {}
-[00:05:01.236] Browser ERROR   Error fetching tickets: {}
-[00:05:06.243] Browser ERROR   Error fetching tickets: {}
-[00:05:11.240] Browser ERROR   Error fetching tickets: {}
-[00:05:11.503] Browser ERROR   Failed to fetch analytics: {}
-[00:05:16.233] Browser ERROR   Error fetching tickets: {}
-[00:05:21.238] Browser ERROR   Error fetching tickets: {}
-[00:05:26.235] Browser ERROR   Error fetching tickets: {}
-[00:05:31.233] Browser ERROR   Error fetching tickets: {}
-[00:05:36.246] Browser ERROR   Error fetching tickets: {}
-[00:05:41.229] Browser ERROR   Error fetching tickets: {}
-[00:05:41.495] Browser ERROR   Failed to fetch analytics: {}
-[00:05:46.244] Browser ERROR   Error fetching tickets: {}
-[00:05:51.271] Browser ERROR   Error fetching tickets: {}
-[00:05:56.236] Browser ERROR   Error fetching tickets: {}
-[00:06:01.236] Browser ERROR   Error fetching tickets: {}
-[00:06:06.233] Browser ERROR   Error fetching tickets: {}
-[00:06:11.233] Browser ERROR   Error fetching tickets: {}
-[00:06:11.486] Browser ERROR   Failed to fetch analytics: {}
-[00:06:16.238] Browser ERROR   Error fetching tickets: {}
-[00:06:21.226] Browser ERROR   Error fetching tickets: {}
-[00:06:21.486] Browser ERROR   Error fetching common issues: {}
-[00:06:23.455] Browser ERROR   Error fetching common issues: {}
-[00:06:23.847] Browser ERROR   Failed to fetch tags: {}
-[00:06:25.885] Browser ERROR   Failed to fetch tags: {}
-[00:06:26.315] Browser ERROR   Error fetching tickets: {}
-[00:06:30.198] Browser ERROR   Error fetching tickets: {}
-[00:06:30.390] Browser ERROR   Error fetching tickets: {}
-[00:06:36.363] Browser ERROR   Error fetching tickets: {}
-[00:06:41.275] Browser ERROR   Error fetching tickets: {}
-[00:06:41.497] Browser ERROR   Failed to fetch analytics: {}
-[00:06:46.302] Browser ERROR   Error fetching tickets: {}
-[00:06:51.296] Browser ERROR   Error fetching tickets: {}
-[00:06:56.249] Browser ERROR   Error fetching tickets: {}
-[00:07:01.252] Browser ERROR   Error fetching tickets: {}
-[00:07:06.228] Browser ERROR   Error fetching tickets: {}
-[00:07:11.237] Browser ERROR   Error fetching tickets: {}
-[00:07:11.496] Browser ERROR   Failed to fetch analytics: {}
-[00:07:16.243] Browser ERROR   Error fetching tickets: {}
-[00:07:21.238] Browser ERROR   Error fetching tickets: {}
-[00:07:26.239] Browser ERROR   Error fetching tickets: {}
-[00:07:31.236] Browser ERROR   Error fetching tickets: {}
-[00:07:36.244] Browser ERROR   Error fetching tickets: {}
-[00:07:41.216] Browser ERROR   Error fetching tickets: {}
-[00:07:41.483] Browser ERROR   Failed to fetch analytics: {}
-[00:07:46.225] Browser ERROR   Error fetching tickets: {}
-[00:07:51.224] Browser ERROR   Error fetching tickets: {}
-[00:07:56.238] Browser ERROR   Error fetching tickets: {}
-[00:08:01.242] Browser ERROR   Error fetching tickets: {}
-[00:08:06.237] Browser ERROR   Error fetching tickets: {}
-[00:08:11.248] Browser ERROR   Error fetching tickets: {}
-[00:08:11.512] Browser ERROR   Failed to fetch analytics: {}
-[00:08:16.233] Browser ERROR   Error fetching tickets: {}
-[00:08:21.244] Browser ERROR   Error fetching tickets: {}
-[00:08:26.254] Browser ERROR   Error fetching tickets: {}
-[00:08:31.258] Browser ERROR   Error fetching tickets: {}
-[00:08:36.243] Browser ERROR   Error fetching tickets: {}
-[00:08:41.236] Browser ERROR   Error fetching tickets: {}
-[00:08:41.507] Browser ERROR   Failed to fetch analytics: {}
-[00:08:46.231] Browser ERROR   Error fetching tickets: {}
-[00:08:51.237] Browser ERROR   Error fetching tickets: {}
-[00:08:56.315] Browser ERROR   Error fetching tickets: {}
-[00:09:01.228] Browser ERROR   Error fetching tickets: {}
-[00:09:06.233] Browser ERROR   Error fetching tickets: {}
-[00:09:11.231] Browser ERROR   Error fetching tickets: {}
-[00:09:11.483] Browser ERROR   Failed to fetch analytics: {}
-[00:09:16.229] Browser ERROR   Error fetching tickets: {}
-[00:09:21.240] Browser ERROR   Error fetching tickets: {}
-[00:09:26.231] Browser ERROR   Error fetching tickets: {}
-[00:09:31.238] Browser ERROR   Error fetching tickets: {}
-[00:09:36.234] Browser ERROR   Error fetching tickets: {}
-[00:09:41.226] Browser ERROR   Error fetching tickets: {}
-[00:09:41.496] Browser ERROR   Failed to fetch analytics: {}
-[00:09:46.230] Browser ERROR   Error fetching tickets: {}
-[00:09:51.494] Browser ERROR   Error fetching tickets: {}
-[00:09:56.288] Browser ERROR   Error fetching tickets: {}
-[00:10:01.378] Browser ERROR   Error fetching tickets: {}
-[00:10:06.892] Browser ERROR   Error fetching tickets: {}
-[00:10:11.459] Browser ERROR   Error fetching tickets: {}
-[00:10:11.677] Browser ERROR   Failed to fetch analytics: {}
-[00:10:16.363] Browser ERROR   Error fetching tickets: {}
-[00:10:21.349] Browser ERROR   Error fetching tickets: {}
-[00:10:26.379] Browser ERROR   Error fetching tickets: {}
-[00:10:31.379] Browser ERROR   Error fetching tickets: {}
-[00:10:37.376] Browser ERROR   Error fetching tickets: {}
-[00:10:42.379] Browser ERROR   Error fetching tickets: {}
-[00:10:42.379] Browser ERROR   Failed to fetch analytics: {}
-[00:10:47.386] Browser ERROR   Error fetching tickets: {}
-[00:10:52.385] Browser ERROR   Error fetching tickets: {}
-[00:10:57.378] Browser ERROR   Error fetching tickets: {}
-[00:11:02.385] Browser ERROR   Error fetching tickets: {}
-[00:11:07.380] Browser ERROR   Error fetching tickets: {}
-[00:11:12.381] Browser ERROR   Error fetching tickets: {}
-[00:11:12.381] Browser ERROR   Failed to fetch analytics: {}
-[00:11:17.378] Browser ERROR   Error fetching tickets: {}
-[00:11:22.375] Browser ERROR   Error fetching tickets: {}
-[00:11:27.382] Browser ERROR   Error fetching tickets: {}
-[00:11:32.379] Browser ERROR   Error fetching tickets: {}
-[00:11:58.375] Browser ERROR   Error fetching tickets: {}
-[00:11:58.376] Browser ERROR   Failed to fetch analytics: {}
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:00:03.474] Server  LOG      ✓ Ready in 2.4s
+[00:00:11.081] Server  LOG      ○ Compiling / ...
+[00:00:17.328] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:29.327] Browser LOG     [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again.
+[00:02:03.421] Server  LOG      ○ Compiling /student ...
+[00:02:05.234] Server  ERROR   Node.js fs rename failed after 101 retries with error Error: EPERM: operation not permitted, rename 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json.tmp.95jjhu1pjhn' -> 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json'
+[00:02:05.248] Server  ERROR   C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\node_modules\next\dist\lib\fs\rename.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:02:05.257] Server  ERROR    ⨯ Error: EPERM: operation not permitted, rename 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json.tmp.95jjhu1pjhn' -> 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json'
+[00:02:07.380] Browser ERROR   uncaughtError: Error: EPERM: operation not permitted, rename 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json.tmp.95jjhu1pjhn' -> 'C:\Users\abdullah.younes\Desktop\ITProject\TicTrack\client\.next\dev\build-manifest.json'
+[00:04:08.173] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:11.977] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:13.543] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:13.543] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:04:13.543] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1776166009379} /_vercel/insights/view
+[00:04:15.117] Browser ERROR   Error fetching tickets: {}
+[00:04:24.204] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:24.451] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:24.451] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:04:24.451] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1776166020309} /_vercel/insights/view
+[00:04:52.092] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:52.651] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:52.651] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:04:52.651] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1776166048507} /_vercel/insights/view
+[00:04:54.827] Browser ERROR   Error fetching tickets: {}
+[00:04:59.831] Browser ERROR   Error fetching tickets: {}
+[00:05:04.821] Browser ERROR   Error fetching tickets: {}
+[00:05:09.824] Browser ERROR   Error fetching tickets: {}
+[00:05:14.831] Browser ERROR   Error fetching tickets: {}
+[00:05:15.099] Browser ERROR   Error fetching common issues: {}
+[00:05:16.171] Browser ERROR   Error fetching common issues: {}
+[00:05:19.833] Browser ERROR   Error fetching tickets: {}
+[00:05:24.831] Browser ERROR   Error fetching tickets: {}
+[00:05:29.815] Browser ERROR   Error fetching tickets: {}
+[00:05:35.783] Browser ERROR   Error fetching tickets: {}
+[00:05:39.818] Browser ERROR   Error fetching tickets: {}
+[00:05:46.000] Browser ERROR   Error fetching tickets: {}
+[00:05:49.791] Browser ERROR   Error fetching tickets: {}
+[00:05:56.322] Browser ERROR   Error fetching tickets: {}
+[00:06:01.326] Browser ERROR   Error fetching tickets: {}
+[00:06:06.316] Browser ERROR   Error fetching tickets: {}
+[00:06:11.321] Browser ERROR   Error fetching tickets: {}
+[00:06:16.331] Browser ERROR   Error fetching tickets: {}
+[00:06:21.325] Browser ERROR   Error fetching tickets: {}
+[00:06:28.325] Browser ERROR   Error fetching tickets: {}
+[00:06:31.330] Browser ERROR   Error fetching tickets: {}
+[00:06:36.322] Browser ERROR   Error fetching tickets: {}
+[00:06:41.324] Browser ERROR   Error fetching tickets: {}
+[00:06:46.317] Browser ERROR   Error fetching tickets: {}
+[00:06:51.328] Browser ERROR   Error fetching tickets: {}
+[00:07:17.330] Browser ERROR   Error fetching tickets: {}
+[00:07:42.538] Browser ERROR   Error fetching tickets: {}
+[00:07:42.804] Browser ERROR   Error fetching tickets: {}
+[00:07:49.828] Browser ERROR   Error fetching tickets: {}
+[00:07:56.319] Browser ERROR   Error fetching tickets: {}
+[00:08:01.322] Browser ERROR   Error fetching tickets: {}
+[00:08:06.317] Browser ERROR   Error fetching tickets: {}
+[00:08:11.331] Browser ERROR   Error fetching tickets: {}
+[00:08:16.329] Browser ERROR   Error fetching tickets: {}
+[00:08:21.319] Browser ERROR   Error fetching tickets: {}
+[00:08:25.316] Browser ERROR   Error fetching tickets: {}
+[00:12:51.555] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:51.981] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:12:51.981] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:12:51.981] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1776166528053} /_vercel/insights/view
+[00:12:55.042] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:12:20.365] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+[00:12:56.096] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
        height and width.
-[00:19:15.977] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:16.389] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:19:16.389] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:19:16.389] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773228040471} /_vercel/insights/view
-[00:19:27.261] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.102] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
-       please check the style of container, or the props width(100%) and height(100%),
-       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
-       height and width.
-[00:19:28.290] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:19:28.290] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
-[00:19:28.290] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1773228052460} /_vercel/insights/view
-[00:20:29.873] Server  LOG      ✓ Compiled in 489ms
+[00:12:56.200] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:12:56.200] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/student","route":"/student"}
+[00:12:56.200] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/student?email=student%40it.com color: rgb(120, 120, 120) color: inherit {"dp":"/student","o":"http://localhost:3000/student?email=student%40it.com","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1776166532279} /_vercel/insights/view
