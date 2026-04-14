@@ -295,7 +295,7 @@ export default function ITDashboard() {
                 onClick={() => setViewMode("feed")}
                 className={cn(
                   "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
-                  viewMode === 'feed' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:bg-background/50"
+                  viewMode === 'feed' ? "bg-background text-foreground" : "text-muted-foreground hover:bg-background/50"
                 )}
               >
                 <Search className="w-4 h-4" />
@@ -307,7 +307,7 @@ export default function ITDashboard() {
                 onClick={() => setViewMode("protocols")}
                 className={cn(
                   "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
-                  viewMode === 'protocols' ? "bg-red-600 text-white shadow-lg shadow-red-600/20" : "text-muted-foreground hover:bg-red-600/10 hover:text-red-500"
+                  viewMode === 'protocols' ? "bg-red-600 text-white shadow-red-600/20" : "text-muted-foreground hover:bg-red-600/10 hover:text-red-500"
                 )}
               >
                 <Layers className="w-4 h-4" />
@@ -387,7 +387,7 @@ export default function ITDashboard() {
 
                     {isInitialLoading ? (
                       <div className="flex flex-col items-center justify-center py-32 gap-6">
-                        <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin shadow-[0_0_20px_rgba(220,38,38,0.2)]" />
+                        <div className="w-16 h-16 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin" />
                         <p className="font-black text-muted-foreground uppercase tracking-[0.3em]">Decrypting Data Streams...</p>
                       </div>
                     ) : filteredTickets.length === 0 ? (

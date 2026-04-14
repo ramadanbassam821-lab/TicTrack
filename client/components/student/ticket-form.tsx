@@ -416,8 +416,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     <div className="flex flex-col lg:flex-row gap-8 items-start">
       {showSuccess && (
         <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none animate-in fade-in duration-300 backdrop-blur-sm bg-black/10">
-          <div className="bg-card border-2 border-primary rounded-3xl shadow-[0_0_50px_rgba(239,68,68,0.3)] p-12 flex flex-col items-center gap-6 animate-in zoom-in-95 duration-300 pointer-events-auto">
-            <div className="w-24 h-24 rounded-full bg-green-100 dark:bg-green-500/10 flex items-center justify-center mb-2 shadow-inner">
+          <div className="bg-card border-2 border-primary rounded-3xl p-12 flex flex-col items-center gap-6 animate-in zoom-in-95 duration-300 pointer-events-auto">
+            <div className="w-24 h-24 rounded-full bg-green-100 dark:bg-green-500/10 flex items-center justify-center mb-2">
               <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
             </div>
             <div className="text-center">
@@ -430,7 +430,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
 
       {showPermissionModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-          <Card className="w-full max-w-sm border-2 border-primary/20 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
+          <Card className="w-full max-w-sm border-2 border-primary/20 animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
             <CardHeader className="text-center pb-2">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary/20">
                 <ShieldCheck className="w-8 h-8 text-primary animate-pulse" />
@@ -486,7 +486,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                 )}>
                   <div className={cn(
                     "w-10 h-10 rounded-full flex items-center justify-center font-black transition-all",
-                    currentStep === step.number ? "bg-primary text-white shadow-lg" : "bg-muted text-muted-foreground"
+                    currentStep === step.number ? "bg-primary text-white" : "bg-muted text-muted-foreground"
                   )}>
                     {currentStep > step.number ? <Check className="w-5 h-5" /> : step.icon}
                   </div>
@@ -553,7 +553,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                         key={s}
                         className={cn(
                           "h-1.5 w-8 rounded-full transition-all duration-500",
-                          currentStep >= s ? "bg-primary shadow-[0_0_10px_rgba(239,68,68,0.3)]" : "bg-muted"
+                          currentStep >= s ? "bg-primary" : "bg-muted"
                         )}
                       />
                     ))}
@@ -585,7 +585,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   onClick={onMainAction}
                   disabled={loading}
                   className={cn(
-                    "h-12 px-8 text-xs font-black bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 rounded-xl transition-all active:scale-95 gap-3",
+                    "h-12 px-8 text-xs font-black bg-primary text-white hover:bg-primary/90 rounded-xl transition-all active:scale-95 gap-3",
                     currentStep === 3 && "bg-red-600 hover:bg-red-500"
                   )}
                 >
@@ -616,8 +616,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                     <p className="text-xl text-muted-foreground font-bold">Verify your identity to proceed with support.</p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
-                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl">
                       <User className="w-6 h-6" />
                     </div>
                     <FormField
@@ -627,7 +627,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                         <FormItem className="space-y-3">
                           <FormLabel className="text-lg font-black tracking-tight">Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all shadow-inner bg-muted/20" {...field} />
+                            <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all bg-muted/20" {...field} />
                           </FormControl>
                           <FormMessage className="font-bold" />
                         </FormItem>
@@ -742,8 +742,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                     <p className="text-xl text-muted-foreground font-bold">We need to identify the exact hardware you're using.</p>
                   </div>
 
-                  <div className="space-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative">
-                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                  <div className="space-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl">
                       <Settings className="w-6 h-6" />
                     </div>
 
@@ -761,13 +761,13 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                                 className={cn(
                                   "cursor-pointer border-3 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 transition-all duration-500 group",
                                   field.value === device
-                                    ? "border-primary bg-primary/5 shadow-2xl scale-[1.03] z-10"
+                                    ? "border-primary bg-primary/5 scale-[1.03] z-10"
                                     : "border-border hover:border-primary/30 hover:bg-muted/50"
                                 )}
                               >
                                 <div className={cn(
                                   "p-5 rounded-full transition-all duration-500 group-hover:rotate-12",
-                                  field.value === device ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-muted text-muted-foreground"
+                                  field.value === device ? "bg-primary text-white" : "bg-muted text-muted-foreground"
                                 )}>
                                   <Monitor className="w-10 h-10" />
                                 </div>
@@ -807,7 +807,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                                 />
                                 <Button
                                   type="button"
-                                  className="h-20 px-12 font-black bg-primary text-white hover:bg-primary/90 text-2xl shadow-xl shadow-primary/20 border-b-8 border-primary-foreground/20 rounded-2xl transition-all active:translate-y-1 active:border-b-4 disabled:opacity-50"
+                                  className="h-20 px-12 font-black bg-primary text-white hover:bg-primary/90 text-2xl border-b-8 border-primary-foreground/20 rounded-2xl transition-all active:translate-y-1 active:border-b-4 disabled:opacity-50"
                                   onClick={handleGetDeviceInfo}
                                   disabled={isFetchingInfo}
                                 >
@@ -860,8 +860,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   </div>
 
                   { }
-                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm space-y-8 relative">
-                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 space-y-8 relative">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl">
                       <Sparkles className="w-6 h-6" />
                     </div>
 
@@ -876,9 +876,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                           key={pick.label}
                           type="button"
                           onClick={() => handleQuickPick(pick)}
-                          className="text-left p-6 border-3 bg-muted/20 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group flex gap-5 items-center shadow-inner hover:shadow-xl"
+                          className="text-left p-6 border-3 bg-muted/20 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group flex gap-5 items-center "
                         >
-                          <div className="p-4 bg-primary text-white rounded-2xl shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all">
+                          <div className="p-4 bg-primary text-white rounded-2xl group-hover:scale-110 group-hover:rotate-12 transition-all">
                             {pick.icon}
                           </div>
                           <div>
@@ -893,7 +893,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   { }
                   <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
                     { }
-                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-8">
+                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 space-y-8">
                       <div className="space-y-6">
                         <FormField
                           control={form.control}
@@ -964,10 +964,10 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                     </div>
 
                     { }
-                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 shadow-sm space-y-6 flex flex-col">
+                    <div className="bg-card p-8 rounded-[2rem] border-2 border-border/50 space-y-6 flex flex-col">
                       <div className="flex items-center justify-between">
                         <Label className="text-sm font-black text-muted-foreground tracking-widest uppercase">Global Issue Tags</Label>
-                        <span className="text-[10px] bg-primary text-white font-black px-3 py-1 rounded-full shadow-md">{selectedTags.length} SELECTED</span>
+                        <span className="text-[10px] bg-primary text-white font-black px-3 py-1 rounded-full">{selectedTags.length} SELECTED</span>
                       </div>
 
                       <div className="flex gap-2">
@@ -1002,12 +1002,12 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                               className={cn(
                                 "relative px-5 py-2.5 rounded-full text-xs font-black transition-all border-2",
                                 isSelected
-                                  ? "bg-primary border-primary text-white shadow-xl shadow-primary/20 scale-105 z-10"
+                                  ? "bg-primary border-primary text-white scale-105 z-10"
                                   : "bg-card border-border hover:border-primary hover:text-primary active:scale-95"
                               )}
                             >
                               {tag}
-                              {isSelected && <div className="absolute -top-1.5 -right-1.5 bg-white text-primary rounded-full p-0.5 shadow-md border border-primary"><Check className="w-2 h-2 stroke-[4]" /></div>}
+                              {isSelected && <div className="absolute -top-1.5 -right-1.5 bg-white text-primary rounded-full p-0.5 border border-primary"><Check className="w-2 h-2 stroke-[4]" /></div>}
                             </button>
                           )
                         })}
@@ -1017,8 +1017,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                   </div>
 
                   { }
-                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 shadow-sm relative space-y-6">
-                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl shadow-lg">
+                  <div className="bg-card p-10 rounded-[2.5rem] border-2 border-border/50 relative space-y-6">
+                    <div className="absolute -top-3 -left-3 bg-primary text-white p-2 rounded-xl">
                       <MessageSquare className="w-6 h-6" />
                     </div>
                     <FormField
@@ -1030,7 +1030,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                           <FormControl>
                             <Textarea
                               placeholder="Provide as much detail as possible. What happened? When? What steps did you take?"
-                              className="min-h-[220px] text-xl font-bold border-2 rounded-3xl bg-muted/20 p-8 focus-visible:ring-primary/20 transition-all shadow-inner"
+                              className="min-h-[220px] text-xl font-bold border-2 rounded-3xl bg-muted/20 p-8 focus-visible:ring-primary/20 transition-all"
                               {...field}
                             />
                           </FormControl>
@@ -1057,7 +1057,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
       { }
       {showMacHelper && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 backdrop-blur-md p-4 animate-in fade-in">
-          <Card className="w-full max-w-lg relative animate-in slide-in-from-bottom-8 shadow-[0_30px_60px_rgba(0,0,0,0.5)] rounded-[2.5rem] border-4 border-primary/20">
+          <Card className="w-full max-w-lg relative animate-in slide-in-from-bottom-8 rounded-[2.5rem] border-4 border-primary/20">
             <button
               onClick={() => setShowMacHelper(false)}
               className="absolute right-8 top-8 text-muted-foreground hover:text-foreground transition-colors p-2 hover:bg-muted rounded-full"
@@ -1070,15 +1070,15 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
             </CardHeader>
             <CardContent className="p-10 pt-6 space-y-8">
               <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50">
-                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">1</div>
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl">1</div>
                 <p className="text-xl font-bold leading-tight">Search for <code className="bg-black text-white px-3 py-1 rounded-md font-mono text-sm">CMD</code> in the start menu.</p>
               </div>
               <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50 text-primary">
-                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">2</div>
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl">2</div>
                 <p className="text-xl font-bold leading-tight uppercase tracking-tighter">Enter command: <code className="bg-black text-white px-3 py-1 rounded-md font-mono text-sm ml-2">getmac /v</code></p>
               </div>
               <div className="flex gap-6 items-center p-6 bg-muted/40 rounded-2xl border-2 border-border/50">
-                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg">3</div>
+                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-black text-xl">3</div>
                 <p className="text-xl font-bold leading-tight">Copy the <strong>Physical Address</strong> of your Wi-Fi device.</p>
               </div>
             </CardContent>

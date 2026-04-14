@@ -68,7 +68,7 @@ export default function StudentFilterPanel({
             <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-primary/5 to-primary/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000" />
 
             {/* Main Console Container */}
-            <div className="relative bg-white/40 dark:bg-zinc-900/40 backdrop-blur-3xl border border-white/20 dark:border-white/5 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden">
+            <div className="relative bg-white/40 dark:bg-zinc-900/40 backdrop-blur-3xl border border-white/20 dark:border-white/5 rounded-[2.5rem] p-8 overflow-hidden">
                 <div className="space-y-8">
                     {/* Header Command Bar */}
                     <div className="flex flex-col md:flex-row items-center gap-6">
@@ -80,7 +80,7 @@ export default function StudentFilterPanel({
                                 placeholder="EXECUTE SYSTEM SEARCH / ID OR DESCRIPTION..."
                                 value={searchId}
                                 onChange={(e) => onSearchIdChange(e.target.value)}
-                                className="h-16 pl-16 pr-8 bg-white/50 dark:bg-black/50 border-2 border-transparent focus:border-primary/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 shadow-inner"
+                                className="h-16 pl-16 pr-8 bg-white/50 dark:bg-black/50 border-2 border-transparent focus:border-primary/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50"
                             />
                         </div>
 
@@ -105,7 +105,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="ALL LEVELS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="all" className="font-bold">ALL LEVELS</SelectItem>
                                     <SelectItem value="critical" className="text-red-600 font-bold focus:text-red-700">
                                         <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="ALL SECTORS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="all">ALL SECTORS</SelectItem>
                                     <SelectItem value="Software">SOFTWARE</SelectItem>
                                     <SelectItem value="Hardware">HARDWARE</SelectItem>
@@ -163,7 +163,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="ALL STATUS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="all">ALL STATUS</SelectItem>
                                     <SelectItem value="open">OPEN</SelectItem>
                                     <SelectItem value="in-progress">UNDER REPAIR</SelectItem>
@@ -183,7 +183,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="ALL TAGS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="all">ALL TAGS</SelectItem>
                                     {allTags.map(tag => (
                                         <SelectItem key={tag} value={tag.toLowerCase()}>{tag.toUpperCase()}</SelectItem>
@@ -201,7 +201,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="NONE" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="none">NONE</SelectItem>
                                     <SelectItem value="status">STATUS</SelectItem>
                                     <SelectItem value="priority">PRIORITY</SelectItem>
@@ -219,7 +219,7 @@ export default function StudentFilterPanel({
                                 <SelectTrigger className="h-14 bg-white/30 dark:bg-black/30 border border-white/20 dark:border-white/5 hover:bg-white/50 dark:hover:bg-black/50 transition-all rounded-xl font-bold text-xs uppercase">
                                     <SelectValue placeholder="NEWEST FIRST" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 backdrop-blur-2xl">
                                     <SelectItem value="newest">NEWEST FIRST</SelectItem>
                                     <SelectItem value="oldest">OLDEST FIRST</SelectItem>
                                 </SelectContent>
@@ -254,7 +254,7 @@ export default function StudentFilterPanel({
                                         )}
                                     </Button>
                                 </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0 rounded-2xl border-2 shadow-2xl backdrop-blur-2xl" align="end">
+                                <PopoverContent className="w-auto p-0 rounded-2xl border-2 backdrop-blur-2xl" align="end">
                                     <CalendarComponent
                                         mode="range"
                                         selected={{ from: dateRange.from, to: dateRange.to }}

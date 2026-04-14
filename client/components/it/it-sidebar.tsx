@@ -38,7 +38,7 @@ function SidebarItem({ id, label, icon: Icon, active, onClick, count, urgent }: 
             className={cn(
                 "w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden",
                 active
-                    ? "bg-red-600 text-white shadow-[0_10px_20px_rgba(220,38,38,0.3)]"
+                    ? "bg-red-600 text-white"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
             )}
         >
@@ -111,7 +111,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
             )}>
                 <div className="p-8">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg shadow-red-600/20 overflow-hidden">
+                        <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-red-600/20 overflow-hidden">
                             <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
                         </div>
                         <div>

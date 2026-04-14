@@ -81,7 +81,7 @@ export default function ITFilterPanel({
             <div className="absolute -inset-1 bg-gradient-to-r from-red-600/20 via-red-900/5 to-red-600/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000" />
 
             {/* Main Console Container */}
-            <div className="relative bg-card/40 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden text-foreground">
+            <div className="relative bg-card/40 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 overflow-hidden text-foreground">
                 <div className="space-y-8">
                     {/* Header Command Bar */}
                     <div className="flex flex-col md:flex-row items-center gap-6">
@@ -93,7 +93,7 @@ export default function ITFilterPanel({
                                 placeholder="ACCESS GLOBAL LOGS / EXECUTE SIGNAL SEARCH..."
                                 value={searchQuery}
                                 onChange={(e) => onSearchChange(e.target.value)}
-                                className="h-16 pl-16 pr-8 bg-muted/60 border-2 border-transparent focus:border-red-600/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 shadow-inner text-foreground"
+                                className="h-16 pl-16 pr-8 bg-muted/60 border-2 border-transparent focus:border-red-600/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50 text-foreground"
                             />
                         </div>
 
@@ -118,7 +118,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="ALL LEVELS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="all" className="font-bold text-muted-foreground focus:text-foreground">ALL LEVELS</SelectItem>
                                     <SelectItem value="critical" className="text-red-500 font-bold focus:text-red-400">
                                         <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="ALL SECTORS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL SECTORS</SelectItem>
                                     <SelectItem value="Software" className="text-muted-foreground focus:text-foreground">SOFTWARE</SelectItem>
                                     <SelectItem value="Hardware" className="text-muted-foreground focus:text-foreground">HARDWARE</SelectItem>
@@ -176,7 +176,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="ALL GRADES" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL GRADES</SelectItem>
                                     <SelectItem value="Junior" className="text-muted-foreground focus:text-foreground">JUNIOR</SelectItem>
                                     <SelectItem value="Wheeler" className="text-muted-foreground focus:text-foreground">WHEELER</SelectItem>
@@ -194,7 +194,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="ALL TAGS" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="all" className="text-muted-foreground focus:text-foreground font-bold">ALL TAGS</SelectItem>
                                     {availableTags.map(tag => (
                                         <SelectItem key={tag} value={tag.toLowerCase()} className="text-muted-foreground focus:text-foreground">{tag.toUpperCase()}</SelectItem>
@@ -214,7 +214,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="NEWEST FIRST" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="newest" className="text-muted-foreground focus:text-foreground font-bold">NEWEST FIRST</SelectItem>
                                     <SelectItem value="oldest" className="text-muted-foreground focus:text-foreground font-bold">OLDEST FIRST</SelectItem>
                                 </SelectContent>
@@ -230,7 +230,7 @@ export default function ITFilterPanel({
                                 <SelectTrigger className="h-14 bg-muted/30 border border-border/50 hover:bg-muted/50 transition-all rounded-xl font-bold text-xs uppercase text-foreground">
                                     <SelectValue placeholder="NONE" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl">
+                                <SelectContent className="rounded-xl border-2 border-border bg-popover backdrop-blur-2xl">
                                     <SelectItem value="none" className="text-muted-foreground focus:text-foreground font-bold">NONE</SelectItem>
                                     <SelectItem value="status" className="text-muted-foreground focus:text-foreground uppercase">STATUS</SelectItem>
                                     <SelectItem value="priority" className="text-muted-foreground focus:text-foreground uppercase">THREAT</SelectItem>
@@ -268,7 +268,7 @@ export default function ITFilterPanel({
                                         )}
                                     </Button>
                                 </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0 rounded-2xl border-2 border-border bg-popover shadow-2xl backdrop-blur-2xl" align="end">
+                                <PopoverContent className="w-auto p-0 rounded-2xl border-2 border-border bg-popover backdrop-blur-2xl" align="end">
                                     <CalendarComponent
                                         mode="range"
                                         selected={{ from: dateRange.from, to: dateRange.to }}

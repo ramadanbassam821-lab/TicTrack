@@ -1,11 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import { Inter, Roboto, JetBrains_Mono } from "next/font/google"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const roboto = Roboto({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--font-roboto" })
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
   title: "TikTrack - Device Support Portal",
@@ -18,6 +17,8 @@ export const metadata: Metadata = {
   },
 }
 
+import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
 import Fireworks from "@/components/ui/fireworks"
 import { UserThemeProvider } from "@/components/theme-provider"
 
@@ -28,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans antialiased`}>
+      <body className={`${inter.variable} ${roboto.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <UserThemeProvider
           attribute="class"
           defaultTheme="dark"

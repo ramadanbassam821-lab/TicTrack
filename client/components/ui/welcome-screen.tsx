@@ -10,7 +10,6 @@ export function WelcomeScreen() {
 
     useEffect(() => {
         setMounted(true)
-        
         // Check if already shown in this session
         const hasShown = sessionStorage.getItem("welcomeShown")
         if (hasShown) {

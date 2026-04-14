@@ -58,7 +58,7 @@ export default function AdminFilterPanel({
                         <div className="h-14 bg-zinc-900 p-1.5 rounded-2xl border-2 border-zinc-800 flex items-center">
                             <button
                                 onClick={() => onStatusFilterChange('all')}
-                                className={`px-4 h-full rounded-xl text-xs font-black uppercase tracking-wider transition-all ${statusFilter === 'all' ? 'bg-zinc-800 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                className={`px-4 h-full rounded-xl text-xs font-black uppercase tracking-wider transition-all ${statusFilter === 'all' ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
                             >
                                 All
                             </button>

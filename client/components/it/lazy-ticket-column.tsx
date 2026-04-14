@@ -73,7 +73,7 @@ export function LazyTicketColumn({
                 ) : (
                     <>
                         {visibleTickets.map(ticket => (
-                            <Card key={ticket.id} className="hover:shadow-md transition-shadow cursor-pointer">
+                            <Card key={ticket.id} className=" transition-shadow cursor-pointer">
                                 <CardHeader
                                     className="pb-3 cursor-pointer"
                                     onClick={() => setExpandedTicket(expandedTicket === ticket.id ? null : ticket.id)}

@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/approval/page": "app/admin/approval/page.js",
+  "/admin/history/page": "app/admin/history/page.js",
+  "/admin/overview/page": "app/admin/overview/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/device-info/route": "app/api/device-info/route.js",
+  "/it/page": "app/it/page.js",
+  "/it/update/[id]/page": "app/it/update/[id]/page.js",
+  "/page": "app/page.js",
+  "/student/new-ticket/page": "app/student/new-ticket/page.js",
+  "/student/page": "app/student/page.js"
+}

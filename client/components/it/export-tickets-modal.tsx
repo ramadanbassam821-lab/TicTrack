@@ -111,7 +111,7 @@ export default function ExportTicketsModal({ isOpen, onClose, tickets }: ExportT
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-3xl border-2 border-border/50 text-foreground p-0 gap-0 overflow-hidden shadow-2xl rounded-3xl">
+            <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-3xl border-2 border-border/50 text-foreground p-0 gap-0 overflow-hidden rounded-3xl">
                 <DialogHeader className="p-6 border-b border-border/50 bg-muted/20">
                     <div className="flex items-center gap-4">
                         <div className="p-3 rounded-2xl bg-green-500/10 border border-green-500/20">
@@ -188,7 +188,7 @@ export default function ExportTicketsModal({ isOpen, onClose, tickets }: ExportT
                     <Button
                         onClick={handleExport}
                         disabled={selectedColumns.size === 0}
-                        className="bg-green-600 hover:bg-green-700 text-white font-black text-xs uppercase tracking-widest px-8 shadow-lg shadow-green-600/20"
+                        className="bg-green-600 hover:bg-green-700 text-white font-black text-xs uppercase tracking-widest px-8 shadow-green-600/20"
                     >
                         <Download className="w-4 h-4 mr-2" />
                         Download CSV

@@ -42,28 +42,28 @@ const statusConfig: Record<
   open: {
     label: "OPEN / DISPATCHED",
     icon: <AlertCircle className="w-5 h-5 text-red-600" />,
-    className: "border-red-600/30 bg-red-50/50 dark:bg-red-950/20 shadow-[0_10px_30px_rgba(239,68,68,0.1)]",
+    className: "border-red-600/30 bg-red-50/50 dark:bg-red-950/20",
     textColor: "text-red-700 dark:text-red-400",
     dotColor: "bg-red-600",
   },
   reopened: {
     label: "REOPENED",
     icon: <RotateCcw className="w-5 h-5 text-purple-600" />,
-    className: "border-purple-600/30 bg-purple-50/50 dark:bg-purple-950/20 shadow-[0_10px_30px_rgba(147,51,234,0.1)]",
+    className: "border-purple-600/30 bg-purple-50/50 dark:bg-purple-950/20",
     textColor: "text-purple-700 dark:text-purple-400",
     dotColor: "bg-purple-600",
   },
   assigned: {
     label: "ASSIGNED",
     icon: <User className="w-5 h-5 text-orange-600" />,
-    className: "border-orange-600/30 bg-orange-50/50 dark:bg-orange-950/20 shadow-[0_10px_30px_rgba(234,88,12,0.1)]",
+    className: "border-orange-600/30 bg-orange-50/50 dark:bg-orange-950/20",
     textColor: "text-orange-700 dark:text-orange-400",
     dotColor: "bg-orange-600",
   },
   "in-progress": {
     label: "UNDER REPAIR",
     icon: <Wrench className="w-5 h-5 text-zinc-900 dark:text-white" />,
-    className: "border-black/20 bg-zinc-50 dark:bg-zinc-900 shadow-[0_10px_30px_rgba(0,0,0,0.15)]",
+    className: "border-black/20 bg-zinc-50 dark:bg-zinc-900",
     textColor: "text-zinc-900 dark:text-white",
     dotColor: "bg-zinc-900 dark:bg-white",
   },
@@ -77,7 +77,7 @@ const statusConfig: Record<
   resolved: {
     label: "RESOLVED / READY",
     icon: <CheckCircle2 className="w-5 h-5 text-green-600" />,
-    className: "border-green-600/30 bg-green-50/50 dark:bg-green-950/20 shadow-[0_10px_30px_rgba(34,197,94,0.1)]",
+    className: "border-green-600/30 bg-green-50/50 dark:bg-green-950/20",
     textColor: "text-green-700 dark:text-green-400",
     dotColor: "bg-green-600",
   },
@@ -145,7 +145,7 @@ export default function TicketList({ filteredTickets, onEdit, groupBy, isLoading
         <Card className="border-4 border-dashed border-border/50 bg-muted/20 rounded-[3rem]">
           <CardContent className="py-24">
             <div className="text-center flex flex-col items-center gap-6">
-              <div className="w-24 h-24 bg-card rounded-3xl flex items-center justify-center shadow-xl border-2 border-border/50">
+              <div className="w-24 h-24 bg-card rounded-3xl flex items-center justify-center border-2 border-border/50">
                 <Search className="w-12 h-12 text-muted-foreground" />
               </div>
               <h2 className="text-3xl font-black text-foreground tracking-tighter">NO MATCHING DISPATCHES</h2>
@@ -223,7 +223,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
     <LazyTicketItem key={ticket.id} minHeight={500}>
       <Card
         className={cn(
-          "border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden group hover:scale-[1.01] hover:shadow-2xl relative",
+          "border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden group hover:scale-[1.01]  relative font-roboto",
           status.className
         )}
         style={{ animationDelay: `${(index % 20) * 50}ms` }}
@@ -234,9 +234,9 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
         <CardContent className="p-10 relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-10">
             <div className="flex items-center gap-6">
-              <div className="h-20 w-20 bg-black text-white rounded-3xl flex flex-col items-center justify-center shadow-2xl border-b-6 border-white/20">
+              <div className="h-20 w-20 bg-black text-white rounded-3xl flex flex-col items-center justify-center border-b-6 border-white/20">
                 <span className="text-[10px] font-black opacity-60">ID#</span>
-                <span className="text-2xl font-black leading-none">{ticket.id.split('-')[1]}</span>
+                <span className="text-2xl font-black leading-none font-mono">{ticket.id.split('-')[1]}</span>
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-2">
@@ -244,17 +244,17 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
                   <h3 className={cn("text-xs font-black tracking-widest uppercase", status.textColor)}>{status.label}</h3>
                 </div>
                 <div className="text-3xl font-black text-zinc-900 dark:text-white tracking-tighter">
-                  Repair Ticket <span className="text-zinc-400 font-bold">#{ticket.id}</span>
+                  Repair Ticket <span className="text-zinc-400 font-bold font-mono">#{ticket.id}</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Badge className="h-10 px-5 text-sm font-black bg-white text-black border-2 border-zinc-200 rounded-xl shadow-md uppercase">
+              <Badge className="h-10 px-5 text-sm font-black bg-white text-black border-2 border-zinc-200 rounded-xl uppercase">
                 {ticket.issueCategory}
               </Badge>
               <Badge className={cn(
-                "h-10 px-5 text-sm font-black rounded-xl shadow-md uppercase text-white border-0",
+                "h-10 px-5 text-sm font-black rounded-xl uppercase text-white border-0",
                 ticket.priority === 'critical' ? 'bg-red-600 animate-pulse' :
                   ticket.priority === 'high' ? 'bg-red-500' :
                     ticket.priority === 'medium' ? 'bg-black' : 'bg-zinc-400'
@@ -280,7 +280,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
                     variant="destructive"
                     size="sm"
                     onClick={() => handleReopen(ticket.id)}
-                    className="h-10 rounded-xl font-black text-xs uppercase gap-2 bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-600/20"
+                    className="h-10 rounded-xl font-black text-xs uppercase gap-2 bg-red-600 hover:bg-red-700 text-white shadow-red-600/20"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Reopen
@@ -292,7 +292,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
 
           {/* Ticket Details Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 shadow-inner flex items-center gap-5">
+            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 flex items-center gap-5">
               <div className="p-4 bg-muted rounded-2xl">
                 <Monitor className="w-8 h-8 text-foreground" />
               </div>
@@ -302,7 +302,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 shadow-inner flex items-center gap-5">
+            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 flex items-center gap-5">
               <div className="p-4 bg-muted rounded-2xl">
                 <Calendar className="w-8 h-8 text-foreground" />
               </div>
@@ -312,7 +312,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 shadow-inner flex items-center gap-5 md:col-span-1">
+            <div className="bg-card p-6 rounded-3xl border-2 border-border/50 flex items-center gap-5 md:col-span-1">
               <div className="p-4 bg-muted rounded-2xl">
                 <User className="w-8 h-8 text-foreground" />
               </div>
@@ -328,7 +328,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
             <div className="flex items-center flex-wrap gap-2 mb-6">
               <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mr-2">System Tags:</span>
               {ticket.tags.map((tag, i) => (
-                <span key={`${tag}-${i}`} className="px-4 py-1.5 bg-black text-white text-[10px] font-black rounded-full shadow-lg shadow-black/10 uppercase tracking-tighter">
+                <span key={`${tag}-${i}`} className="px-4 py-1.5 bg-black text-white text-[10px] font-black rounded-full uppercase tracking-tighter">
                   {tag}
                 </span>
               ))}
@@ -337,7 +337,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
 
           {/* Description & Notes */}
           <div className="space-y-6">
-            <div className="bg-white dark:bg-zinc-900 p-8 rounded-[2rem] border-2 border-border/50 shadow-md">
+            <div className="bg-white dark:bg-zinc-900 p-8 rounded-[2rem] border-2 border-border/50">
               <div className="flex items-center gap-3 mb-4">
                 <MessageSquare className="w-6 h-6 text-primary" />
                 <h4 className="text-xl font-black tracking-tight">Technical Report</h4>
@@ -348,7 +348,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
             </div>
 
             {ticket.notes && (
-              <div className="bg-red-600 text-white p-8 rounded-[2rem] shadow-[0_20px_40px_rgba(239,68,68,0.3)] relative overflow-hidden">
+              <div className="bg-red-600 text-white p-8 rounded-[2rem] relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-6 opacity-10">
                   <Info className="w-16 h-16" />
                 </div>
@@ -366,9 +366,9 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
           {/* External Logistics Card (if applicable) */}
           {(ticket.status === "waiting-external" || ticket.isExternal) && ticket.approvalStatus === 'approved' && (
             <div className="mb-10 animate-in fade-in slide-in-from-top-4">
-              <div className="bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/30 dark:to-black rounded-[2rem] border-2 border-amber-200 dark:border-amber-900/50 p-8 shadow-lg shadow-amber-900/10">
+              <div className="bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/30 dark:to-black rounded-[2rem] border-2 border-amber-200 dark:border-amber-900/50 p-8 shadow-amber-900/10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2.5 bg-amber-500 text-white rounded-xl shadow-lg shadow-amber-500/20">
+                  <div className="p-2.5 bg-amber-500 text-white rounded-xl shadow-amber-500/20">
                     <Truck className="w-6 h-6" />
                   </div>
                   <div>
@@ -427,7 +427,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
                       {/* Step Circle */}
                       <div className={cn(
                         "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 relative z-10",
-                        isActive && "bg-red-600 text-white shadow-lg shadow-red-600/50 animate-pulse scale-110",
+                        isActive && "bg-red-600 text-white shadow-red-600/50 animate-pulse scale-110",
                         isCompleted && "bg-white text-black border-2 border-zinc-200 dark:border-transparent",
                         !isActive && !isCompleted && "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border-2 border-zinc-200 dark:border-zinc-700"
                       )}>

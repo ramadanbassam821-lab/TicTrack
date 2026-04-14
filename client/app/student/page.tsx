@@ -189,7 +189,7 @@ export default function StudentPortal() {
               <div className="flex items-center gap-4">
                 {activeTab === 'tickets' && (
                   <Link href="/student/new-ticket">
-                    <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all rounded-xl h-11 px-6">
+                    <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all rounded-xl h-11 px-6">
                       <Plus className="w-4 h-4" />
                       <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
                     </Button>

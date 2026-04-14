@@ -107,11 +107,11 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
   if (tickets.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-6 bg-muted/20 rounded-[3rem] border-2 border-dashed border-border/50 animate-in fade-in duration-700">
-        <div className="w-20 h-20 rounded-2xl bg-muted/50 flex items-center justify-center border border-border/50 shadow-2xl skew-x-12">
+        <div className="w-20 h-20 rounded-2xl bg-muted/50 flex items-center justify-center border border-border/50 skew-x-12">
           <Unplug className="w-10 h-10 text-muted-foreground/50 animate-pulse" />
         </div>
         <div className="text-center">
-          <h3 className="text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2 shadow-sm">No Active Tickets</h3>
+          <h3 className="text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">No Active Tickets</h3>
           <p className="font-bold text-muted-foreground/60 uppercase tracking-widest text-[10px]">Adjust time horizon or filter parameters to acquire data</p>
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
           <div className="absolute inset-0 bg-red-600 animate-pulse opacity-10 group-hover:opacity-20 transition-opacity rounded-[2.5rem]" />
           <div className="relative flex items-center justify-between p-8 bg-red-950/20 border-2 border-red-500/30 rounded-[2.5rem] backdrop-blur-md">
             <div className="flex items-center gap-6">
-              <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/40 animate-bounce">
+              <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-red-600/40 animate-bounce">
                 <AlertCircle className="w-8 h-8 text-white" />
               </div>
               <div>
@@ -206,7 +206,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.subject}</p>
                             <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                           </div>
@@ -248,7 +248,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
                             <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                           </div>
@@ -299,7 +299,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                          <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
                             <p className="text-2xl font-black text-foreground">{payload[0].value} UNITS</p>
                           </div>
@@ -349,7 +349,7 @@ export default function DashboardOverview({ tickets }: { tickets: Ticket[] }) {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-popover border-2 border-border p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                          <div className="bg-popover border-2 border-border p-4 rounded-xl backdrop-blur-xl">
                             <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{payload[0].name}</p>
                             <p className="text-2xl font-black text-foreground">{payload[0].value}</p>
                           </div>
@@ -390,7 +390,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent }: any) {
 
       <div className="flex items-center justify-between mb-4 relative z-10">
         <div className={cn(
-          "p-4 rounded-2xl shadow-lg transition-transform duration-500 group-hover:rotate-12",
+          "p-4 rounded-2xl transition-transform duration-500 group-hover:rotate-12",
           color === 'red' ? "bg-red-600 text-white" : "bg-muted text-muted-foreground"
         )}>
           <Icon className="w-6 h-6" />

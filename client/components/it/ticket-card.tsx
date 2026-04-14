@@ -150,10 +150,10 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
   return (
     <>
       <Card className={cn(
-        "relative overflow-hidden border-2 transition-all duration-500 group cursor-pointer",
+        "relative overflow-hidden border-2 transition-all duration-500 group cursor-pointer font-roboto",
         expanded
-          ? cn("rounded-3xl shadow-2xl shadow-red-900/20 mb-8 border-red-600/40", status.cardClass.replace("bg-", "bg-opacity-90 bg-"))
-          : cn("rounded-2xl hover:shadow-xl mb-3", status.cardClass),
+          ? cn("rounded-3xl mb-8 border-red-600/40", status.cardClass.replace("bg-", "bg-opacity-90 bg-"))
+          : cn("rounded-2xl  mb-3", status.cardClass),
         isOverdue && "border-red-600/50 bg-red-950/10"
       )}>
 
@@ -169,7 +169,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                     DIDN'T PICKUP YET
                   </Badge>
                 )}
-                <div className="px-3 py-1 bg-red-600 text-white rounded-lg font-black text-xs tracking-wider shadow-md shadow-red-600/30">
+                <div className="px-3 py-1 bg-red-600 text-white rounded-lg font-black text-xs tracking-wider font-mono">
                   {ticket.id}
                 </div>
                 <Badge className={cn("px-3 py-1 rounded-lg font-bold text-[10px] tracking-wide border-none", status.color)}>
@@ -269,7 +269,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               )}
 
               <Link href={`/it/update/${ticket.id}`} onClick={(e) => e.stopPropagation()} className={cn("w-full", !ticket.reportFile && "col-span-2")}>
-                <Button className="w-full h-12 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl shadow-lg shadow-red-600/20 transition-all">
+                <Button className="w-full h-12 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl shadow-red-600/20 transition-all">
                   Update Status
                 </Button>
               </Link>
@@ -302,7 +302,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                         { }
                         <div className={cn(
                           "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 relative z-10",
-                          isActive && "bg-red-600 text-white shadow-lg shadow-red-600/50 animate-pulse scale-110",
+                          isActive && "bg-red-600 text-white shadow-red-600/50 animate-pulse scale-110",
                           isCompleted && "bg-foreground text-background",
                           !isActive && !isCompleted && "bg-muted text-muted-foreground border-2 border-border"
                         )}>

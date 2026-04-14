@@ -126,12 +126,12 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl bg-background border-2 border-border rounded-[3rem] p-0 overflow-hidden shadow-2xl">
+      <DialogContent className="max-w-4xl bg-background border-2 border-border rounded-[3rem] p-0 overflow-hidden">
         <div className="flex flex-col h-[90vh]">
           { }
           <div className="p-10 border-b border-border/50 bg-muted/20">
             <div className="flex items-center gap-6">
-              <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20">
+              <div className="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-red-600/20">
                 <Terminal className="w-8 h-8 text-white" />
               </div>
               <div>
@@ -250,7 +250,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                 />
                 {reportFile || ticket.reportFile ? (
                   <div className="flex flex-col items-center gap-4">
-                    <div className="w-20 h-20 bg-red-600 rounded-3xl flex items-center justify-center shadow-xl shadow-red-600/20">
+                    <div className="w-20 h-20 bg-red-600 rounded-3xl flex items-center justify-center shadow-red-600/20">
                       <FileText className="w-10 h-10 text-white" />
                     </div>
                     <div className="text-center">
@@ -269,7 +269,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
                   </div>
                 ) : (
                   <label htmlFor="report-file-modal" className="cursor-pointer flex flex-col items-center gap-4 text-center">
-                    <div className="w-20 h-20 bg-zinc-800 rounded-3xl flex items-center justify-center group-hover:bg-red-600 transition-all group-hover:scale-110 shadow-xl group-hover:shadow-red-600/20">
+                    <div className="w-20 h-20 bg-zinc-800 rounded-3xl flex items-center justify-center group-hover:bg-red-600 transition-all group-hover:scale-110 -600/20">
                       <Upload className="w-10 h-10 text-zinc-500 group-hover:text-white" />
                     </div>
                     <div>
@@ -338,7 +338,7 @@ export default function UpdateTicketModal({ ticket, isOpen, onClose, onUpdate }:
             <Button
               onClick={handleSave}
               disabled={loading}
-              className="h-16 px-16 rounded-2xl bg-red-600 text-white font-black text-xs uppercase tracking-[0.3em] shadow-[0_10px_30px_rgba(220,38,38,0.3)] hover:bg-red-500 hover:scale-[1.05] active:scale-95 transition-all gap-4"
+              className="h-16 px-16 rounded-2xl bg-red-600 text-white font-black text-xs uppercase tracking-[0.3em] hover:bg-red-500 hover:scale-[1.05] active:scale-95 transition-all gap-4"
             >
               {loading ? "Transmitting..." : "Authorize Sync"}
               <ShieldAlert className="w-5 h-5" />

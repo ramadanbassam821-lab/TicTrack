@@ -66,7 +66,7 @@ function StatCard({ title, value, icon: Icon, description, color, urgent }: any)
 
             <div className="flex items-center justify-between mb-4 relative z-10">
                 <div className={cn(
-                    "p-4 rounded-2xl shadow-lg transition-transform duration-500 group-hover:rotate-12",
+                    "p-4 rounded-2xl transition-transform duration-500 group-hover:rotate-12",
                     color === 'red' ? "bg-primary text-white" : "bg-muted text-muted-foreground"
                 )}>
                     <Icon className="w-6 h-6" />
@@ -145,7 +145,7 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
     if (tickets.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-40 gap-6 bg-muted/20 rounded-[3rem] border-2 border-dashed border-border/50 animate-in fade-in duration-700">
-                <div className="w-20 h-20 rounded-2xl bg-card flex items-center justify-center border-2 border-border/50 shadow-2xl skew-x-12">
+                <div className="w-20 h-20 rounded-2xl bg-card flex items-center justify-center border-2 border-border/50 skew-x-12">
                     <Unplug className="w-10 h-10 text-muted-foreground animate-pulse" />
                 </div>
                 <div className="text-center">
@@ -223,7 +223,7 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.subject}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                                                     </div>
@@ -265,7 +265,7 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value} INCIDENTS</p>
                                                     </div>
@@ -316,7 +316,7 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-popover border-2 border-red-500/30 p-4 rounded-xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{payload[0].payload.name}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value} TICKETS</p>
                                                     </div>
@@ -362,7 +362,7 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-popover border-2 border-border p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-popover border-2 border-border p-4 rounded-xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{payload[0].name}</p>
                                                         <p className="text-2xl font-black text-foreground">{payload[0].value}</p>
                                                     </div>

@@ -192,7 +192,7 @@ export default function AwaitingApprovalPage() {
                                     <div className="flex flex-col justify-center gap-4 min-w-[240px] border-l border-zinc-800 lg:pl-8">
                                         <Button
                                             onClick={() => setApprovingTicket(ticket)}
-                                            className="w-full h-16 bg-green-600 hover:bg-green-500 text-white font-black text-lg uppercase tracking-wider shadow-lg shadow-green-900/20 rounded-xl"
+                                            className="w-full h-16 bg-green-600 hover:bg-green-500 text-white font-black text-lg uppercase tracking-wider shadow-green-900/20 rounded-xl"
                                         >
                                             <CheckCircle2 className="w-6 h-6 mr-3" />
                                             Approve

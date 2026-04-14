@@ -72,14 +72,14 @@ export default function LoginPage() {
       </div>
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white mb-6 shadow-inner overflow-hidden border-2 border-primary/20">
+          <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white mb-6 overflow-hidden border-2 border-primary/20">
             <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-2" />
           </div>
           <h1 className="text-4xl font-black tracking-tight text-foreground mb-2">IT PORTAL</h1>
           <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">Device Repair Management</p>
         </div>
 
-        <Card className="border-2 border-border shadow-2xl bg-card overflow-hidden rounded-3xl">
+        <Card className="border-2 border-border bg-card overflow-hidden rounded-3xl">
           <div className="h-2 bg-primary w-full" />
           <CardContent className="pt-10 pb-10 px-10">
             <form onSubmit={handleLogin} className="space-y-6">
@@ -136,7 +136,7 @@ export default function LoginPage() {
 
               <Button
                 type="submit"
-                className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-lg rounded-2xl transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3 mt-4"
+                className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-lg rounded-2xl transition-all duration-300 -[0_8px_30px_rgb(0,0,0,0.12)] active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3 mt-4"
                 disabled={loading}
               >
                 {loading ? (

@@ -162,7 +162,7 @@ export default function AdminOverviewPage() {
                                         content={({ active, payload }) => {
                                             if (active && payload && payload.length) {
                                                 return (
-                                                    <div className="bg-black border-2 border-zinc-800 p-4 rounded-xl shadow-2xl backdrop-blur-xl">
+                                                    <div className="bg-black border-2 border-zinc-800 p-4 rounded-xl backdrop-blur-xl">
                                                         <p className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">{payload[0].name}</p>
                                                         <p className="text-2xl font-black text-white">{payload[0].value}</p>
                                                     </div>
@@ -220,7 +220,7 @@ function StatCard({ label, value, icon: Icon, sub, color, urgent, isCurrency }: 
 
             <div className="flex items-center justify-between mb-4 relative z-10">
                 <div className={cn(
-                    "p-4 rounded-2xl shadow-lg transition-transform duration-500 group-hover:rotate-12",
+                    "p-4 rounded-2xl transition-transform duration-500 group-hover:rotate-12",
                     styles.iconBg,
                     color === 'white' ? "text-black" : (color === 'green' || color === 'red') ? "text-white" : "text-zinc-400"
                 )}>

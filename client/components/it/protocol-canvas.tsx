@@ -28,7 +28,7 @@ export default function ProtocolCanvas({ onUpdate }: { onUpdate: () => void }) {
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 bg-red-600 rounded-[2rem] flex items-center justify-center shadow-2xl shadow-red-600/20">
+                    <div className="w-16 h-16 bg-red-600 rounded-[2rem] flex items-center justify-center shadow-red-600/20">
                         <Layers className="w-8 h-8 text-white" />
                     </div>
                     <div>
@@ -91,7 +91,7 @@ function GhostCard({ onCreated }: { onCreated: () => void }) {
         <div
             className={cn(
                 "group relative border-2 border-dashed border-border/50 rounded-[2.5rem] transition-all duration-500 flex flex-col min-h-[450px] overflow-hidden",
-                isExpanding ? "bg-background border-red-600/50 scale-[1.02] shadow-2xl" : "bg-muted/10 hover:bg-muted/20 hover:border-red-600/30 items-center justify-center"
+                isExpanding ? "bg-background border-red-600/50 scale-[1.02]" : "bg-muted/10 hover:bg-muted/20 hover:border-red-600/30 items-center justify-center"
             )}
         >
             {!isExpanding ? (
@@ -171,7 +171,7 @@ function GhostCard({ onCreated }: { onCreated: () => void }) {
                         </div>
                         <Button
                             onClick={handleCreate}
-                            className="h-10 px-6 rounded-xl bg-red-600 text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-red-600/20 hover:bg-red-500"
+                            className="h-10 px-6 rounded-xl bg-red-600 text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-red-600/20 hover:bg-red-500"
                         >
                             Initialize Card
                         </Button>
@@ -220,7 +220,7 @@ function ProtocolCard({ issue, onUpdate }: { issue: CommonIssue, onUpdate: () =>
     return (
         <div className={cn(
             "group bg-muted/20 border-2 rounded-[2.5rem] overflow-hidden transition-all duration-500 flex flex-col h-[450px]",
-            isEditing ? "border-red-600 shadow-2xl shadow-red-600/10 -translate-y-2 ring-4 ring-red-600/5" : "border-border/50 hover:border-red-600/30"
+            isEditing ? "border-red-600 shadow-red-600/10 -translate-y-2 ring-4 ring-red-600/5" : "border-border/50 hover:border-red-600/30"
         )}>
             {/* Header */}
             <div className="p-8 border-b border-border/30 bg-background/50 flex items-center justify-between">
@@ -258,7 +258,7 @@ function ProtocolCard({ issue, onUpdate }: { issue: CommonIssue, onUpdate: () =>
                     <button
                         onClick={() => isEditing ? handleSave() : setIsEditing(true)}
                         className={cn(
-                            "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-lg shadow-black/5",
+                            "w-10 h-10 rounded-xl flex items-center justify-center transition-all",
                             isEditing ? "bg-red-600 text-white" : "bg-muted text-muted-foreground hover:bg-red-600/10 hover:text-red-500"
                         )}
                     >

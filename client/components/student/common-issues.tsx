@@ -117,7 +117,7 @@ export default function CommonIssues() {
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="space-y-4 max-w-xl">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-primary rounded-2xl shadow-lg shadow-primary/20">
+            <div className="p-3 bg-primary rounded-2xl">
               <Wrench className="w-6 h-6 text-white" />
             </div>
             <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">Knowledge Base</h2>
@@ -135,7 +135,7 @@ export default function CommonIssues() {
             placeholder="Search for fixes..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-14 pl-12 pr-4 bg-card border-2 border-border/50 focus:border-primary/30 rounded-2xl font-bold text-sm outline-none transition-all shadow-lg"
+            className="w-full h-14 pl-12 pr-4 bg-card border-2 border-border/50 focus:border-primary/30 rounded-2xl font-bold text-sm outline-none transition-all"
           />
         </div>
       </div>
@@ -160,7 +160,7 @@ export default function CommonIssues() {
             ))
           ) : (
             <div className="text-center py-24 bg-muted/20 border-4 border-dashed rounded-[3rem] border-border/50">
-              <div className="w-20 h-20 bg-card rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl border-2 border-border/50 text-muted-foreground">
+              <div className="w-20 h-20 bg-card rounded-2xl flex items-center justify-center mx-auto mb-6 border-2 border-border/50 text-muted-foreground">
                 <AlertCircle className="w-10 h-10" />
               </div>
               <h3 className="text-2xl font-black tracking-tight text-foreground uppercase">Discovery Failed</h3>

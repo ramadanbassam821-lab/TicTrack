@@ -42,7 +42,7 @@ export function AdminSidebar() {
             { }
             <div className="h-24 flex items-center px-8 border-b border-zinc-800">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg shadow-red-600/20 overflow-hidden">
+                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-red-600/20 overflow-hidden">
                         <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
                     </div>
                     <div>
@@ -64,7 +64,7 @@ export function AdminSidebar() {
                                 className={cn(
                                     "flex items-center gap-4 px-4 py-4 rounded-xl transition-all duration-300 group relative overflow-hidden",
                                     isActive
-                                        ? "bg-zinc-900/50 text-white shadow-lg border border-zinc-800"
+                                        ? "bg-zinc-900/50 text-white border border-zinc-800"
                                         : "text-zinc-500 hover:bg-zinc-900/30 hover:text-zinc-300"
                                 )}
                             >

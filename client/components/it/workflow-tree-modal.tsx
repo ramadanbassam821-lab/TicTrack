@@ -117,7 +117,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus, reop
                 <div className="relative bg-gradient-to-r from-red-600/5 via-purple-600/5 to-blue-600/5 border-b-4 border-border p-8">
                     <div className="flex items-center gap-4">
                         <div className="relative">
-                            <div className="p-4 bg-gradient-to-br from-red-600 to-pink-600 rounded-2xl shadow-2xl shadow-red-600/50 animate-pulse">
+                            <div className="p-4 bg-gradient-to-br from-red-600 to-pink-600 rounded-2xl shadow-red-600/50 animate-pulse">
                                 <Zap className="w-8 h-8 text-white" />
                             </div>
                             <div className="absolute inset-0 bg-red-500/30 rounded-2xl blur-xl animate-ping" />
@@ -147,7 +147,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus, reop
                                     { }
                                     <div className={cn(
                                         "relative p-6 rounded-3xl border-4 transition-all duration-700 group",
-                                        isActive && "scale-110 border-foreground shadow-2xl",
+                                        isActive && "scale-110 border-foreground",
                                         isCompleted && "border-border opacity-80 hover:opacity-100",
                                         !isActive && !isCompleted && "border-border/50 opacity-50"
                                     )}>
@@ -170,7 +170,7 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus, reop
                                             { }
                                             <div className={cn(
                                                 "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-700",
-                                                isActive && "bg-foreground text-background scale-110 shadow-2xl",
+                                                isActive && "bg-foreground text-background scale-110",
                                                 isCompleted && "bg-foreground text-background",
                                                 !isActive && !isCompleted && "bg-muted text-muted-foreground"
                                             )}>
@@ -261,13 +261,13 @@ export default function WorkflowTreeModal({ isOpen, onClose, currentStatus, reop
                             </span>
                         </div>
 
-                        <div className="relative h-6 bg-muted rounded-full overflow-hidden shadow-inner">
+                        <div className="relative h-6 bg-muted rounded-full overflow-hidden">
                             { }
                             <div className="absolute inset-0 bg-gradient-to-r from-muted/50 via-muted to-muted/50 bg-[length:200%_100%] animate-shimmer" />
 
                             { }
                             <div
-                                className="relative h-full bg-gradient-to-r from-pink-500 via-purple-500 via-blue-500 via-emerald-500 to-amber-500 transition-all duration-1000 ease-out rounded-full shadow-2xl bg-[length:200%_100%] animate-shimmer"
+                                className="relative h-full bg-gradient-to-r from-pink-500 via-purple-500 via-blue-500 via-emerald-500 to-amber-500 transition-all duration-1000 ease-out rounded-full bg-[length:200%_100%] animate-shimmer"
                                 style={{ width: `${filteredStages.length > 1 ? (currentStageIndex / (filteredStages.length - 1)) * 100 : 0}%` }}
                             />
 
@@ -327,7 +327,7 @@ export function WorkflowTeaser({ currentStatus, reopenedAt, onClick }: WorkflowT
     return (
         <div
             onClick={onClick}
-            className="relative bg-gradient-to-br from-card via-card/95 to-muted/20 border-2 border-border rounded-3xl p-6 cursor-pointer transition-all duration-500 hover:border-red-500/50 hover:shadow-2xl hover:shadow-red-600/20 hover:scale-[1.02] group overflow-hidden"
+            className="relative bg-gradient-to-br from-card via-card/95 to-muted/20 border-2 border-border rounded-3xl p-6 cursor-pointer transition-all duration-500 hover:border-red-500/50  -600/20 hover:scale-[1.02] group overflow-hidden"
         >
             { }
             <div className="absolute inset-0 bg-gradient-to-br from-red-950/20 via-purple-950/20 to-blue-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -338,7 +338,7 @@ export function WorkflowTeaser({ currentStatus, reopenedAt, onClick }: WorkflowT
                     { }
                     <div className="relative">
                         <div className={cn(
-                            "w-16 h-16 rounded-2xl flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all duration-500",
+                            "w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-500",
                             `bg-gradient-to-br ${currentStage?.color}`
                         )}>
                             <Icon className="w-8 h-8 text-white" />
@@ -367,8 +367,8 @@ export function WorkflowTeaser({ currentStatus, reopenedAt, onClick }: WorkflowT
                                 key={i}
                                 className={cn(
                                     "rounded-full transition-all duration-500",
-                                    i < currentIndex && "w-3 h-3 bg-white shadow-lg",
-                                    i === currentIndex && `w-4 h-4 bg-gradient-to-br ${stage.color} shadow-2xl ${stage.glowColor} animate-pulse`,
+                                    i < currentIndex && "w-3 h-3 bg-white",
+                                    i === currentIndex && `w-4 h-4 bg-gradient-to-br ${stage.color} ${stage.glowColor} animate-pulse`,
                                     i > currentIndex && "w-2 h-2 bg-zinc-700"
                                 )}>
                             </div>

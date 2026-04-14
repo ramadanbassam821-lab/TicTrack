@@ -27,7 +27,7 @@ function SidebarItem({ id, label, icon: Icon, active, onClick }: SidebarItemProp
             className={cn(
                 "w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden",
                 active
-                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                    ? "bg-primary text-primary-foreground"
                     : "text-zinc-500 hover:text-primary hover:bg-primary/5"
             )}
         >
@@ -61,7 +61,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
             { }
             <div className="p-8">
                 <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg border border-border overflow-hidden">
+                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center border border-border overflow-hidden">
                         <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
                     </div>
                     <div>

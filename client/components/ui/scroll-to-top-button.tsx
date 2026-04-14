@@ -52,9 +52,9 @@ export function ScrollToTopButton({ scrollContainerSelector }: ScrollToTopButton
             variant="ghost"
             size="icon"
             className={cn(
-                "fixed bottom-8 right-8 z-50 rounded-full w-14 h-14 shadow-2xl border-0 transition-all duration-500 ease-out group",
+                "fixed bottom-8 right-8 z-50 rounded-full w-14 h-14 border-0 transition-all duration-500 ease-out group",
                 "bg-background/80 backdrop-blur-md hover:bg-background/90",
-                "shadow-red-900/20 dark:shadow-black/50",
+                "shadow-red-900/20 ",
                 isVisible
                     ? "translate-y-0 opacity-100 scale-100 rotate-0"
                     : "translate-y-24 opacity-0 scale-50 rotate-45 pointer-events-none"
