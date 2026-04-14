@@ -498,18 +498,10 @@ function showNotification(title, body) {
 "use strict";
 
 __turbopack_context__.s([
-    "addTag",
-    ()=>addTag,
     "createTicket",
     ()=>createTicket,
-    "generateRandomTickets",
-    ()=>generateRandomTickets,
-    "getAllUniqueTags",
-    ()=>getAllUniqueTags,
     "getStudentTickets",
     ()=>getStudentTickets,
-    "getTags",
-    ()=>getTags,
     "getTicketById",
     ()=>getTicketById,
     "getTickets",
@@ -519,283 +511,82 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/lib/notification.ts [app-ssr] (ecmascript)");
 ;
-let mockTickets = [];
-let globalTags = [];
-const DEFAULT_CREATED_AT = new Date("2024-11-14T00:00:00Z");
-const ONE_HOUR_MS = 60 * 60 * 1000;
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-const DEFAULT_TAGS = [
-    "Slow Wi-Fi",
-    "Blue Screen",
-    "App Crashing",
-    "Black Screen",
-    "Broken Keyboard",
-    "Audio Issues",
-    "Overheating",
-    "No charging",
-    "Virus/Malware",
-    "Login Loop"
-];
-const initializeData = ()=>{
-    if ("TURBOPACK compile-time truthy", 1) {
-        return;
-    }
-    //TURBOPACK unreachable
-    ;
-    const storedTickets = undefined;
-    const storedTags = undefined;
-};
-const saveTickets = ()=>{
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-};
-const saveTags = ()=>{
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-};
-function getTickets() {
-    if ("TURBOPACK compile-time truthy", 1) return [];
-    //TURBOPACK unreachable
-    ;
-}
-function getTicketById(id) {
-    if ("TURBOPACK compile-time truthy", 1) return undefined;
-    //TURBOPACK unreachable
-    ;
-}
-function getStudentTickets(studentId) {
-    if ("TURBOPACK compile-time truthy", 1) return [];
-    //TURBOPACK unreachable
-    ;
-}
-function updateTicket(id, updates) {
-    initializeData();
-    const index = mockTickets.findIndex((ticket)=>ticket.id === id);
-    if (index === -1) return undefined;
-    let finalUpdates = {
-        ...updates
-    };
-    if (updates.status === "waiting-external") {
-        if (!mockTickets[index].approvalStatus && !finalUpdates.approvalStatus) {
-            finalUpdates.approvalStatus = "pending";
-        }
-        if (!mockTickets[index].externalTrackingNumber && !finalUpdates.externalTrackingNumber) {
-            const timestamp = Date.now().toString(36).toUpperCase().slice(-4);
-            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-            finalUpdates.externalTrackingNumber = `EXT-${timestamp}${random}`;
-        }
-    }
-    if (updates.status === "reopened") {
-        finalUpdates.reopenedAt = new Date();
-    }
-    mockTickets[index] = {
-        ...mockTickets[index],
-        ...finalUpdates,
-        updatedAt: new Date()
-    };
-    saveTickets();
-    return mockTickets[index];
-}
-function createTicket(ticket) {
-    initializeData();
-    const newTicket = {
-        ...ticket,
-        id: `TKT-${String(mockTickets.length + 1).padStart(3, "0")}`,
-        createdAt: new Date(),
-        updatedAt: new Date()
-    };
-    mockTickets.push(newTicket);
-    saveTickets();
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    return newTicket;
-}
-function getTags() {
-    if ("TURBOPACK compile-time truthy", 1) return [];
-    //TURBOPACK unreachable
-    ;
-}
-function addTag(tag) {
-    initializeData();
-    const trimmed = tag.trim();
-    if (trimmed && !globalTags.includes(trimmed)) {
-        globalTags = [
-            trimmed,
-            ...globalTags
-        ];
-        saveTags();
+const API_BASE_URL = "http://localhost:5286/api";
+async function getTickets() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/tickets`);
+        if (!response.ok) throw new Error("Failed to fetch tickets");
+        const data = await response.json();
+        return data.map((t)=>({
+                ...t,
+                createdAt: new Date(t.createdAt),
+                updatedAt: new Date(t.updatedAt),
+                reopenedAt: t.reopenedAt ? new Date(t.reopenedAt) : undefined
+            }));
+    } catch (error) {
+        console.error("Error fetching tickets:", error);
+        return [];
     }
 }
-function getAllUniqueTags() {
-    if ("TURBOPACK compile-time truthy", 1) return [];
-    //TURBOPACK unreachable
-    ;
-    const tagSet = undefined;
-}
-// Random Data Generators
-const firstNames = [
-    "Alex",
-    "Sarah",
-    "Mike",
-    "Emily",
-    "David",
-    "Jessica",
-    "Chris",
-    "Amanda",
-    "James",
-    "Laura",
-    "Robert",
-    "Jennifer",
-    "Michael",
-    "Elizabeth",
-    "William",
-    "Linda",
-    "Richard",
-    "Barbara",
-    "Joseph",
-    "Susan"
-];
-const lastNames = [
-    "Johnson",
-    "Connor",
-    "Chen",
-    "Smith",
-    "Williams",
-    "Brown",
-    "Jones",
-    "Garcia",
-    "Miller",
-    "Davis",
-    "Rodriguez",
-    "Martinez",
-    "Hernandez",
-    "Lopez",
-    "Gonzalez",
-    "Wilson",
-    "Anderson",
-    "Thomas",
-    "Taylor",
-    "Moore"
-];
-const departments = [
-    "CS",
-    "IS",
-    "IT",
-    "SE",
-    "AI",
-    "DS"
-];
-const years = [
-    "senior",
-    "junior",
-    "wheeler"
-];
-const instructors = [
-    "Mr. Smith",
-    "Eng: Yara",
-    "Ms. Johnson",
-    "Dr. Alan",
-    "Prof. Davis",
-    "Dr. Wilson"
-];
-const deviceTypes = [
-    "HP Zbook G3",
-    "Dell Latitude",
-    "MacBook Pro",
-    "Lenovo ThinkPad",
-    "Asus ROG"
-];
-const issueCategories = [
-    "hardware",
-    "software",
-    "network",
-    "account",
-    "other"
-];
-const priorities = [
-    "low",
-    "medium",
-    "high",
-    "critical"
-];
-const statuses = [
-    "open",
-    "in-progress",
-    "waiting-external",
-    "resolved",
-    "closed",
-    "reopened"
-];
-const randomIssueDescriptions = [
-    "Wi-Fi keeps disconnecting every 5 minutes",
-    "Screen flickers when laptop is moved",
-    "Battery drains very fast",
-    "Cannot login to school portal",
-    "Blue screen of death on startup",
-    "Keyboard keys sticking",
-    "Software installation failed",
-    "Printer not found on network",
-    "Mouse cursor lagging",
-    "Overheating during compilation",
-    "Audio not working",
-    "Webcam not detected",
-    "Hard drive making clicking noise",
-    "Cannot access shared drive",
-    "Application keeps crashing"
-];
-function getRandomElement(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-}
-function generateRandomTickets(count = 20) {
-    initializeData();
-    const newTickets = [];
-    for(let i = 0; i < count; i++){
-        const firstName = getRandomElement(firstNames);
-        const lastName = getRandomElement(lastNames);
-        const department = getRandomElement(departments);
-        const year = getRandomElement(years);
-        const issueCategory = getRandomElement(issueCategories);
-        // Generate a random past date within the last 30 days
-        const createdAt = new Date(Date.now() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000));
-        const ticket = {
-            id: `TKT-${String(mockTickets.length + newTickets.length + 1).padStart(3, "0")}`,
-            studentId: `STU-${Math.floor(Math.random() * 1000).toString().padStart(3, '0')}`,
-            studentName: `${firstName} ${lastName}`,
-            studentEmail: `${firstName.toLowerCase()}.${lastName.toLowerCase()}@school.edu`,
-            department: department,
-            year: year,
-            classYear: `${year.charAt(0).toUpperCase() + year.slice(1)} ${Math.floor(Math.random() * 4) + 1}`,
-            instructorName: getRandomElement(instructors),
-            deviceType: getRandomElement(deviceTypes),
-            deviceMacAddress: Array.from({
-                length: 6
-            }, ()=>Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join(':').toUpperCase(),
-            issueDescription: getRandomElement(randomIssueDescriptions),
-            issueType: issueCategory,
-            issueCategory: issueCategory,
-            status: getRandomElement(statuses),
-            createdAt: createdAt,
-            updatedAt: new Date(createdAt.getTime() + Math.random() * (Date.now() - createdAt.getTime())),
-            priority: getRandomElement(priorities),
-            isExternal: Math.random() > 0.8,
-            tags: Array.from({
-                length: Math.floor(Math.random() * 3)
-            }, ()=>getRandomElement(DEFAULT_TAGS))
+async function getTicketById(id) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/tickets/${id}`);
+        if (!response.ok) return undefined;
+        const t = await response.json();
+        return {
+            ...t,
+            createdAt: new Date(t.createdAt),
+            updatedAt: new Date(t.updatedAt),
+            reopenedAt: t.reopenedAt ? new Date(t.reopenedAt) : undefined
         };
-        if (ticket.status === "waiting-external") {
-            ticket.isExternal = true;
-            ticket.approvalStatus = Math.random() > 0.5 ? "approved" : "pending";
-        }
-        newTickets.push(ticket);
+    } catch (error) {
+        console.error(`Error fetching ticket ${id}:`, error);
+        return undefined;
     }
-    mockTickets = [
-        ...mockTickets,
-        ...newTickets
-    ];
-    saveTickets();
+}
+async function getStudentTickets(studentId) {
+    const allTickets = await getTickets();
+    return allTickets.filter((ticket)=>ticket.studentId === studentId);
+}
+async function updateTicket(id, updates) {
+    try {
+        const currentTicket = await getTicketById(id);
+        if (!currentTicket) return undefined;
+        const response = await fetch(`${API_BASE_URL}/tickets/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                ...currentTicket,
+                ...updates
+            })
+        });
+        if (!response.ok) throw new Error("Failed to update ticket");
+        // PUT usually returns 204 No Content, so we fetch the updated ticket
+        return await getTicketById(id);
+    } catch (error) {
+        console.error(`Error updating ticket ${id}:`, error);
+        return undefined;
+    }
+}
+async function createTicket(ticket) {
+    const response = await fetch(`${API_BASE_URL}/tickets`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(ticket)
+    });
+    if (!response.ok) throw new Error("Failed to create ticket");
+    const newTicket = await response.json();
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
-    return newTickets;
+    return {
+        ...newTicket,
+        createdAt: new Date(newTicket.createdAt),
+        updatedAt: new Date(newTicket.updatedAt)
+    };
 }
 }),
 "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
@@ -930,22 +721,25 @@ function UpdateTicketPage() {
     const [trackingNumber, setTrackingNumber] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
     const [estimatedRepairTime, setEstimatedRepairTime] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        if (params.id) {
-            const foundTicket = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getTicketById"])(params.id);
-            if (foundTicket) {
-                setTicket(foundTicket);
-                setStatus(foundTicket.status);
-                setPriority(foundTicket.priority || "low");
-                setNotes(foundTicket.notes || "");
-                setInternalNotes(foundTicket.internalNotes || "");
-                setTags(foundTicket.tags || []);
-                setIsExternal(foundTicket.isExternal || false);
-                setExternalCompany(foundTicket.externalRepairCompany || "");
-                setTrackingNumber(foundTicket.externalTrackingNumber || "");
-                setEstimatedRepairTime(foundTicket.estimatedRepairTime || "");
+        const loadTicket = async ()=>{
+            if (params.id) {
+                const foundTicket = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getTicketById"])(params.id);
+                if (foundTicket) {
+                    setTicket(foundTicket);
+                    setStatus(foundTicket.status);
+                    setPriority(foundTicket.priority || "low");
+                    setNotes(foundTicket.notes || "");
+                    setInternalNotes(foundTicket.internalNotes || "");
+                    setTags(foundTicket.tags || []);
+                    setIsExternal(foundTicket.isExternal || false);
+                    setExternalCompany(foundTicket.externalRepairCompany || "");
+                    setTrackingNumber(foundTicket.externalTrackingNumber || "");
+                    setEstimatedRepairTime(foundTicket.estimatedRepairTime || "");
+                }
+                setLoading(false);
             }
-            setLoading(false);
-        }
+        };
+        loadTicket();
     }, [
         params.id
     ]);
@@ -981,7 +775,7 @@ function UpdateTicketPage() {
                 ...tags,
                 trimmed
             ]);
-            (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["addTag"])(trimmed);
+            // Tags will be persisted when the ticket is saved via handleSave
             setTagInput("");
         }
     };
@@ -1001,12 +795,12 @@ function UpdateTicketPage() {
             className: "w-16 h-16 border-4 border-red-600 border-t-transparent rounded-full animate-spin"
         }, void 0, false, {
             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-            lineNumber: 128,
+            lineNumber: 131,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-        lineNumber: 127,
+        lineNumber: 130,
         columnNumber: 9
     }, this);
     if (!ticket) return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1016,7 +810,7 @@ function UpdateTicketPage() {
                 className: "w-16 h-16 text-red-600"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 134,
+                lineNumber: 137,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1024,7 +818,7 @@ function UpdateTicketPage() {
                 children: "Ticket Not Found"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 135,
+                lineNumber: 138,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1032,13 +826,13 @@ function UpdateTicketPage() {
                 children: "Return to Dashboard"
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 136,
+                lineNumber: 139,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-        lineNumber: 133,
+        lineNumber: 136,
         columnNumber: 9
     }, this);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1051,20 +845,20 @@ function UpdateTicketPage() {
                         className: "absolute top-0 right-1/4 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[100px]"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                        lineNumber: 147,
+                        lineNumber: 150,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[100px]"
                     }, void 0, false, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                        lineNumber: 148,
+                        lineNumber: 151,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 146,
+                lineNumber: 149,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
@@ -1085,12 +879,12 @@ function UpdateTicketPage() {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 160,
+                                            lineNumber: 163,
                                             columnNumber: 33
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                        lineNumber: 155,
+                                        lineNumber: 158,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1103,7 +897,7 @@ function UpdateTicketPage() {
                                                         children: "Ticket Command"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 164,
+                                                        lineNumber: 167,
                                                         columnNumber: 37
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1112,13 +906,13 @@ function UpdateTicketPage() {
                                                         children: ticket.id
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 165,
+                                                        lineNumber: 168,
                                                         columnNumber: 37
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                lineNumber: 163,
+                                                lineNumber: 166,
                                                 columnNumber: 33
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1128,7 +922,7 @@ function UpdateTicketPage() {
                                                         className: "w-3 h-3"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 170,
+                                                        lineNumber: 173,
                                                         columnNumber: 37
                                                     }, this),
                                                     ticket.studentName,
@@ -1137,33 +931,33 @@ function UpdateTicketPage() {
                                                         children: "•"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 172,
+                                                        lineNumber: 175,
                                                         columnNumber: 37
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__["Monitor"], {
                                                         className: "w-3 h-3"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 173,
+                                                        lineNumber: 176,
                                                         columnNumber: 37
                                                     }, this),
                                                     ticket.deviceType
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                lineNumber: 169,
+                                                lineNumber: 172,
                                                 columnNumber: 33
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                        lineNumber: 162,
+                                        lineNumber: 165,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                lineNumber: 154,
+                                lineNumber: 157,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1176,7 +970,7 @@ function UpdateTicketPage() {
                                         children: "Cancel"
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                        lineNumber: 180,
+                                        lineNumber: 183,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1187,7 +981,7 @@ function UpdateTicketPage() {
                                             className: "w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 196,
+                                            lineNumber: 199,
                                             columnNumber: 37
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                             children: [
@@ -1195,7 +989,7 @@ function UpdateTicketPage() {
                                                     className: "w-4 h-4 mr-2"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 199,
+                                                    lineNumber: 202,
                                                     columnNumber: 41
                                                 }, this),
                                                 "Save Updates"
@@ -1203,29 +997,29 @@ function UpdateTicketPage() {
                                         }, void 0, true)
                                     }, void 0, false, {
                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                        lineNumber: 187,
+                                        lineNumber: 190,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                lineNumber: 179,
+                                lineNumber: 182,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                        lineNumber: 153,
+                        lineNumber: 156,
                         columnNumber: 21
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                    lineNumber: 152,
+                    lineNumber: 155,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 151,
+                lineNumber: 154,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -1246,14 +1040,14 @@ function UpdateTicketPage() {
                                                     className: "w-4 h-4 text-red-500"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 218,
+                                                    lineNumber: 221,
                                                     columnNumber: 33
                                                 }, this),
                                                 "Workflow Status"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 217,
+                                            lineNumber: 220,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1269,7 +1063,7 @@ function UpdateTicketPage() {
                                                             className: "absolute top-3 right-3 w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.5)]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 238,
+                                                            lineNumber: 241,
                                                             columnNumber: 49
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1278,12 +1072,12 @@ function UpdateTicketPage() {
                                                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("w-6 h-6", isActive && "text-white")
                                                             }, void 0, false, {
                                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                lineNumber: 245,
+                                                                lineNumber: 248,
                                                                 columnNumber: 49
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 241,
+                                                            lineNumber: 244,
                                                             columnNumber: 45
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1294,7 +1088,7 @@ function UpdateTicketPage() {
                                                                     children: option.label
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 249,
+                                                                    lineNumber: 252,
                                                                     columnNumber: 49
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1302,31 +1096,31 @@ function UpdateTicketPage() {
                                                                     children: option.desc
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 255,
+                                                                    lineNumber: 258,
                                                                     columnNumber: 49
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 248,
+                                                            lineNumber: 251,
                                                             columnNumber: 45
                                                         }, this)
                                                     ]
                                                 }, option.value, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 227,
+                                                    lineNumber: 230,
                                                     columnNumber: 41
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 222,
+                                            lineNumber: 225,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 216,
+                                    lineNumber: 219,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1342,14 +1136,14 @@ function UpdateTicketPage() {
                                                             className: "w-4 h-4 text-blue-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 270,
+                                                            lineNumber: 273,
                                                             columnNumber: 37
                                                         }, this),
                                                         "Resolution Notes (Public)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 269,
+                                                    lineNumber: 272,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1362,7 +1156,7 @@ function UpdateTicketPage() {
                                                             className: "w-full h-full min-h-[200px] bg-muted/40 border-2 border-border rounded-xl resize-none focus-visible:ring-blue-500/20 focus-visible:border-blue-500/50 p-4 text-sm font-medium leading-relaxed"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 274,
+                                                            lineNumber: 277,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1370,19 +1164,19 @@ function UpdateTicketPage() {
                                                             children: "VISIBLE TO STUDENT"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 280,
+                                                            lineNumber: 283,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 273,
+                                                    lineNumber: 276,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 268,
+                                            lineNumber: 271,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1394,12 +1188,12 @@ function UpdateTicketPage() {
                                                         className: "w-32 h-32"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 290,
+                                                        lineNumber: 293,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 289,
+                                                    lineNumber: 292,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1409,14 +1203,14 @@ function UpdateTicketPage() {
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 294,
+                                                            lineNumber: 297,
                                                             columnNumber: 37
                                                         }, this),
                                                         "Internal Logs (Private)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 293,
+                                                    lineNumber: 296,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1429,7 +1223,7 @@ function UpdateTicketPage() {
                                                             className: "w-full h-full min-h-[200px] bg-amber-950/10 dark:bg-amber-950/10 border-2 border-amber-950/20 rounded-xl resize-none focus-visible:ring-amber-500/20 focus-visible:border-amber-500/30 p-4 text-sm font-medium leading-relaxed text-amber-900 dark:text-amber-100/80 placeholder:text-amber-900/40"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 298,
+                                                            lineNumber: 301,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1437,25 +1231,25 @@ function UpdateTicketPage() {
                                                             children: "IT STAFF ONLY"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 304,
+                                                            lineNumber: 307,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 297,
+                                                    lineNumber: 300,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 287,
+                                            lineNumber: 290,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 266,
+                                    lineNumber: 269,
                                     columnNumber: 25
                                 }, this),
                                 (status === "waiting-external" || isExternal) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1468,26 +1262,26 @@ function UpdateTicketPage() {
                                                 children: "Approved"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                lineNumber: 317,
+                                                lineNumber: 320,
                                                 columnNumber: 41
                                             }, this) : ticket.approvalStatus === 'rejected' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                 className: "bg-red-600 hover:bg-red-700 text-white border-0 px-3 py-1 text-xs font-black uppercase tracking-wider",
                                                 children: "Rejected"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                lineNumber: 319,
+                                                lineNumber: 322,
                                                 columnNumber: 41
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                 className: "bg-amber-600 hover:bg-amber-700 text-white border-0 px-3 py-1 text-xs font-black uppercase tracking-wider animate-pulse",
                                                 children: "Payment Pending"
                                             }, void 0, false, {
                                                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                lineNumber: 321,
+                                                lineNumber: 324,
                                                 columnNumber: 41
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 315,
+                                            lineNumber: 318,
                                             columnNumber: 33
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1499,12 +1293,12 @@ function UpdateTicketPage() {
                                                         className: "w-5 h-5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 327,
+                                                        lineNumber: 330,
                                                         columnNumber: 41
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 326,
+                                                    lineNumber: 329,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1514,7 +1308,7 @@ function UpdateTicketPage() {
                                                             children: "External Repair Logistics"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 330,
+                                                            lineNumber: 333,
                                                             columnNumber: 41
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1522,19 +1316,19 @@ function UpdateTicketPage() {
                                                             children: "Tracking & Vendor Info"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 331,
+                                                            lineNumber: 334,
                                                             columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 329,
+                                                    lineNumber: 332,
                                                     columnNumber: 37
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 325,
+                                            lineNumber: 328,
                                             columnNumber: 33
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1548,7 +1342,7 @@ function UpdateTicketPage() {
                                                             children: "Vendor / Company"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 337,
+                                                            lineNumber: 340,
                                                             columnNumber: 41
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1561,26 +1355,26 @@ function UpdateTicketPage() {
                                                                     className: "h-14 bg-muted/40 border-border rounded-xl font-bold pl-12 focus-visible:border-amber-500/50"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 339,
+                                                                    lineNumber: 342,
                                                                     columnNumber: 45
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__["Settings"], {
                                                                     className: "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 345,
+                                                                    lineNumber: 348,
                                                                     columnNumber: 45
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 338,
+                                                            lineNumber: 341,
                                                             columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 336,
+                                                    lineNumber: 339,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1591,7 +1385,7 @@ function UpdateTicketPage() {
                                                             children: "Tracking / Ref Number"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 350,
+                                                            lineNumber: 353,
                                                             columnNumber: 41
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1603,32 +1397,32 @@ function UpdateTicketPage() {
                                                                     className: "h-14 bg-muted/20 border-border/50 rounded-xl font-bold pl-12 text-muted-foreground/60 italic cursor-not-allowed"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 352,
+                                                                    lineNumber: 355,
                                                                     columnNumber: 45
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$hash$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Hash$3e$__["Hash"], {
                                                                     className: "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/40"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 357,
+                                                                    lineNumber: 360,
                                                                     columnNumber: 45
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 351,
+                                                            lineNumber: 354,
                                                             columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 349,
+                                                    lineNumber: 352,
                                                     columnNumber: 37
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 335,
+                                            lineNumber: 338,
                                             columnNumber: 33
                                         }, this),
                                         ticket.rejectionReason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1639,7 +1433,7 @@ function UpdateTicketPage() {
                                                     children: "Rejection Reason"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 364,
+                                                    lineNumber: 367,
                                                     columnNumber: 41
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1651,26 +1445,26 @@ function UpdateTicketPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 365,
+                                                    lineNumber: 368,
                                                     columnNumber: 41
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 363,
+                                            lineNumber: 366,
                                             columnNumber: 37
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 313,
+                                    lineNumber: 316,
                                     columnNumber: 29
                                 }, this),
                                 "                    "
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                            lineNumber: 213,
+                            lineNumber: 216,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1684,7 +1478,7 @@ function UpdateTicketPage() {
                                             children: "Ticket Details"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 376,
+                                            lineNumber: 379,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1697,7 +1491,7 @@ function UpdateTicketPage() {
                                                             children: "Priority Level"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 382,
+                                                            lineNumber: 385,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -1708,12 +1502,12 @@ function UpdateTicketPage() {
                                                                     className: "w-full h-12 bg-muted/40 border-border rounded-xl font-bold mt-1.5 focus:ring-border",
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                        lineNumber: 385,
+                                                                        lineNumber: 388,
                                                                         columnNumber: 45
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 384,
+                                                                    lineNumber: 387,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -1727,7 +1521,7 @@ function UpdateTicketPage() {
                                                                                     children: "●"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                                    lineNumber: 390,
+                                                                                    lineNumber: 393,
                                                                                     columnNumber: 53
                                                                                 }, this),
                                                                                 " ",
@@ -1735,24 +1529,24 @@ function UpdateTicketPage() {
                                                                             ]
                                                                         }, p.value, true, {
                                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                            lineNumber: 389,
+                                                                            lineNumber: 392,
                                                                             columnNumber: 49
                                                                         }, this))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 387,
+                                                                    lineNumber: 390,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 383,
+                                                            lineNumber: 386,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 381,
+                                                    lineNumber: 384,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1762,7 +1556,7 @@ function UpdateTicketPage() {
                                                             children: "Est. Completion"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 398,
+                                                            lineNumber: 401,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1775,38 +1569,38 @@ function UpdateTicketPage() {
                                                                     className: "h-12 bg-muted/40 border-border rounded-xl font-bold pl-10"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 400,
+                                                                    lineNumber: 403,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
                                                                     className: "absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                                    lineNumber: 406,
+                                                                    lineNumber: 409,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 399,
+                                                            lineNumber: 402,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 397,
+                                                    lineNumber: 400,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 380,
+                                            lineNumber: 383,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 375,
+                                    lineNumber: 378,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1817,7 +1611,7 @@ function UpdateTicketPage() {
                                             children: "Smart Tags"
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 414,
+                                            lineNumber: 417,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1833,18 +1627,18 @@ function UpdateTicketPage() {
                                                             className: "w-3 h-3 ml-2 opacity-0 group-hover:opacity-100 transition-opacity"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 427,
+                                                            lineNumber: 430,
                                                             columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, tag, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 420,
+                                                    lineNumber: 423,
                                                     columnNumber: 37
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 418,
+                                            lineNumber: 421,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1858,7 +1652,7 @@ function UpdateTicketPage() {
                                                     className: "h-12 bg-muted/40 border-border rounded-xl pr-12 text-sm font-medium placeholder:text-muted-foreground/40"
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 433,
+                                                    lineNumber: 436,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1870,24 +1664,24 @@ function UpdateTicketPage() {
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 446,
+                                                        lineNumber: 449,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 440,
+                                                    lineNumber: 443,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 432,
+                                            lineNumber: 435,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 413,
+                                    lineNumber: 416,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1902,12 +1696,12 @@ function UpdateTicketPage() {
                                                         className: "w-5 h-5 text-muted-foreground"
                                                     }, void 0, false, {
                                                         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                        lineNumber: 455,
+                                                        lineNumber: 458,
                                                         columnNumber: 37
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 454,
+                                                    lineNumber: 457,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1917,7 +1711,7 @@ function UpdateTicketPage() {
                                                             children: ticket.studentName
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 458,
+                                                            lineNumber: 461,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1925,19 +1719,19 @@ function UpdateTicketPage() {
                                                             children: ticket.studentId
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 459,
+                                                            lineNumber: 462,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 457,
+                                                    lineNumber: 460,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 453,
+                                            lineNumber: 456,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1951,7 +1745,7 @@ function UpdateTicketPage() {
                                                             children: "Department"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 465,
+                                                            lineNumber: 468,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1959,13 +1753,13 @@ function UpdateTicketPage() {
                                                             children: ticket.department
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 466,
+                                                            lineNumber: 469,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 464,
+                                                    lineNumber: 467,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1976,7 +1770,7 @@ function UpdateTicketPage() {
                                                             children: "Year"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 469,
+                                                            lineNumber: 472,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1984,13 +1778,13 @@ function UpdateTicketPage() {
                                                             children: ticket.year
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 470,
+                                                            lineNumber: 473,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 468,
+                                                    lineNumber: 471,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2001,7 +1795,7 @@ function UpdateTicketPage() {
                                                             children: "Device"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 473,
+                                                            lineNumber: 476,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2009,48 +1803,73 @@ function UpdateTicketPage() {
                                                             children: ticket.deviceType
                                                         }, void 0, false, {
                                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                            lineNumber: 474,
+                                                            lineNumber: 477,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                                    lineNumber: 472,
+                                                    lineNumber: 475,
+                                                    columnNumber: 33
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex justify-between",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-muted-foreground/60",
+                                                            children: "Host Name"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
+                                                            lineNumber: 480,
+                                                            columnNumber: 37
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-foreground/80 text-right font-mono text-xs",
+                                                            children: ticket.hostName || "N/A"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
+                                                            lineNumber: 481,
+                                                            columnNumber: 37
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
+                                                    lineNumber: 479,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                            lineNumber: 463,
+                                            lineNumber: 466,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                                    lineNumber: 452,
+                                    lineNumber: 455,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                            lineNumber: 372,
+                            lineNumber: 375,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                    lineNumber: 210,
+                    lineNumber: 213,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-                lineNumber: 209,
+                lineNumber: 212,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/Downloads/ITSys/ITSystem/app/it/update/[id]/page.tsx",
-        lineNumber: 141,
+        lineNumber: 144,
         columnNumber: 9
     }, this);
 }

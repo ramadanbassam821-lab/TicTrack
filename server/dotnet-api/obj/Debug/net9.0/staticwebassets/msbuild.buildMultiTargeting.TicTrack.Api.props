@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\TicTrack.Api.props" />
+</Project>

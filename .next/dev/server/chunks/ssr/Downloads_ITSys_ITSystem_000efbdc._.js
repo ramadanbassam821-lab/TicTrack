@@ -389,7 +389,7 @@ function LoginPage() {
             } else if (email === "it@it.com" && password === "it123") {
                 window.location.href = `/it?user=admin`;
             } else if (email === "reviewer@it.com" && password === "reviewer123") {
-                window.location.href = `/reviewer`;
+                window.location.href = `/admin/approval`;
             } else {
                 setError("Invalid email or password");
                 setLoading(false);

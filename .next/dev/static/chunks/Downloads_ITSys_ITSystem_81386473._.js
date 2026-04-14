@@ -244,18 +244,10 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 "use strict";
 
 __turbopack_context__.s([
-    "addTag",
-    ()=>addTag,
     "createTicket",
     ()=>createTicket,
-    "generateRandomTickets",
-    ()=>generateRandomTickets,
-    "getAllUniqueTags",
-    ()=>getAllUniqueTags,
     "getStudentTickets",
     ()=>getStudentTickets,
-    "getTags",
-    ()=>getTags,
     "getTicketById",
     ()=>getTicketById,
     "getTickets",
@@ -265,193 +257,75 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Downloads/ITSys/ITSystem/lib/notification.ts [app-client] (ecmascript)");
 ;
-let mockTickets = [];
-let globalTags = [];
-const DEFAULT_CREATED_AT = new Date("2024-11-14T00:00:00Z");
-const ONE_HOUR_MS = 60 * 60 * 1000;
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-const DEFAULT_TAGS = [
-    "Slow Wi-Fi",
-    "Blue Screen",
-    "App Crashing",
-    "Black Screen",
-    "Broken Keyboard",
-    "Audio Issues",
-    "Overheating",
-    "No charging",
-    "Virus/Malware",
-    "Login Loop"
-];
-const initializeData = ()=>{
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    const storedTickets = localStorage.getItem("tickets");
-    if (storedTickets) {
-        try {
-            const parsed = JSON.parse(storedTickets);
-            mockTickets = parsed.map((t)=>({
-                    ...t,
-                    createdAt: new Date(t.createdAt),
-                    updatedAt: new Date(t.updatedAt)
-                }));
-        } catch (e) {
-            console.error("Error parsing stored tickets:", e);
-        }
-    } else {
-        mockTickets = [
-            {
-                id: "TKT-001",
-                studentId: "STU-001",
-                studentName: "Alex Johnson",
-                studentEmail: "alex.johnson@school.edu",
-                department: "IS",
-                year: "senior",
-                classYear: "Senior 1",
-                instructorName: "Mr. Smith",
-                deviceType: "HP Zbook G3",
-                deviceMacAddress: "AA:BB:CC:DD:EE:FF",
-                hostName: "LAPTOP-H8K9L2",
-                issueDescription: "Laptop won't turn on, screen stays black",
-                issueType: "hardware",
-                issueCategory: "hardware",
-                status: "in-progress",
-                createdAt: new Date(DEFAULT_CREATED_AT.getTime() - ONE_HOUR_MS),
-                updatedAt: new Date("2024-11-13T00:00:00Z"),
-                priority: "high",
-                isExternal: true
+const API_BASE_URL = "http://localhost:5287/api";
+async function getTickets() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/tickets`);
+        if (!response.ok) throw new Error("Failed to fetch tickets");
+        const data = await response.json();
+        return data.map((t)=>({
+                ...t,
+                createdAt: new Date(t.createdAt),
+                updatedAt: new Date(t.updatedAt),
+                reopenedAt: t.reopenedAt ? new Date(t.reopenedAt) : undefined
+            }));
+    } catch (error) {
+        console.error("Error fetching tickets:", error);
+        return [];
+    }
+}
+async function getTicketById(id) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/tickets/${id}`);
+        if (!response.ok) return undefined;
+        const t = await response.json();
+        return {
+            ...t,
+            createdAt: new Date(t.createdAt),
+            updatedAt: new Date(t.updatedAt),
+            reopenedAt: t.reopenedAt ? new Date(t.reopenedAt) : undefined
+        };
+    } catch (error) {
+        console.error(`Error fetching ticket ${id}:`, error);
+        return undefined;
+    }
+}
+async function getStudentTickets(studentId) {
+    const allTickets = await getTickets();
+    return allTickets.filter((ticket)=>ticket.studentId === studentId);
+}
+async function updateTicket(id, updates) {
+    try {
+        const currentTicket = await getTicketById(id);
+        if (!currentTicket) return undefined;
+        const response = await fetch(`${API_BASE_URL}/tickets/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
             },
-            {
-                id: "TKT-002",
-                studentId: "STU-005",
-                studentName: "Sarah Connor",
-                studentEmail: "sarah.connor@school.edu",
-                department: "CS",
-                year: "junior",
-                classYear: "Junior 2",
-                instructorName: "Eng: Yara",
-                deviceType: "Dell Latitude",
-                deviceMacAddress: "11:22:33:44:55:66",
-                issueDescription: "Spilled coffee, keyboard sticky",
-                issueType: "hardware",
-                issueCategory: "hardware",
-                status: "waiting-external",
-                createdAt: new Date(DEFAULT_CREATED_AT.getTime() - ONE_DAY_MS),
-                updatedAt: new Date(),
-                priority: "medium",
-                isExternal: true,
-                approvalStatus: "pending",
-                externalRepairCompany: "Dell Official Support",
-                externalTrackingNumber: "EXT-882939"
-            },
-            {
-                id: "TKT-002",
-                studentId: "STU-002",
-                studentName: "Sarah Chen",
-                studentEmail: "sarah.chen@school.edu",
-                department: "CS",
-                year: "wheeler",
-                classYear: "Wheeler 2",
-                instructorName: "Ms. Johnson",
-                deviceType: "Dell Latitude",
-                deviceMacAddress: "11:22:33:44:55:66",
-                issueDescription: "Wi-Fi not connecting to network",
-                issueType: "software",
-                issueCategory: "software",
-                status: "in-progress",
-                createdAt: new Date("2024-11-13T00:00:00Z"),
-                updatedAt: new Date("2024-11-14T00:00:00Z"),
-                priority: "medium",
-                isExternal: false
-            }
-        ];
-        saveTickets();
+            body: JSON.stringify({
+                ...currentTicket,
+                ...updates
+            })
+        });
+        if (!response.ok) throw new Error("Failed to update ticket");
+        // PUT usually returns 204 No Content, so we fetch the updated ticket
+        return await getTicketById(id);
+    } catch (error) {
+        console.error(`Error updating ticket ${id}:`, error);
+        return undefined;
     }
-    mockTickets.sort((a, b)=>new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    const storedTags = localStorage.getItem("globalTags");
-    if (storedTags) {
-        try {
-            globalTags = JSON.parse(storedTags);
-        } catch (e) {
-            console.error("Error parsing stored tags:", e);
-            globalTags = [
-                ...DEFAULT_TAGS
-            ];
-        }
-    } else {
-        globalTags = [
-            ...DEFAULT_TAGS
-        ];
-        saveTags();
-    }
-};
-const saveTickets = ()=>{
-    if ("TURBOPACK compile-time truthy", 1) {
-        localStorage.setItem("tickets", JSON.stringify(mockTickets));
-    }
-};
-const saveTags = ()=>{
-    if ("TURBOPACK compile-time truthy", 1) {
-        localStorage.setItem("globalTags", JSON.stringify(globalTags));
-    }
-};
-function getTickets() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    initializeData();
-    return [
-        ...mockTickets
-    ];
 }
-function getTicketById(id) {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    initializeData();
-    return mockTickets.find((ticket)=>ticket.id === id);
-}
-function getStudentTickets(studentId) {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    initializeData();
-    return mockTickets.filter((ticket)=>ticket.studentId === studentId);
-}
-function updateTicket(id, updates) {
-    initializeData();
-    const index = mockTickets.findIndex((ticket)=>ticket.id === id);
-    if (index === -1) return undefined;
-    let finalUpdates = {
-        ...updates
-    };
-    if (updates.status === "waiting-external") {
-        if (!mockTickets[index].approvalStatus && !finalUpdates.approvalStatus) {
-            finalUpdates.approvalStatus = "pending";
-        }
-        if (!mockTickets[index].externalTrackingNumber && !finalUpdates.externalTrackingNumber) {
-            const timestamp = Date.now().toString(36).toUpperCase().slice(-4);
-            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-            finalUpdates.externalTrackingNumber = `EXT-${timestamp}${random}`;
-        }
-    }
-    if (updates.status === "reopened") {
-        finalUpdates.reopenedAt = new Date();
-    }
-    mockTickets[index] = {
-        ...mockTickets[index],
-        ...finalUpdates,
-        updatedAt: new Date()
-    };
-    saveTickets();
-    return mockTickets[index];
-}
-function createTicket(ticket) {
-    initializeData();
-    const newTicket = {
-        ...ticket,
-        id: `TKT-${String(mockTickets.length + 1).padStart(3, "0")}`,
-        createdAt: new Date(),
-        updatedAt: new Date()
-    };
-    mockTickets.push(newTicket);
-    saveTickets();
+async function createTicket(ticket) {
+    const response = await fetch(`${API_BASE_URL}/tickets`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(ticket)
+    });
+    if (!response.ok) throw new Error("Failed to create ticket");
+    const newTicket = await response.json();
     if ("TURBOPACK compile-time truthy", 1) {
         try {
             (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$notification$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["showNotification"])("New Support Ticket", `${newTicket.studentName} submitted a ${newTicket.issueCategory} issue`);
@@ -459,208 +333,11 @@ function createTicket(ticket) {
             console.log("Notification error:", e);
         }
     }
-    return newTicket;
-}
-function getTags() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    initializeData();
-    return [
-        ...globalTags
-    ];
-}
-function addTag(tag) {
-    initializeData();
-    const trimmed = tag.trim();
-    if (trimmed && !globalTags.includes(trimmed)) {
-        globalTags = [
-            trimmed,
-            ...globalTags
-        ];
-        saveTags();
-    }
-}
-function getAllUniqueTags() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    initializeData();
-    const tagSet = new Set();
-    mockTickets.forEach((ticket)=>{
-        if (ticket.tags && Array.isArray(ticket.tags)) {
-            ticket.tags.forEach((tag)=>{
-                if (tag && tag.trim()) {
-                    tagSet.add(tag.trim());
-                }
-            });
-        }
-    });
-    return Array.from(tagSet).sort();
-}
-// Random Data Generators
-const firstNames = [
-    "Alex",
-    "Sarah",
-    "Mike",
-    "Emily",
-    "David",
-    "Jessica",
-    "Chris",
-    "Amanda",
-    "James",
-    "Laura",
-    "Robert",
-    "Jennifer",
-    "Michael",
-    "Elizabeth",
-    "William",
-    "Linda",
-    "Richard",
-    "Barbara",
-    "Joseph",
-    "Susan"
-];
-const lastNames = [
-    "Johnson",
-    "Connor",
-    "Chen",
-    "Smith",
-    "Williams",
-    "Brown",
-    "Jones",
-    "Garcia",
-    "Miller",
-    "Davis",
-    "Rodriguez",
-    "Martinez",
-    "Hernandez",
-    "Lopez",
-    "Gonzalez",
-    "Wilson",
-    "Anderson",
-    "Thomas",
-    "Taylor",
-    "Moore"
-];
-const departments = [
-    "CS",
-    "IS",
-    "IT",
-    "SE",
-    "AI",
-    "DS"
-];
-const years = [
-    "senior",
-    "junior",
-    "wheeler"
-];
-const instructors = [
-    "Mr. Smith",
-    "Eng: Yara",
-    "Ms. Johnson",
-    "Dr. Alan",
-    "Prof. Davis",
-    "Dr. Wilson"
-];
-const deviceTypes = [
-    "HP Zbook G3",
-    "Dell Latitude",
-    "MacBook Pro",
-    "Lenovo ThinkPad",
-    "Asus ROG"
-];
-const issueCategories = [
-    "hardware",
-    "software",
-    "network",
-    "account",
-    "other"
-];
-const priorities = [
-    "low",
-    "medium",
-    "high",
-    "critical"
-];
-const statuses = [
-    "open",
-    "in-progress",
-    "waiting-external",
-    "resolved",
-    "closed",
-    "reopened"
-];
-const randomIssueDescriptions = [
-    "Wi-Fi keeps disconnecting every 5 minutes",
-    "Screen flickers when laptop is moved",
-    "Battery drains very fast",
-    "Cannot login to school portal",
-    "Blue screen of death on startup",
-    "Keyboard keys sticking",
-    "Software installation failed",
-    "Printer not found on network",
-    "Mouse cursor lagging",
-    "Overheating during compilation",
-    "Audio not working",
-    "Webcam not detected",
-    "Hard drive making clicking noise",
-    "Cannot access shared drive",
-    "Application keeps crashing"
-];
-function getRandomElement(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-}
-function generateRandomTickets(count = 20) {
-    initializeData();
-    const newTickets = [];
-    for(let i = 0; i < count; i++){
-        const firstName = getRandomElement(firstNames);
-        const lastName = getRandomElement(lastNames);
-        const department = getRandomElement(departments);
-        const year = getRandomElement(years);
-        const issueCategory = getRandomElement(issueCategories);
-        // Generate a random past date within the last 30 days
-        const createdAt = new Date(Date.now() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000));
-        const ticket = {
-            id: `TKT-${String(mockTickets.length + newTickets.length + 1).padStart(3, "0")}`,
-            studentId: `STU-${Math.floor(Math.random() * 1000).toString().padStart(3, '0')}`,
-            studentName: `${firstName} ${lastName}`,
-            studentEmail: `${firstName.toLowerCase()}.${lastName.toLowerCase()}@school.edu`,
-            department: department,
-            year: year,
-            classYear: `${year.charAt(0).toUpperCase() + year.slice(1)} ${Math.floor(Math.random() * 4) + 1}`,
-            instructorName: getRandomElement(instructors),
-            deviceType: getRandomElement(deviceTypes),
-            deviceMacAddress: Array.from({
-                length: 6
-            }, ()=>Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join(':').toUpperCase(),
-            issueDescription: getRandomElement(randomIssueDescriptions),
-            issueType: issueCategory,
-            issueCategory: issueCategory,
-            status: getRandomElement(statuses),
-            createdAt: createdAt,
-            updatedAt: new Date(createdAt.getTime() + Math.random() * (Date.now() - createdAt.getTime())),
-            priority: getRandomElement(priorities),
-            isExternal: Math.random() > 0.8,
-            tags: Array.from({
-                length: Math.floor(Math.random() * 3)
-            }, ()=>getRandomElement(DEFAULT_TAGS))
-        };
-        if (ticket.status === "waiting-external") {
-            ticket.isExternal = true;
-            ticket.approvalStatus = Math.random() > 0.5 ? "approved" : "pending";
-        }
-        newTickets.push(ticket);
-    }
-    mockTickets = [
-        ...mockTickets,
-        ...newTickets
-    ];
-    saveTickets();
-    if ("TURBOPACK compile-time truthy", 1) {
-        window.dispatchEvent(new Event("storage")); // Trigger updates in other components listening to storage
-    }
-    return newTickets;
+    return {
+        ...newTicket,
+        createdAt: new Date(newTicket.createdAt),
+        updatedAt: new Date(newTicket.updatedAt)
+    };
 }
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
@@ -708,8 +385,8 @@ function AdminOverviewPage() {
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "AdminOverviewPage.useEffect": ()=>{
             const loadData = {
-                "AdminOverviewPage.useEffect.loadData": ()=>{
-                    const allTickets = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
+                "AdminOverviewPage.useEffect.loadData": async ()=>{
+                    const allTickets = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Downloads$2f$ITSys$2f$ITSystem$2f$lib$2f$ticket$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
                     setTickets(allTickets);
                     setIsInitialLoading(false);
                 }
