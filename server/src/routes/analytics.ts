@@ -25,6 +25,20 @@ analyticsApp.get("/dashboard", (c) => {
     const inProgressTickets = tickets.filter(t => t.status === "in-progress").length;
     const resolvedTickets = tickets.filter(t => t.status === "resolved" || t.status === "closed").length;
 
+    const byStatus: Record<string, number> = {};
+    tickets.forEach(t => {
+        byStatus[t.status] = (byStatus[t.status] || 0) + 1;
+    });
+
+    const OVERDUE_THRESHOLD = 15 * 60 * 1000;
+    const nowMs = Date.now();
+    const overdueCount = tickets.filter(t => {
+        const startTime = (t.status === "reopened" && t.reopenedAt)
+          ? new Date(t.reopenedAt).getTime()
+          : new Date(t.createdAt).getTime();
+        return (nowMs - startTime > OVERDUE_THRESHOLD) && (t.status === "open" || t.status === "reopened");
+    }).length;
+
     // Avg Resolution Time
     const resolvedWithTimes = tickets.filter(t => t.resolvedAt && t.createdAt);
     const totalResolutionTimeMs = resolvedWithTimes.reduce((acc, t) => {
@@ -71,7 +85,9 @@ analyticsApp.get("/dashboard", (c) => {
         avgResolutionTimeHours: parseFloat(avgResolutionTimeHours.toFixed(1)),
         ticketsPerDepartment,
         ticketsPerType,
-        recentActivity
+        recentActivity,
+        byStatus,
+        overdueCount
     };
 
     cachedStats = stats;
