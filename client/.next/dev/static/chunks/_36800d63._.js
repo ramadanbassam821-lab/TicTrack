@@ -381,16 +381,22 @@ async function getStudentTickets(studentId) {
 }
 async function updateTicket(id, updates) {
     try {
-        // Use PATCH for partial updates to align 100% with backend improvements
+        // Serialize updates as a plain string-keyed dictionary for the backend PATCH endpoint
+        const payload = {};
+        for (const [key, value] of Object.entries(updates)){
+            if (value !== undefined) {
+                payload[key] = value;
+            }
+        }
         const response = await fetch(`${API_BASE_URL}/tickets/${id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(updates)
+            body: JSON.stringify(payload)
         });
         if (!response.ok) {
-            // Fallback to PUT if PATCH fails (though we just added it)
+            // Fallback to PUT if PATCH fails
             const currentTicket = await getTicketById(id);
             if (!currentTicket) return undefined;
             const putResponse = await fetch(`${API_BASE_URL}/tickets/${id}`, {
@@ -3947,7 +3953,7 @@ function TicketForm({ onTicketCreated, initialData, editingTicketId }) {
             const fetchTags = {
                 "TicketForm.useEffect.fetchTags": async ()=>{
                     try {
-                        const response = await fetch('http://localhost:5286/api/tickets/tags');
+                        const response = await fetch('http://localhost:5287/api/tickets/tags');
                         if (response.ok) {
                             const tags = await response.json();
                             setAllTags(tags);
@@ -9620,13 +9626,13 @@ function WelcomeScreen() {
                                 children: displayName
                             }, void 0, false, {
                                 fileName: "[project]/components/ui/welcome-screen.tsx",
-                                lineNumber: 54,
+                                lineNumber: 53,
                                 columnNumber: 36
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/ui/welcome-screen.tsx",
-                        lineNumber: 53,
+                        lineNumber: 52,
                         columnNumber: 25
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -9634,23 +9640,23 @@ function WelcomeScreen() {
                         children: "Welcome Back to TicTrack"
                     }, void 0, false, {
                         fileName: "[project]/components/ui/welcome-screen.tsx",
-                        lineNumber: 56,
+                        lineNumber: 55,
                         columnNumber: 25
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/ui/welcome-screen.tsx",
-                lineNumber: 47,
+                lineNumber: 46,
                 columnNumber: 21
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/ui/welcome-screen.tsx",
-            lineNumber: 41,
+            lineNumber: 40,
             columnNumber: 17
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/ui/welcome-screen.tsx",
-        lineNumber: 39,
+        lineNumber: 38,
         columnNumber: 9
     }, this);
 }

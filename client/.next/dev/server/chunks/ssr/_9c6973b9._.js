@@ -3330,16 +3330,22 @@ async function getStudentTickets(studentId) {
 }
 async function updateTicket(id, updates) {
     try {
-        // Use PATCH for partial updates to align 100% with backend improvements
+        // Serialize updates as a plain string-keyed dictionary for the backend PATCH endpoint
+        const payload = {};
+        for (const [key, value] of Object.entries(updates)){
+            if (value !== undefined) {
+                payload[key] = value;
+            }
+        }
         const response = await fetch(`${API_BASE_URL}/tickets/${id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(updates)
+            body: JSON.stringify(payload)
         });
         if (!response.ok) {
-            // Fallback to PUT if PATCH fails (though we just added it)
+            // Fallback to PUT if PATCH fails
             const currentTicket = await getTicketById(id);
             if (!currentTicket) return undefined;
             const putResponse = await fetch(`${API_BASE_URL}/tickets/${id}`, {

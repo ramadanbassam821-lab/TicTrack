@@ -85,6 +85,39 @@ ticketsApp.post("/", async (c) => {
     return c.json(newTicket, 201);
 });
 
+// PATCH /api/tickets/:id — partial update (only fields present in the body are changed)
+ticketsApp.patch("/:id", async (c) => {
+    const id = c.req.param("id");
+    const body = await c.req.json();
+
+    const index = store.tickets.findIndex(t => t.id === id);
+    if (index === -1) return c.notFound();
+
+    const existingTicket = store.tickets[index];
+
+    const updatedTicket = {
+        ...existingTicket,
+        ...body,
+        updatedAt: new Date().toISOString()
+    };
+
+    // Auto-set timestamp fields on status transitions
+    if (body.status === "resolved" && existingTicket.status !== "resolved") {
+        updatedTicket.resolvedAt = new Date().toISOString();
+    }
+    if (body.status === "reopened" && existingTicket.status !== "reopened") {
+        updatedTicket.reopenedAt = new Date().toISOString();
+    }
+    if (body.status === "waiting-external" && !updatedTicket.externalTrackingNumber) {
+        const dateStr = new Date().toISOString().split('T')[0].replace(/-/g, '');
+        updatedTicket.externalTrackingNumber = `EXT-${dateStr}-${id.replace("TKT-", "")}`;
+    }
+
+    store.tickets[index] = updatedTicket;
+
+    return c.json(updatedTicket);
+});
+
 // PUT /api/tickets/:id
 ticketsApp.put("/:id", async (c) => {
     const id = c.req.param("id");

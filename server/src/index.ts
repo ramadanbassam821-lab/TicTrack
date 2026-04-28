@@ -14,7 +14,7 @@ const app = new Hono();
 app.use("*", logger());
 app.use("*", cors({
     origin: "*", // Allow all for development
-    allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization", "X-Total-Count", "X-Page", "X-Page-Size", "X-Total-Pages", "X-Cache"],
     exposeHeaders: ["X-Total-Count", "X-Page", "X-Page-Size", "X-Total-Pages", "X-Cache"]
 }));
