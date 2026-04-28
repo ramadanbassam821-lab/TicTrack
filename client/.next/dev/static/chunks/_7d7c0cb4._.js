@@ -1158,17 +1158,18 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$textarea
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/dialog.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-check.js [app-client] (ecmascript) <export default as CheckCircle2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__XCircle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-x.js [app-client] (ecmascript) <export default as XCircle>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/clock.js [app-client] (ecmascript) <export default as Clock>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/user.js [app-client] (ecmascript) <export default as User>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/monitor.js [app-client] (ecmascript) <export default as Monitor>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$triangle$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertTriangle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/triangle-alert.js [app-client] (ecmascript) <export default as AlertTriangle>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$truck$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Truck$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/truck.js [app-client] (ecmascript) <export default as Truck>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$banknote$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Banknote$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/banknote.js [app-client] (ecmascript) <export default as Banknote>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/api/tickets.ts [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$admin$2d$filter$2d$panel$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/admin/admin-filter-panel.tsx [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -1193,23 +1194,23 @@ function AwaitingApprovalPage() {
         "AwaitingApprovalPage.useEffect": ()=>{
             const loadData = {
                 "AwaitingApprovalPage.useEffect.loadData": async ()=>{
-                    const allTickets = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
-                    const relevant = allTickets.filter({
-                        "AwaitingApprovalPage.useEffect.loadData.relevant": (t)=>(t.status === "waiting-external" || t.isExternal) && t.status !== "closed" && t.status !== "resolved"
-                    }["AwaitingApprovalPage.useEffect.loadData.relevant"]).map({
-                        "AwaitingApprovalPage.useEffect.loadData.relevant": (t)=>({
+                    const all = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getTickets"])();
+                    const pending = all.filter({
+                        "AwaitingApprovalPage.useEffect.loadData.pending": (t)=>(t.status === "waiting-external" || t.isExternal) && t.status !== "closed" && t.status !== "resolved"
+                    }["AwaitingApprovalPage.useEffect.loadData.pending"]).map({
+                        "AwaitingApprovalPage.useEffect.loadData.pending": (t)=>({
                                 ...t,
-                                approvalStatus: t.approvalStatus || 'pending'
+                                approvalStatus: t.approvalStatus || "pending"
                             })
-                    }["AwaitingApprovalPage.useEffect.loadData.relevant"]).filter({
-                        "AwaitingApprovalPage.useEffect.loadData.relevant": (t)=>t.approvalStatus === 'pending'
-                    }["AwaitingApprovalPage.useEffect.loadData.relevant"]);
-                    setTickets(relevant);
+                    }["AwaitingApprovalPage.useEffect.loadData.pending"]).filter({
+                        "AwaitingApprovalPage.useEffect.loadData.pending": (t)=>t.approvalStatus === "pending"
+                    }["AwaitingApprovalPage.useEffect.loadData.pending"]);
+                    setTickets(pending);
                     setLoading(false);
                 }
             }["AwaitingApprovalPage.useEffect.loadData"];
             loadData();
-            const interval = setInterval(loadData, 2000);
+            const interval = setInterval(loadData, 3000);
             return ({
                 "AwaitingApprovalPage.useEffect": ()=>clearInterval(interval)
             })["AwaitingApprovalPage.useEffect"];
@@ -1238,20 +1239,20 @@ function AwaitingApprovalPage() {
         searchQuery,
         deviceFilter
     ]);
-    const handleApproveSubmit = ()=>{
+    const handleApproveSubmit = async ()=>{
         if (approvingTicket && repairCost) {
-            (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["updateTicket"])(approvingTicket.id, {
-                approvalStatus: 'approved',
+            await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["updateTicket"])(approvingTicket.id, {
+                approvalStatus: "approved",
                 repairCost: parseFloat(repairCost) || 0
             });
             setApprovingTicket(null);
             setRepairCost("");
         }
     };
-    const handleRejectSubmit = ()=>{
+    const handleRejectSubmit = async ()=>{
         if (rejectingTicket && rejectionReason) {
-            (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["updateTicket"])(rejectingTicket.id, {
-                approvalStatus: 'rejected',
+            await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2f$tickets$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["updateTicket"])(rejectingTicket.id, {
+                approvalStatus: "rejected",
                 rejectionReason: rejectionReason
             });
             setRejectingTicket(null);
@@ -1261,31 +1262,60 @@ function AwaitingApprovalPage() {
         className: "min-h-screen bg-zinc-950 font-sans text-white",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800",
+                className: "sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/60",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "p-8 pb-4",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "text-3xl font-black tracking-tighter uppercase italic text-white",
-                                children: "Pending verifications"
-                            }, void 0, false, {
-                                fileName: "[project]/app/admin/approval/page.tsx",
-                                lineNumber: 113,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-[10px] font-black text-amber-500 uppercase tracking-[0.3em] mt-1 animated-pulse",
-                                children: "Action Required"
-                            }, void 0, false, {
-                                fileName: "[project]/app/admin/approval/page.tsx",
-                                lineNumber: 114,
-                                columnNumber: 21
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-4",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "p-3 bg-amber-600/10 rounded-2xl border border-amber-600/20",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$truck$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Truck$3e$__["Truck"], {
+                                        className: "w-6 h-6 text-amber-500"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/admin/approval/page.tsx",
+                                        lineNumber: 108,
+                                        columnNumber: 29
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                    lineNumber: 107,
+                                    columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                            className: "text-3xl font-black tracking-tighter uppercase italic text-white",
+                                            children: "Pending Verifications"
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                            lineNumber: 111,
+                                            columnNumber: 29
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("text-[10px] font-black uppercase tracking-[0.3em] mt-0.5", tickets.length > 0 ? "text-amber-500 animate-pulse" : "text-zinc-500"),
+                                            children: tickets.length > 0 ? `${tickets.length} action${tickets.length !== 1 ? "s" : ""} required` : "All requests processed"
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                            lineNumber: 114,
+                                            columnNumber: 29
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                    lineNumber: 110,
+                                    columnNumber: 25
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/app/admin/approval/page.tsx",
+                            lineNumber: 106,
+                            columnNumber: 21
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/app/admin/approval/page.tsx",
-                        lineNumber: 112,
+                        lineNumber: 105,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$admin$2d$filter$2d$panel$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1298,375 +1328,315 @@ function AwaitingApprovalPage() {
                         showStatusFilter: false
                     }, void 0, false, {
                         fileName: "[project]/app/admin/approval/page.tsx",
-                        lineNumber: 116,
+                        lineNumber: 125,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/admin/approval/page.tsx",
-                lineNumber: 111,
+                lineNumber: 104,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-                className: "p-8 space-y-6",
-                children: filteredTickets.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex flex-col items-center justify-center py-32 border-2 border-dashed border-zinc-800 rounded-[3rem] bg-zinc-900/20",
+                className: "p-8 space-y-4 max-w-6xl mx-auto",
+                children: loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex flex-col items-center justify-center py-32 border-2 border-dashed border-zinc-800 rounded-[3rem]",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "w-20 h-20 bg-zinc-900 rounded-full flex items-center justify-center mb-6 border border-zinc-800",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
-                                className: "w-10 h-10 text-zinc-600"
-                            }, void 0, false, {
-                                fileName: "[project]/app/admin/approval/page.tsx",
-                                lineNumber: 131,
-                                columnNumber: 29
-                            }, this)
+                            className: "w-12 h-12 border-4 border-amber-600/30 border-t-amber-600 rounded-full animate-spin mb-4"
                         }, void 0, false, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 130,
-                            columnNumber: 25
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "text-xl font-bold text-zinc-500 uppercase tracking-tight",
-                            children: "No Pending Approvals"
-                        }, void 0, false, {
-                            fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 133,
+                            lineNumber: 140,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "text-sm text-zinc-600 font-medium",
-                            children: "All financial requests have been processed."
+                            className: "text-xs font-black text-zinc-600 uppercase tracking-widest",
+                            children: "Loading requests..."
                         }, void 0, false, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 134,
+                            lineNumber: 141,
                             columnNumber: 25
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/admin/approval/page.tsx",
-                    lineNumber: 129,
+                    lineNumber: 139,
+                    columnNumber: 21
+                }, this) : filteredTickets.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex flex-col items-center justify-center py-32 border-2 border-dashed border-zinc-800 rounded-[3rem] bg-zinc-900/20",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "w-20 h-20 bg-zinc-900 rounded-full flex items-center justify-center mb-6 border border-zinc-800",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
+                                className: "w-10 h-10 text-zinc-700"
+                            }, void 0, false, {
+                                fileName: "[project]/app/admin/approval/page.tsx",
+                                lineNumber: 146,
+                                columnNumber: 29
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/admin/approval/page.tsx",
+                            lineNumber: 145,
+                            columnNumber: 25
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                            className: "text-xl font-bold text-zinc-600 uppercase tracking-tight",
+                            children: "All Clear"
+                        }, void 0, false, {
+                            fileName: "[project]/app/admin/approval/page.tsx",
+                            lineNumber: 148,
+                            columnNumber: 25
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "text-sm text-zinc-700 font-medium mt-1",
+                            children: "No pending financial approvals."
+                        }, void 0, false, {
+                            fileName: "[project]/app/admin/approval/page.tsx",
+                            lineNumber: 149,
+                            columnNumber: 25
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/app/admin/approval/page.tsx",
+                    lineNumber: 144,
                     columnNumber: 21
                 }, this) : filteredTickets.map((ticket)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
-                        className: "overflow-hidden border-2 border-zinc-800 bg-[#09090b] rounded-[2rem] hover:border-red-600/30 transition-all duration-300 group",
+                        className: "overflow-hidden border-2 border-zinc-800 bg-[#09090b] rounded-[2rem] hover:border-amber-600/30 transition-all duration-300 group",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex flex-col lg:flex-row",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-full lg:w-4 bg-zinc-800 group-hover:bg-white/20 transition-colors"
+                                    className: "w-full lg:w-1.5 bg-amber-600/60 group-hover:bg-amber-500 transition-colors flex-shrink-0"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 141,
+                                    lineNumber: 156,
                                     columnNumber: 33
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "p-8 flex-1 flex flex-col lg:flex-row gap-8",
+                                    className: "p-7 flex-1 flex flex-col lg:flex-row gap-6",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex-1 space-y-6",
+                                            className: "flex-1 space-y-4",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex items-start justify-between",
+                                                    className: "flex flex-wrap items-center gap-2",
                                                     children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "flex items-center gap-4",
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
+                                                            variant: "outline",
+                                                            className: "h-7 px-3 font-mono font-bold text-zinc-500 border-zinc-800 bg-zinc-900/50 rounded-lg text-xs",
                                                             children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
-                                                                    variant: "outline",
-                                                                    className: "h-8 px-3 font-mono font-bold text-zinc-500 border-zinc-800 bg-zinc-900/50 rounded-lg",
-                                                                    children: [
-                                                                        "#",
-                                                                        ticket.id
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 149,
-                                                                    columnNumber: 49
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-xs font-bold text-zinc-500 uppercase tracking-wide",
-                                                                    children: [
-                                                                        "Submitted ",
-                                                                        new Date(ticket.updatedAt).toLocaleDateString()
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 150,
-                                                                    columnNumber: 49
-                                                                }, this)
+                                                                "#",
+                                                                ticket.id
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 148,
+                                                            lineNumber: 163,
                                                             columnNumber: 45
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
-                                                            className: "bg-white text-black border-0 uppercase tracking-wider font-black text-[10px] px-3 py-1 animate-pulse",
-                                                            children: "Action Required"
+                                                            className: "bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-black uppercase tracking-wider rounded-lg animate-pulse",
+                                                            children: "Awaiting Decision"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 152,
+                                                            lineNumber: 166,
+                                                            columnNumber: 45
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[10px] text-zinc-600 font-medium ml-auto",
+                                                            children: new Date(ticket.updatedAt).toLocaleDateString("en-US", {
+                                                                month: "short",
+                                                                day: "numeric"
+                                                            })
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                                            lineNumber: 169,
                                                             columnNumber: 45
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                                    lineNumber: 147,
+                                                    lineNumber: 162,
                                                     columnNumber: 41
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "space-y-4",
                                                     children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-xs font-black text-zinc-500 uppercase tracking-widest mb-1",
-                                                                    children: "Student Identity"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 157,
-                                                                    columnNumber: 49
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                                    className: "text-4xl font-black text-white tracking-tight uppercase italic",
-                                                                    children: ticket.studentName
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 158,
-                                                                    columnNumber: 49
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 156,
-                                                            columnNumber: 45
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "grid grid-cols-1 md:grid-cols-2 gap-4",
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                    className: "bg-zinc-900/50 p-4 rounded-xl border border-zinc-800",
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                            className: "text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1",
-                                                                            children: "Student ID"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 163,
-                                                                            columnNumber: 53
-                                                                        }, this),
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                            className: "flex items-center gap-3",
-                                                                            children: [
-                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
-                                                                                    className: "w-5 h-5 text-red-600"
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                                    lineNumber: 165,
-                                                                                    columnNumber: 57
-                                                                                }, this),
-                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                    className: "text-xl font-bold text-zinc-200",
-                                                                                    children: ticket.studentId
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                                    lineNumber: 166,
-                                                                                    columnNumber: 57
-                                                                                }, this)
-                                                                            ]
-                                                                        }, void 0, true, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 164,
-                                                                            columnNumber: 53
-                                                                        }, this)
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 162,
-                                                                    columnNumber: 49
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                    className: "bg-zinc-900/50 p-4 rounded-xl border border-zinc-800",
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                            className: "text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1",
-                                                                            children: "Device Model"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 170,
-                                                                            columnNumber: 53
-                                                                        }, this),
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                            className: "flex items-center gap-3",
-                                                                            children: [
-                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__["Monitor"], {
-                                                                                    className: "w-5 h-5 text-red-600"
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                                    lineNumber: 172,
-                                                                                    columnNumber: 57
-                                                                                }, this),
-                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                    className: "text-xl font-bold text-zinc-200",
-                                                                                    children: ticket.deviceType
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                                    lineNumber: 173,
-                                                                                    columnNumber: 57
-                                                                                }, this)
-                                                                            ]
-                                                                        }, void 0, true, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 171,
-                                                                            columnNumber: 53
-                                                                        }, this)
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 169,
-                                                                    columnNumber: 49
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 161,
-                                                            columnNumber: 45
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                    lineNumber: 155,
-                                                    columnNumber: 41
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "bg-zinc-900/30 p-6 rounded-2xl border border-zinc-800 flex items-start gap-4",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$truck$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Truck$3e$__["Truck"], {
-                                                            className: "w-6 h-6 text-zinc-500 mt-1"
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                            className: "text-3xl font-black text-white tracking-tight uppercase italic leading-none",
+                                                            children: ticket.studentName
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 180,
+                                                            lineNumber: 175,
                                                             columnNumber: 45
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex flex-wrap items-center gap-3 mt-2 text-xs text-zinc-500 font-medium",
                                                             children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1",
-                                                                    children: "Vendor Details"
-                                                                }, void 0, false, {
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "flex items-center gap-1.5",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
+                                                                            className: "w-3.5 h-3.5 text-zinc-600"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                                                            lineNumber: 180,
+                                                                            columnNumber: 53
+                                                                        }, this),
+                                                                        ticket.studentId
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                                                    lineNumber: 179,
+                                                                    columnNumber: 49
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "flex items-center gap-1.5",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__["Monitor"], {
+                                                                            className: "w-3.5 h-3.5 text-zinc-600"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                                                            lineNumber: 183,
+                                                                            columnNumber: 53
+                                                                        }, this),
+                                                                        ticket.deviceType
+                                                                    ]
+                                                                }, void 0, true, {
                                                                     fileName: "[project]/app/admin/approval/page.tsx",
                                                                     lineNumber: 182,
                                                                     columnNumber: 49
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                    className: "flex flex-col gap-1",
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "text-lg font-bold text-zinc-300",
-                                                                            children: ticket.externalRepairCompany || "Pending Vendor Assignment"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 184,
-                                                                            columnNumber: 53
-                                                                        }, this),
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "text-xs font-mono text-zinc-600",
-                                                                            children: ticket.externalTrackingNumber
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/admin/approval/page.tsx",
-                                                                            lineNumber: 185,
-                                                                            columnNumber: 53
-                                                                        }, this)
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/admin/approval/page.tsx",
-                                                                    lineNumber: 183,
-                                                                    columnNumber: 49
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 181,
+                                                            lineNumber: 178,
                                                             columnNumber: 45
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                                    lineNumber: 179,
+                                                    lineNumber: 174,
+                                                    columnNumber: 41
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-start gap-3 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$truck$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Truck$3e$__["Truck"], {
+                                                            className: "w-5 h-5 text-zinc-600 mt-0.5 flex-shrink-0"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                                            lineNumber: 189,
+                                                            columnNumber: 45
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-0.5",
+                                                                    children: "Vendor"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                                                    lineNumber: 191,
+                                                                    columnNumber: 49
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-base font-bold text-zinc-300",
+                                                                    children: ticket.externalRepairCompany || "Pending Vendor Assignment"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                                                    lineNumber: 192,
+                                                                    columnNumber: 49
+                                                                }, this),
+                                                                ticket.externalTrackingNumber && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-xs font-mono text-zinc-600 mt-0.5",
+                                                                    children: ticket.externalTrackingNumber
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                                                    lineNumber: 196,
+                                                                    columnNumber: 53
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/admin/approval/page.tsx",
+                                                            lineNumber: 190,
+                                                            columnNumber: 45
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/admin/approval/page.tsx",
+                                                    lineNumber: 188,
                                                     columnNumber: 41
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                            lineNumber: 146,
+                                            lineNumber: 161,
                                             columnNumber: 37
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex flex-col justify-center gap-4 min-w-[240px] border-l border-zinc-800 lg:pl-8",
+                                            className: "flex flex-col justify-center gap-3 min-w-[200px] lg:border-l lg:border-zinc-800 lg:pl-6",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                                     onClick: ()=>setApprovingTicket(ticket),
-                                                    className: "w-full h-16 bg-green-600 hover:bg-green-500 text-white font-black text-lg uppercase tracking-wider shadow-green-900/20 rounded-xl",
+                                                    className: "w-full h-14 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider rounded-xl transition-all",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
-                                                            className: "w-6 h-6 mr-3"
+                                                            className: "w-5 h-5 mr-2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 197,
+                                                            lineNumber: 208,
                                                             columnNumber: 45
                                                         }, this),
                                                         "Approve"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                                    lineNumber: 193,
+                                                    lineNumber: 204,
                                                     columnNumber: 41
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                                     variant: "outline",
                                                     onClick: ()=>setRejectingTicket(ticket),
-                                                    className: "w-full h-16 border-2 border-red-900/30 bg-red-950/10 hover:bg-red-950/50 text-red-600 font-black text-lg uppercase tracking-wider rounded-xl hover:border-red-600/50",
+                                                    className: "w-full h-14 border-2 border-rose-900/30 bg-rose-950/10 hover:bg-rose-950/40 text-rose-500 font-black text-sm uppercase tracking-wider rounded-xl hover:border-rose-600/50 transition-all",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__XCircle$3e$__["XCircle"], {
-                                                            className: "w-6 h-6 mr-3"
+                                                            className: "w-5 h-5 mr-2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                                            lineNumber: 205,
+                                                            lineNumber: 216,
                                                             columnNumber: 45
                                                         }, this),
                                                         "Reject"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                                    lineNumber: 200,
+                                                    lineNumber: 211,
                                                     columnNumber: 41
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                            lineNumber: 192,
+                                            lineNumber: 203,
                                             columnNumber: 37
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 143,
+                                    lineNumber: 158,
                                     columnNumber: 33
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 139,
+                            lineNumber: 154,
                             columnNumber: 29
                         }, this)
                     }, ticket.id, false, {
                         fileName: "[project]/app/admin/approval/page.tsx",
-                        lineNumber: 138,
+                        lineNumber: 153,
                         columnNumber: 25
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/app/admin/approval/page.tsx",
-                lineNumber: 127,
+                lineNumber: 136,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1676,37 +1646,37 @@ function AwaitingApprovalPage() {
                     className: "sm:max-w-md bg-zinc-900 border-2 border-zinc-800 text-white p-0 overflow-hidden",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
-                            className: "p-6 bg-red-950/20 border-b border-red-900/20",
+                            className: "p-6 bg-rose-950/20 border-b border-rose-900/20",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
-                                    className: "flex items-center gap-2 text-red-500 text-xl font-black uppercase tracking-tight",
+                                    className: "flex items-center gap-2 text-rose-500 text-xl font-black uppercase tracking-tight",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$triangle$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertTriangle$3e$__["AlertTriangle"], {
                                             className: "w-6 h-6"
                                         }, void 0, false, {
                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                            lineNumber: 221,
+                                            lineNumber: 232,
                                             columnNumber: 29
                                         }, this),
                                         "Confirm Rejection"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 220,
+                                    lineNumber: 231,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
-                                    className: "text-red-200/60 font-medium",
+                                    className: "text-rose-200/60 font-medium",
                                     children: "This action will notify IT Command. Please verify the reason below."
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 224,
+                                    lineNumber: 235,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 219,
+                            lineNumber: 230,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1719,27 +1689,27 @@ function AwaitingApprovalPage() {
                                         children: "Rejection Notice"
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin/approval/page.tsx",
-                                        lineNumber: 230,
+                                        lineNumber: 241,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
                                         value: rejectionReason,
                                         onChange: (e)=>setRejectionReason(e.target.value),
-                                        className: "min-h-[150px] bg-black/50 border-zinc-800 text-zinc-200 font-medium rounded-xl focus-visible:border-red-500/50 focus-visible:ring-red-500/20"
+                                        className: "min-h-[150px] bg-black/50 border-zinc-800 text-zinc-200 font-medium rounded-xl focus-visible:border-rose-500/50 focus-visible:ring-rose-500/20"
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin/approval/page.tsx",
-                                        lineNumber: 231,
+                                        lineNumber: 242,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/admin/approval/page.tsx",
-                                lineNumber: 229,
+                                lineNumber: 240,
                                 columnNumber: 25
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 228,
+                            lineNumber: 239,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -1752,33 +1722,33 @@ function AwaitingApprovalPage() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 239,
+                                    lineNumber: 250,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                     onClick: handleRejectSubmit,
-                                    className: "font-bold bg-red-600 hover:bg-red-700 text-white px-8",
+                                    className: "font-bold bg-rose-600 hover:bg-rose-700 text-white px-8",
                                     children: "Reject"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 240,
+                                    lineNumber: 253,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 238,
+                            lineNumber: 249,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/admin/approval/page.tsx",
-                    lineNumber: 218,
+                    lineNumber: 229,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/admin/approval/page.tsx",
-                lineNumber: 217,
+                lineNumber: 228,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1788,37 +1758,37 @@ function AwaitingApprovalPage() {
                     className: "sm:max-w-md bg-zinc-900 border-2 border-zinc-800 text-white p-0 overflow-hidden",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
-                            className: "p-6 bg-green-950/20 border-b border-green-900/20",
+                            className: "p-6 bg-emerald-950/20 border-b border-emerald-900/20",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
-                                    className: "flex items-center gap-3 text-green-500 text-xl font-black uppercase tracking-tight",
+                                    className: "flex items-center gap-3 text-emerald-500 text-xl font-black uppercase tracking-tight",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$banknote$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Banknote$3e$__["Banknote"], {
                                             className: "w-6 h-6"
                                         }, void 0, false, {
                                             fileName: "[project]/app/admin/approval/page.tsx",
-                                            lineNumber: 252,
+                                            lineNumber: 265,
                                             columnNumber: 29
                                         }, this),
                                         "Authorize Cost"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 251,
+                                    lineNumber: 264,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
-                                    className: "text-green-200/60 font-medium",
+                                    className: "text-emerald-200/60 font-medium",
                                     children: "Enter the approved estimated repair cost to finalize this request."
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 255,
+                                    lineNumber: 268,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 250,
+                            lineNumber: 263,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1831,7 +1801,7 @@ function AwaitingApprovalPage() {
                                         children: "Estimated Cost (EGP)"
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin/approval/page.tsx",
-                                        lineNumber: 261,
+                                        lineNumber: 274,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1842,7 +1812,7 @@ function AwaitingApprovalPage() {
                                                 children: "EGP"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/admin/approval/page.tsx",
-                                                lineNumber: 263,
+                                                lineNumber: 276,
                                                 columnNumber: 33
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -1850,17 +1820,17 @@ function AwaitingApprovalPage() {
                                                 placeholder: "0.00",
                                                 value: repairCost,
                                                 onChange: (e)=>setRepairCost(e.target.value),
-                                                className: "h-16 pl-20 text-3xl font-black bg-black/50 border-zinc-800 text-white rounded-xl focus-visible:border-green-500/50 focus-visible:ring-green-500/20",
+                                                className: "h-16 pl-20 text-3xl font-black bg-black/50 border-zinc-800 text-white rounded-xl focus-visible:border-emerald-500/50 focus-visible:ring-emerald-500/20",
                                                 autoFocus: true
                                             }, void 0, false, {
                                                 fileName: "[project]/app/admin/approval/page.tsx",
-                                                lineNumber: 264,
+                                                lineNumber: 277,
                                                 columnNumber: 33
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/admin/approval/page.tsx",
-                                        lineNumber: 262,
+                                        lineNumber: 275,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1868,18 +1838,18 @@ function AwaitingApprovalPage() {
                                         children: "This amount will be logged against the department budget."
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin/approval/page.tsx",
-                                        lineNumber: 273,
+                                        lineNumber: 286,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/admin/approval/page.tsx",
-                                lineNumber: 260,
+                                lineNumber: 273,
                                 columnNumber: 25
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 259,
+                            lineNumber: 272,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -1892,39 +1862,40 @@ function AwaitingApprovalPage() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 277,
+                                    lineNumber: 292,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                     onClick: handleApproveSubmit,
-                                    className: "font-bold bg-green-600 hover:bg-green-700 text-white px-8 h-12 text-lg",
+                                    disabled: !repairCost,
+                                    className: "font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-8 h-12 text-lg disabled:opacity-40",
                                     children: "Confirm & Approve"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin/approval/page.tsx",
-                                    lineNumber: 278,
+                                    lineNumber: 295,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/admin/approval/page.tsx",
-                            lineNumber: 276,
+                            lineNumber: 291,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/admin/approval/page.tsx",
-                    lineNumber: 249,
+                    lineNumber: 262,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/admin/approval/page.tsx",
-                lineNumber: 248,
+                lineNumber: 261,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/admin/approval/page.tsx",
-        lineNumber: 110,
+        lineNumber: 101,
         columnNumber: 9
     }, this);
 }

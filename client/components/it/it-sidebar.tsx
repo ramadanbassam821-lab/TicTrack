@@ -16,7 +16,8 @@ import {
     Calendar,
     Settings,
     LogOut,
-    RotateCcw
+    RotateCcw,
+    Truck
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
@@ -88,6 +89,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
         { id: "open", label: "Open / New", icon: ShieldAlert, count: statusCounts.open },
         { id: "reopened", label: "Reopened", icon: RotateCcw, count: statusCounts.reopened },
         { id: "in-progress", label: "Under Repair", icon: Wrench, count: statusCounts["in-progress"] },
+        { id: "waiting-external-approved", label: "Ext. Approved", icon: Truck, count: statusCounts["waiting-external-approved"] },
         { id: "resolved", label: "Resolved", icon: CheckCircle2, count: statusCounts.resolved },
         { id: "closed", label: "Archived", icon: Archive, count: statusCounts.closed },
     ]

@@ -15,7 +15,7 @@
   "static/chunks/node_modules_@radix-ui_02a435e6._.js",
   "static/chunks/node_modules_@reduxjs_toolkit_b00a18bb._.js",
   "static/chunks/node_modules_@floating-ui_1b6e7b6d._.js",
-  "static/chunks/node_modules_69a3a5a1._.js"
+  "static/chunks/node_modules_7472a6b0._.js"
 ],
     source: "dynamic"
 });

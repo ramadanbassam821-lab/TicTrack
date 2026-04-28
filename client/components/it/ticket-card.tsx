@@ -17,7 +17,10 @@ import {
   RotateCcw,
   CheckCircle2,
   Archive,
-  Hash
+  Hash,
+  Truck,
+  XCircle,
+  Banknote
 } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -175,6 +178,29 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                 <Badge className={cn("px-3 py-1 rounded-lg font-bold text-[10px] tracking-wide border-none", status.color)}>
                   {status.label}
                 </Badge>
+                {/* Approval status badge for external tickets */}
+                {ticket.status === "waiting-external" && (
+                  <>
+                    {ticket.approvalStatus === "approved" && (
+                      <Badge className="px-3 py-1 bg-emerald-600 text-white rounded-lg font-bold text-[10px] tracking-wide flex items-center gap-1.5 border-none">
+                        <Banknote className="w-3 h-3" />
+                        APPROVED
+                      </Badge>
+                    )}
+                    {ticket.approvalStatus === "rejected" && (
+                      <Badge className="px-3 py-1 bg-rose-700 text-white rounded-lg font-bold text-[10px] tracking-wide flex items-center gap-1.5 border-none">
+                        <XCircle className="w-3 h-3" />
+                        REJECTED
+                      </Badge>
+                    )}
+                    {(!ticket.approvalStatus || ticket.approvalStatus === "pending") && (
+                      <Badge className="px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-lg font-bold text-[10px] tracking-wide flex items-center gap-1.5 animate-pulse">
+                        <Truck className="w-3 h-3" />
+                        AWAITING APPROVAL
+                      </Badge>
+                    )}
+                  </>
+                )}
                 {isOverdue && (
                   <Badge className="px-3 py-1 bg-red-600 text-white rounded-lg font-bold text-[10px] tracking-wide animate-pulse">
                     OVERDUE
@@ -249,6 +275,54 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                     {tag}
                   </span>
                 ))}
+              </div>
+            )}
+
+            {/* External repair info panel */}
+            {ticket.status === "waiting-external" && (
+              <div className={cn(
+                "rounded-2xl p-5 border-2",
+                ticket.approvalStatus === "approved"
+                  ? "bg-emerald-950/20 border-emerald-800/30"
+                  : ticket.approvalStatus === "rejected"
+                    ? "bg-rose-950/20 border-rose-800/30"
+                    : "bg-amber-950/10 border-amber-800/20"
+              )}>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <Truck className={cn("w-4 h-4",
+                      ticket.approvalStatus === "approved" ? "text-emerald-500" :
+                      ticket.approvalStatus === "rejected" ? "text-rose-500" : "text-amber-500"
+                    )} />
+                    <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">External Repair</span>
+                  </div>
+                  {ticket.approvalStatus === "approved" && ticket.repairCost !== undefined && (
+                    <span className="px-3 py-1 bg-emerald-600 text-white rounded-lg font-black text-xs flex items-center gap-1.5">
+                      <Banknote className="w-3.5 h-3.5" />
+                      EGP {ticket.repairCost.toLocaleString()}
+                    </span>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {ticket.externalRepairCompany && (
+                    <div className="bg-background/40 rounded-xl p-3">
+                      <p className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-wider mb-1">Vendor</p>
+                      <p className="text-sm font-bold text-foreground">{ticket.externalRepairCompany}</p>
+                    </div>
+                  )}
+                  {ticket.externalTrackingNumber && (
+                    <div className="bg-background/40 rounded-xl p-3">
+                      <p className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-wider mb-1">Tracking #</p>
+                      <p className="text-sm font-bold font-mono text-foreground">{ticket.externalTrackingNumber}</p>
+                    </div>
+                  )}
+                </div>
+                {ticket.approvalStatus === "rejected" && ticket.rejectionReason && (
+                  <div className="mt-3 p-3 bg-rose-950/30 border border-rose-800/30 rounded-xl">
+                    <p className="text-[10px] font-black text-rose-500 uppercase tracking-wider mb-1">Rejection Reason</p>
+                    <p className="text-sm text-rose-200/80 font-medium">"{ticket.rejectionReason}"</p>
+                  </div>
+                )}
               </div>
             )}
 

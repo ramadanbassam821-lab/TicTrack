@@ -35,7 +35,7 @@ export default function ITDashboard() {
   const [showExportModal, setShowExportModal] = useState(false)
   const [viewMode, setViewMode] = useState<"feed" | "protocols">("feed")
   const [statusCounts, setStatusCounts] = useState({
-    all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0
+    all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0, "waiting-external-approved": 0
   })
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -62,6 +62,11 @@ export default function ITDashboard() {
       const data = await getTickets()
       setTickets(data)
       setIsInitialLoading(false)
+      // Compute approved external count from tickets
+      setStatusCounts(prev => ({
+        ...prev,
+        "waiting-external-approved": data.filter(t => t.status === "waiting-external" && t.approvalStatus === "approved").length
+      }))
     }
     loadTicketsData()
 
@@ -78,7 +83,8 @@ export default function ITDashboard() {
             "waiting-external": stats.byStatus["waiting-external"] || 0,
             resolved: stats.byStatus.resolved || 0,
             closed: stats.byStatus.closed || 0,
-            overdue: stats.overdueCount || 0
+            overdue: stats.overdueCount || 0,
+            "waiting-external-approved": 0 // will be computed from tickets below
           })
         }
       } catch (error) {
@@ -161,6 +167,8 @@ export default function ITDashboard() {
 
     if (activeTab === "overdue") {
       list = list.filter(isOverdue)
+    } else if (activeTab === "waiting-external-approved") {
+      list = list.filter(t => t.status === "waiting-external" && t.approvalStatus === "approved")
     } else if (activeTab === "all") {
       const validStatuses = ["open", "in-progress", "waiting-external", "resolved", "closed", "reopened"]
       list = list.filter(t => validStatuses.includes(t.status))
@@ -221,6 +229,11 @@ export default function ITDashboard() {
     const data = await getTickets()
     setTickets(data)
     setRefreshKey((prev) => prev)
+    // Re-sync the approved external count
+    setStatusCounts(prev => ({
+      ...prev,
+      "waiting-external-approved": data.filter(t => t.status === "waiting-external" && t.approvalStatus === "approved").length
+    }))
   }
 
   // Status counts are now fetched from backend analytics (see useEffect above)
@@ -267,7 +280,8 @@ export default function ITDashboard() {
                   {activeTab === 'overview' ? 'Management Dashboard' :
                     activeTab === 'overdue' ? 'Overdue Feed' :
                       activeTab === 'all' ? 'All Tickets Feed' :
-                        `All Tickets / ${activeTab.replace('-', ' ')}`}
+                        activeTab === 'waiting-external-approved' ? 'Approved External Repairs' :
+                          `All Tickets / ${activeTab.replace('-', ' ')}`}
                 </h2>
                 <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
