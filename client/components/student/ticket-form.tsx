@@ -147,7 +147,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     // Fetch tags from backend API
     const fetchTags = async () => {
       try {
-        const response = await fetch('http://localhost:5286/api/tickets/tags')
+        const response = await fetch('http://localhost:5287/api/tickets/tags')
         if (response.ok) {
           const tags = await response.json()
           setAllTags(tags)

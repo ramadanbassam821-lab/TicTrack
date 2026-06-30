@@ -67,6 +67,8 @@ export interface DashboardStats {
     ticketsPerDepartment: Record<string, number>;
     ticketsPerType: Record<string, number>;
     recentActivity: ActivityLog[];
+    byStatus: Record<string, number>;
+    overdueCount: number;
 }
 
 export interface ActivityLog {

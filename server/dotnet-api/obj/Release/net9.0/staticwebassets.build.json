@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "5fcfWVGRN9vHDaLiTTWfucU4OaDn4CSShlZJA3iguWM=",
+  "Source": "TicTrack.Api",
+  "BasePath": "_content/TicTrack.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

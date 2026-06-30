@@ -5584,7 +5584,7 @@ function ITFilterPanel({ searchQuery, onSearchChange, priorityFilter, onPriority
         // Fetch tags from backend API
         const fetchTags = async ()=>{
             try {
-                const response = await fetch('http://localhost:5286/api/tickets/tags');
+                const response = await fetch('http://localhost:5287/api/tickets/tags');
                 if (response.ok) {
                     const tags = await response.json();
                     setAvailableTags(tags);
@@ -6880,13 +6880,13 @@ function WelcomeScreen() {
                                 children: displayName
                             }, void 0, false, {
                                 fileName: "[project]/components/ui/welcome-screen.tsx",
-                                lineNumber: 54,
+                                lineNumber: 53,
                                 columnNumber: 36
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/ui/welcome-screen.tsx",
-                        lineNumber: 53,
+                        lineNumber: 52,
                         columnNumber: 25
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6894,23 +6894,23 @@ function WelcomeScreen() {
                         children: "Welcome Back to TicTrack"
                     }, void 0, false, {
                         fileName: "[project]/components/ui/welcome-screen.tsx",
-                        lineNumber: 56,
+                        lineNumber: 55,
                         columnNumber: 25
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/ui/welcome-screen.tsx",
-                lineNumber: 47,
+                lineNumber: 46,
                 columnNumber: 21
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/ui/welcome-screen.tsx",
-            lineNumber: 41,
+            lineNumber: 40,
             columnNumber: 17
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/ui/welcome-screen.tsx",
-        lineNumber: 39,
+        lineNumber: 38,
         columnNumber: 9
     }, this);
 }

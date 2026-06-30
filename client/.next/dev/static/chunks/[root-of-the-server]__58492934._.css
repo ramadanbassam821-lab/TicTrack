@@ -5930,16 +5930,6 @@
     }
   }
 
-  .shadow-red-600\/30 {
-    --tw-shadow-color: #e400144d;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .shadow-red-600\/30 {
-      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-red-600) 30%, transparent) var(--tw-shadow-alpha), transparent);
-    }
-  }
-
   .shadow-red-600\/40 {
     --tw-shadow-color: #e4001466;
   }
