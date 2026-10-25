@@ -10,8 +10,24 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter(System.Text.Json.JsonNamingPolicy.KebabCaseLower));
     });
-builder.Services.AddDbContext<TicketDbContext>(options =>
-    options.UseInMemoryDatabase("TicTrackDb"));
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    connectionString = Environment.GetEnvironmentVariable("SQLSERVER_CONNECTION_STRING");
+}
+
+if (!string.IsNullOrWhiteSpace(connectionString))
+{
+    builder.Services.AddDbContext<TicketDbContext>(options =>
+        options.UseSqlServer(connectionString, sqlOptions =>
+            sqlOptions.EnableRetryOnFailure()));
+}
+else
+{
+    builder.Services.AddDbContext<TicketDbContext>(options =>
+        options.UseInMemoryDatabase("TicTrackDb"));
+}
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -35,6 +51,7 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var context = services.GetRequiredService<TicketDbContext>();
+    context.Database.EnsureCreated();
     DbSeeder.Seed(context);
 }
 

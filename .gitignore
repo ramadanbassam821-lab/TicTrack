@@ -1,1 +1,18 @@
-node_modules
+# Dependencies
+
+node_modules/
+
+# Next.js generated files
+
+client/.next/
+
+# .NET generated files
+
+server/dotnet-api/bin/
+server/dotnet-api/obj/
+
+# Environment variables and secrets
+
+.env
+.env.*
+!.env.example
