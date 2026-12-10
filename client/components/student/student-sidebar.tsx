@@ -7,7 +7,8 @@ import {
     Wrench,
     LogOut,
     User,
-    ShieldCheck
+    Menu,
+    X
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
@@ -23,6 +24,8 @@ interface SidebarItemProps {
 function SidebarItem({ id, label, icon: Icon, active, onClick }: SidebarItemProps) {
     return (
         <button
+            type="button"
+            aria-current={active ? "page" : undefined}
             onClick={() => onClick(id)}
             className={cn(
                 "w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden",
@@ -50,15 +53,37 @@ interface StudentSidebarProps {
 }
 
 export default function StudentSidebar({ activeTab, onTabChange }: StudentSidebarProps) {
+    const [isOpen, setIsOpen] = useState(false)
+
     const navItems = [
         { id: "overview", label: "Dashboard", icon: LayoutDashboard },
         { id: "tickets", label: "My Tickets", icon: TicketIcon },
         { id: "common-issues", label: "Common Issues", icon: Wrench },
     ]
 
+    const handleTabChange = (id: string) => {
+        onTabChange(id)
+        setIsOpen(false)
+    }
+
     return (
-        <aside className="fixed inset-y-0 left-0 z-40 w-72 bg-card border-r border-border flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen">
-            { }
+        <>
+            <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={isOpen ? "Close student navigation" : "Open student navigation"}
+                aria-expanded={isOpen}
+                className="fixed top-4 left-4 z-50 lg:hidden bg-background/80 backdrop-blur-md border border-border rounded-xl"
+                onClick={() => setIsOpen(!isOpen)}
+            >
+                {isOpen ? <X /> : <Menu />}
+            </Button>
+
+            <aside className={cn(
+                "fixed inset-y-0 left-0 z-40 w-72 bg-card border-r border-border flex flex-col transition-transform duration-500 lg:translate-x-0 lg:static lg:h-screen",
+                isOpen ? "translate-x-0" : "-translate-x-full"
+            )}>
             <div className="p-8">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center border border-border overflow-hidden">
@@ -71,7 +96,6 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                 </div>
             </div>
 
-            { }
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-8">
                 <div>
                     <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Main Menu</h2>
@@ -81,14 +105,13 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                                 key={item.id}
                                 {...item}
                                 active={activeTab === item.id}
-                                onClick={onTabChange}
+                                onClick={handleTabChange}
                             />
                         ))}
                     </div>
                 </div>
             </div>
 
-            { }
             <div className="p-4 border-t border-border">
                 <div className="bg-muted/50 rounded-2xl p-4 flex items-center gap-3 border border-border/50">
                     <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
@@ -99,6 +122,8 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">Access</p>
                     </div>
                     <button
+                        type="button"
+                        aria-label="Log out"
                         onClick={() => {
                             localStorage.removeItem("currentUser")
                             window.location.href = "/"
@@ -109,6 +134,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                     </button>
                 </div>
             </div>
-        </aside>
+            </aside>
+        </>
     )
 }

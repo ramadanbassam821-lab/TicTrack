@@ -134,6 +134,8 @@ const INSTRUCTORS = [
 export default function TicketForm({ onTicketCreated, initialData, editingTicketId }: TicketFormProps) {
   const [currentStep, setCurrentStep] = useState(1)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [submittedTicketId, setSubmittedTicketId] = useState<string>()
+  const [submitError, setSubmitError] = useState("")
   const [loading, setLoading] = useState(false)
   const [instructorOpen, setInstructorOpen] = useState(false)
   const [isFetchingInfo, setIsFetchingInfo] = useState(false)
@@ -147,7 +149,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     // Fetch tags from backend API
     const fetchTags = async () => {
       try {
-        const response = await fetch('http://localhost:5287/api/tickets/tags')
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5286/api'
+        const response = await fetch(`${apiBaseUrl}/tickets/tags`)
         if (response.ok) {
           const tags = await response.json()
           setAllTags(tags)
@@ -354,9 +357,10 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const onSubmit = async (data: TicketValues) => {
     if (currentStep < 3) return;
     setLoading(true)
+    setSubmitError("")
     try {
       if (editingTicketId) {
-        await updateTicket(editingTicketId, {
+        const updatedTicket = await updateTicket(editingTicketId, {
           studentName: data.studentName,
           year: data.year as any,
           classYear: data.classYear,
@@ -372,9 +376,11 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
             ? [...data.tags, data.customIssueTitle.toUpperCase()]
             : data.tags,
         })
+        if (!updatedTicket) throw new Error("The ticket update failed. Please try again.")
+        setSubmittedTicketId(updatedTicket.id)
       } else {
         const studentId = `STU-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
-        await createTicket({
+        const createdTicket = await createTicket({
           studentId,
           studentName: data.studentName,
           studentEmail: `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,
@@ -395,12 +401,16 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
             ? [...data.tags, data.customIssueTitle.toUpperCase()]
             : data.tags,
         } as any)
+        setSubmittedTicketId(createdTicket.id)
       }
 
       setShowSuccess(true)
       setTimeout(() => {
         onTicketCreated()
-      }, 2000)
+      }, 3000)
+    } catch (error) {
+      console.error("Failed to submit ticket:", error)
+      setSubmitError(error instanceof Error ? error.message : "The ticket could not be submitted. Please try again.")
     } finally {
       setLoading(false)
     }
@@ -415,15 +425,29 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   return (
     <div className="flex flex-col lg:flex-row gap-8 items-start">
       {showSuccess && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none animate-in fade-in duration-300 backdrop-blur-sm bg-black/10">
-          <div className="bg-card border-2 border-primary rounded-3xl p-12 flex flex-col items-center gap-6 animate-in zoom-in-95 duration-300 pointer-events-auto">
+        <div role="status" aria-live="polite" className="fixed inset-0 flex items-center justify-center z-50 p-4 animate-in fade-in duration-300 backdrop-blur-sm bg-black/30">
+          <div className="w-full max-w-lg bg-card border-2 border-green-600 rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-6 text-center shadow-2xl animate-in zoom-in-95 duration-300">
             <div className="w-24 h-24 rounded-full bg-green-100 dark:bg-green-500/10 flex items-center justify-center mb-2">
               <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
             </div>
-            <div className="text-center">
-              <h3 className="text-3xl font-black text-foreground tracking-tight">{editingTicketId ? "UPDATE COMPLETE!" : "MISSION SUCCESS!"}</h3>
-              <p className="text-muted-foreground mt-2 text-lg font-bold">{editingTicketId ? "Your ticket has been updated successfully." : "Your ticket has been dispatched to IT COMMAND."}</p>
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{editingTicketId ? "TICKET UPDATED SUCCESSFULLY" : "TICKET SUBMITTED SUCCESSFULLY"}</h3>
+              <p className="text-muted-foreground mt-3 text-base sm:text-lg font-bold">
+                {editingTicketId ? "Your changes were saved." : "Your support request was received and saved."}
+              </p>
+              {submittedTicketId && (
+                <p className="mt-3 text-sm font-bold text-green-700 dark:text-green-400">Ticket ID: {submittedTicketId}</p>
+              )}
             </div>
+          </div>
+        </div>
+      )}
+      {submitError && (
+        <div role="alert" aria-live="assertive" className="fixed inset-0 flex items-center justify-center z-50 p-4 bg-black/30 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-card border-2 border-destructive rounded-3xl p-8 text-center shadow-2xl">
+            <h3 className="text-xl font-black text-destructive">TICKET WAS NOT SUBMITTED</h3>
+            <p className="mt-3 text-sm text-muted-foreground break-words">{submitError}</p>
+            <Button type="button" className="mt-6" onClick={() => setSubmitError("")}>Close and try again</Button>
           </div>
         </div>
       )}
@@ -543,7 +567,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         <Form {...form}>
           <div className="space-y-8">
             {/* Sticky Action Bar */}
-            <div className="sticky top-[73px] lg:top-[81px] z-30 -mx-4 px-4 py-4 bg-background/80 backdrop-blur-xl border-b border-border/50 flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-500">
+            <div className="sticky top-[73px] lg:top-[81px] z-30 -mx-4 px-4 py-4 bg-background/80 backdrop-blur-xl border-b border-border/50 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-500">
               <div className="flex items-center gap-6">
                 <div className="hidden sm:flex flex-col">
                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Mission Progress</span>
@@ -568,24 +592,25 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={handleBack}
                   disabled={currentStep === 1 || loading}
-                  className="h-12 px-6 text-xs font-black gap-2 group disabled:opacity-30 hover:bg-muted rounded-xl"
+                  className="h-12 px-3 sm:px-6 text-xs font-black gap-2 group disabled:opacity-30 hover:bg-muted rounded-xl"
                 >
                   <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                  PREVIOUS
+                  <span className="hidden sm:inline">PREVIOUS</span>
                 </Button>
 
                 <Button
                   type="button"
                   onClick={onMainAction}
                   disabled={loading}
+                  aria-label={currentStep < 3 ? "Continue to next step" : (editingTicketId ? "Update ticket" : "Submit ticket")}
                   className={cn(
-                    "h-12 px-8 text-xs font-black bg-primary text-white hover:bg-primary/90 rounded-xl transition-all active:scale-95 gap-3",
+                    "h-12 px-4 sm:px-8 text-xs font-black whitespace-nowrap bg-primary text-white hover:bg-primary/90 rounded-xl transition-all active:scale-95 gap-2 sm:gap-3",
                     currentStep === 3 && "bg-red-600 hover:bg-red-500"
                   )}
                 >
@@ -596,7 +621,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                     </>
                   ) : (
                     <>
-                      {loading ? (editingTicketId ? "UPDATING..." : "DISPATCHING...") : (editingTicketId ? "UPDATE DISPATCH" : "DISPATCH TICKET")}
+                      {loading ? (editingTicketId ? "UPDATING..." : "SUBMITTING...") : (editingTicketId ? "UPDATE TICKET" : "SUBMIT TICKET")}
                       {!loading && <CheckCircle className="w-5 h-5" />}
                     </>
                   )}

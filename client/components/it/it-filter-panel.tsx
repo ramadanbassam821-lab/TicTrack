@@ -62,7 +62,8 @@ export default function ITFilterPanel({
         // Fetch tags from backend API
         const fetchTags = async () => {
             try {
-                const response = await fetch('http://localhost:5287/api/tickets/tags')
+                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5286/api'
+                const response = await fetch(`${apiBaseUrl}/tickets/tags`)
                 if (response.ok) {
                     const tags = await response.json()
                     setAvailableTags(tags)

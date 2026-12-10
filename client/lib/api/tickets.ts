@@ -1,7 +1,7 @@
 import type { Ticket } from "../types"
 import { showNotification } from "../notification"
 
-const API_BASE_URL = "http://localhost:5287/api"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5286/api"
 
 export async function getTickets(): Promise<Ticket[]> {
     try {
@@ -81,7 +81,10 @@ export async function createTicket(ticket: Omit<Ticket, "id" | "createdAt" | "up
         body: JSON.stringify(ticket),
     })
 
-    if (!response.ok) throw new Error("Failed to create ticket")
+    if (!response.ok) {
+        const details = await response.text()
+        throw new Error(details || `Failed to create ticket (${response.status})`)
+    }
     const newTicket = await response.json()
 
     if (typeof window !== "undefined") {
