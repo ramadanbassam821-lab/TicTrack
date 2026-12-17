@@ -33,23 +33,20 @@ import { cn } from "@/lib/utils"
 
 const ticketSchema = z.object({
   studentName: z.string().min(2, "Name must be at least 2 characters"),
-  year: z.enum(["senior", "wheeler", "junior"]),
-  classYear: z.string().min(1, "Please select your class"),
+  year: z.enum(["senior", "wheeler", "junior"]).optional(),
+  classYear: z.string().optional(),
   instructorName: z.string().min(2, "Instructor name is required"),
-  deviceType: z.string().min(1, "Please select your device type"),
-  deviceMacAddress: z.string().regex(
-    /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/,
-    "Invalid MAC address (e.g., AA:BB:CC:DD:EE:FF)"
-  ),
-  priority: z.enum(["low", "medium", "high", "critical"]),
-  issueCategory: z.string().min(1, "Please select an issue category"),
+  deviceType: z.string().optional(),
+  deviceMacAddress: z.string().optional(),
+  priority: z.enum(["low", "medium", "high", "critical"]).optional(),
+  issueCategory: z.string().optional(),
   customIssueTitle: z.string().optional().refine((val) => {
     if (!val) return true
     return val.trim().split(/\s+/).length <= 4
   }, "Title must be 4 words or less"),
-  issueDescription: z.string().min(10, "Please provide more details about the issue"),
+  issueDescription: z.string().optional(),
   hostName: z.string().optional(),
-  tags: z.array(z.string()),
+  tags: z.array(z.string()).optional(),
 }).refine((data) => {
   if (data.issueCategory === "other" && (!data.customIssueTitle || data.customIssueTitle.trim().length === 0)) {
     return false
@@ -81,6 +78,7 @@ interface TicketFormProps {
   onTicketCreated: () => void
   initialData?: Partial<TicketValues>
   editingTicketId?: string
+  submitterType?: "student" | "teacher"
 }
 
 const QUICK_PICKS = [
@@ -116,6 +114,10 @@ const QUICK_PICKS = [
 
 const INSTRUCTORS = [
   {
+    label: "Departments",
+    options: ["IT Department", "IS Department", "CS Department"]
+  },
+  {
     label: "Engineers",
     options: [
       "Eng: Rawan", "Eng: Youssef", "Eng: Alaa(M)", "Eng: Alaa(F)", "Eng: Mai",
@@ -131,7 +133,7 @@ const INSTRUCTORS = [
   }
 ]
 
-export default function TicketForm({ onTicketCreated, initialData, editingTicketId }: TicketFormProps) {
+export default function TicketForm({ onTicketCreated, initialData, editingTicketId, submitterType = "student" }: TicketFormProps) {
   const [currentStep, setCurrentStep] = useState(1)
   const [showSuccess, setShowSuccess] = useState(false)
   const [submittedTicketId, setSubmittedTicketId] = useState<string>()
@@ -177,6 +179,33 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
     }
   }, [initialData, form])
 
+  useEffect(() => {
+    if (initialData || editingTicketId) return
+
+    if (submitterType === "teacher") {
+      form.setValue("year", "senior", { shouldValidate: false })
+      form.setValue("classYear", "Teacher", { shouldValidate: true })
+    }
+
+    const currentUser = localStorage.getItem("currentUser")
+    const savedName = localStorage.getItem("profileName")
+
+    if (savedName?.trim()) {
+      form.setValue("studentName", savedName.trim(), { shouldValidate: true })
+    } else if (currentUser) {
+      const nameFromEmail = currentUser
+        .split("@")[0]
+        .split(/[._-]+/)
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ")
+
+      if (nameFromEmail) {
+        form.setValue("studentName", nameFromEmail, { shouldValidate: false })
+      }
+    }
+  }, [initialData, editingTicketId, form])
+
   const { watch, setValue, trigger } = form
   const watchedValues = watch()
   const watchedYear = watchedValues.year
@@ -219,11 +248,12 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   }
 
   const getClassOptions = () => {
-    const yearNum = watchedYear === "senior" ? 4 : watchedYear === "wheeler" ? 5 : 3
+    const selectedYear = watchedYear || "senior"
+    const yearNum = selectedYear === "senior" ? 4 : selectedYear === "wheeler" ? 5 : 3
     const baseNum = 1
     return Array.from({ length: 4 }, (_, i) => ({
-      value: `${watchedYear.charAt(0).toUpperCase() + watchedYear.slice(1)} ${baseNum + i}`,
-      label: `${watchedYear.charAt(0).toUpperCase() + watchedYear.slice(1)} ${baseNum + i}`,
+      value: `${selectedYear.charAt(0).toUpperCase() + selectedYear.slice(1)} ${baseNum + i}`,
+      label: `${selectedYear.charAt(0).toUpperCase() + selectedYear.slice(1)} ${baseNum + i}`,
     }))
   }
 
@@ -312,11 +342,32 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
   const handleNext = async () => {
     let valid = false
     if (currentStep === 1) {
-      valid = await trigger(["studentName", "year", "classYear", "instructorName"])
+      valid = submitterType === "teacher"
+        ? await trigger(["studentName", "instructorName"])
+        : await trigger(["studentName", "year", "classYear", "instructorName"])
     } else if (currentStep === 2) {
-      valid = await trigger(["deviceType", "deviceMacAddress"])
+      const deviceTypeValid = await trigger(["deviceType"])
+      const macAddress = form.getValues("deviceMacAddress")?.trim() || ""
+      const macAddressValid = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/.test(macAddress)
+      if (!macAddressValid) {
+        form.setError("deviceMacAddress", { type: "manual", message: "Invalid MAC address (e.g., AA:BB:CC:DD:EE:FF)" })
+      } else {
+        form.clearErrors("deviceMacAddress")
+      }
+      valid = deviceTypeValid && macAddressValid
     } else if (currentStep === 3) {
+      const issueDescription = form.getValues("issueDescription")?.trim() || ""
+      const issueCategory = form.getValues("issueCategory")
+      const customIssueTitle = form.getValues("customIssueTitle")?.trim()
       valid = await trigger(["issueCategory", "customIssueTitle", "priority", "issueDescription"])
+      if (issueDescription.length < 10) {
+        form.setError("issueDescription", { type: "manual", message: "Please provide more details about the issue" })
+        valid = false
+      }
+      if (issueCategory === "other" && !customIssueTitle) {
+        form.setError("customIssueTitle", { type: "manual", message: "Problem title is required for 'Other' category" })
+        valid = false
+      }
     }
 
     if (valid) {
@@ -363,43 +414,47 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         const updatedTicket = await updateTicket(editingTicketId, {
           studentName: data.studentName,
           year: data.year as any,
-          classYear: data.classYear,
+          classYear: data.classYear || "",
           instructorName: data.instructorName,
           deviceType: data.deviceType as any,
-          deviceMacAddress: data.deviceMacAddress,
+          deviceMacAddress: data.deviceMacAddress || "",
           hostName: data.hostName,
-          issueDescription: data.issueDescription,
-          issueType: data.issueCategory as any,
-          issueCategory: data.issueCategory as any,
-          priority: data.priority,
+          issueDescription: data.issueDescription || "",
+          issueType: (data.issueCategory || "other") as any,
+          issueCategory: (data.issueCategory || "other") as any,
+          priority: data.priority || "low",
           tags: data.issueCategory === "other" && data.customIssueTitle
-            ? [...data.tags, data.customIssueTitle.toUpperCase()]
-            : data.tags,
+            ? [...(data.tags || []), data.customIssueTitle.toUpperCase()]
+            : (data.tags || []),
         })
         if (!updatedTicket) throw new Error("The ticket update failed. Please try again.")
         setSubmittedTicketId(updatedTicket.id)
       } else {
-        const studentId = `STU-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
+        const submitterPrefix = submitterType === "teacher" ? "TCH" : "STU"
+        const savedProfileId = localStorage.getItem("profileId")?.trim()
+        const submitterId = savedProfileId
+          || `${submitterPrefix}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
+        const currentUser = typeof window !== "undefined" ? localStorage.getItem("currentUser") : null
         const createdTicket = await createTicket({
-          studentId,
+          studentId: submitterId,
           studentName: data.studentName,
-          studentEmail: `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,
-          department: "IS",
-          year: data.year as any,
-          classYear: data.classYear,
+          studentEmail: currentUser || `${data.studentName.toLowerCase().replace(/\s+/g, ".")}@it-dept.com`,
+          department: submitterType === "teacher" ? "IT" : "IS",
+          year: submitterType === "teacher" ? "senior" : (data.year as any),
+          classYear: submitterType === "teacher" ? "Teacher" : (data.classYear || ""),
           instructorName: data.instructorName,
           deviceType: data.deviceType as any,
-          deviceMacAddress: data.deviceMacAddress,
+          deviceMacAddress: data.deviceMacAddress || "",
           hostName: data.hostName,
-          issueDescription: data.issueDescription,
-          issueType: data.issueCategory as any,
-          issueCategory: data.issueCategory as any,
-          priority: data.priority,
+          issueDescription: data.issueDescription || "",
+          issueType: (data.issueCategory || "other") as any,
+          issueCategory: (data.issueCategory || "other") as any,
+          priority: data.priority || "low",
           status: "open",
           isExternal: false,
           tags: data.issueCategory === "other" && data.customIssueTitle
-            ? [...data.tags, data.customIssueTitle.toUpperCase()]
-            : data.tags,
+            ? [...(data.tags || []), data.customIssueTitle.toUpperCase()]
+            : (data.tags || []),
         } as any)
         setSubmittedTicketId(createdTicket.id)
       }
@@ -431,7 +486,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
               <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
             </div>
             <div>
-              <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{editingTicketId ? "TICKET UPDATED SUCCESSFULLY" : "TICKET SUBMITTED SUCCESSFULLY"}</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-foreground">{editingTicketId ? "Ticket updated" : "Ticket submitted"}</h3>
               <p className="text-muted-foreground mt-3 text-base sm:text-lg font-bold">
                 {editingTicketId ? "Your changes were saved." : "Your support request was received and saved."}
               </p>
@@ -637,8 +692,14 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
               {currentStep === 1 && (
                 <div className="space-y-10 animate-in fade-in zoom-in-95 duration-500">
                   <div className="space-y-2">
-                    <h1 className="text-5xl font-black tracking-tighter">Who are you?</h1>
-                    <p className="text-xl text-muted-foreground font-bold">Verify your identity to proceed with support.</p>
+                    <h1 className="text-5xl font-black tracking-tighter">
+                      {submitterType === "teacher" ? "Teacher Information" : "Who are you?"}
+                    </h1>
+                    <p className="text-xl text-muted-foreground font-bold">
+                      {submitterType === "teacher"
+                        ? "Enter your details to submit a teacher support ticket."
+                        : "Verify your identity to proceed with support."}
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-card p-10 rounded-[2.5rem] border-2 border-border/50 relative">
@@ -650,9 +711,11 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                       name="studentName"
                       render={({ field }) => (
                         <FormItem className="space-y-3">
-                          <FormLabel className="text-lg font-black tracking-tight">Full Name</FormLabel>
+                          <FormLabel className="text-lg font-black tracking-tight">
+                            {submitterType === "teacher" ? "Teacher Name" : "Full Name"}
+                          </FormLabel>
                           <FormControl>
-                            <Input placeholder="Loading info..." className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all bg-muted/20" {...field} />
+                            <Input placeholder="Enter your full name" className="h-16 text-xl font-bold rounded-2xl border-b-4 focus-visible:ring-0 focus-visible:border-primary transition-all bg-muted/20" {...field} />
                           </FormControl>
                           <FormMessage className="font-bold" />
                         </FormItem>
@@ -664,7 +727,9 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                       name="instructorName"
                       render={({ field }) => (
                         <FormItem className="space-y-3">
-                          <FormLabel className="text-lg font-black tracking-tight">Session Instructor</FormLabel>
+                          <FormLabel className="text-lg font-black tracking-tight">
+                            {submitterType === "teacher" ? "Department / Session" : "Session Instructor"}
+                          </FormLabel>
                           <Popover open={instructorOpen} onOpenChange={setInstructorOpen}>
                             <PopoverTrigger asChild>
                               <FormControl>
@@ -672,7 +737,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                                   variant="outline"
                                   className={cn("w-full h-16 justify-between text-lg font-bold rounded-2xl border-b-4 bg-muted/20 group", !field.value && "text-muted-foreground")}
                                 >
-                                  {field.value || "Select instructor..."}
+                                  {field.value || (submitterType === "teacher" ? "Select department..." : "Select instructor...")}
                                   <ChevronsUpDown className="ml-2 h-6 w-6 shrink-0 opacity-50 group-hover:text-primary transition-colors" />
                                 </Button>
                               </FormControl>
@@ -709,7 +774,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                       )}
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:col-span-2">
+                    {submitterType === "student" && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:col-span-2">
 
                       <FormField
                         control={form.control}
@@ -754,7 +820,8 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                           </FormItem>
                         )}
                       />
-                    </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

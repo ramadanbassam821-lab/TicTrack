@@ -14,6 +14,8 @@ import { ModeToggle } from "@/components/mode-toggle"
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [fullName, setFullName] = useState("")
+  const [profileId, setProfileId] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [rememberMe, setRememberMe] = useState(false)
@@ -23,6 +25,11 @@ export default function LoginPage() {
     const savedEmail = localStorage.getItem("rememberedEmail")
     const savedPassword = localStorage.getItem("rememberedPassword")
     const savedRememberMe = localStorage.getItem("rememberMe") === "true"
+    const savedName = localStorage.getItem("profileName") || ""
+    const savedId = localStorage.getItem("profileId") || ""
+
+    setFullName(savedName)
+    setProfileId(savedId)
 
     if (savedRememberMe && savedEmail && savedPassword) {
       setEmail(savedEmail)
@@ -47,10 +54,26 @@ export default function LoginPage() {
       localStorage.removeItem("rememberMe")
     }
 
+    const fillDemoAccount = (email: string, password: string) => {
+      setEmail(email)
+      setPassword(password)
+      setError("")
+    }
+
+    if (fullName.trim()) {
+      localStorage.setItem("profileName", fullName.trim())
+    }
+    if (profileId.trim()) {
+      localStorage.setItem("profileId", profileId.trim())
+    }
+
     setTimeout(() => {
       if (email === "student@it.com" && password === "student123") {
         localStorage.setItem("currentUser", email)
         window.location.href = `/student?email=${encodeURIComponent(email)}`
+      } else if (email === "teacher@it.com" && password === "teacher123") {
+        localStorage.setItem("currentUser", email)
+        window.location.href = "/teacher"
       } else if (email === "it@it.com" && password === "it123") {
         localStorage.setItem("currentUser", email)
         window.location.href = `/it?user=admin`
@@ -81,8 +104,38 @@ export default function LoginPage() {
 
         <Card className="border-2 border-border bg-card overflow-hidden rounded-3xl">
           <div className="h-2 bg-primary w-full" />
-          <CardContent className="pt-10 pb-10 px-10">
+          <CardContent className="px-5 py-8 sm:px-10 sm:py-10">
             <form onSubmit={handleLogin} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="fullName" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
+                    Full Name
+                  </Label>
+                  <Input
+                    id="fullName"
+                    type="text"
+                    placeholder="Enter your name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                    className="input-modern border-2 focus:border-primary"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="profileId" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
+                    Student / Teacher ID
+                  </Label>
+                  <Input
+                    id="profileId"
+                    type="text"
+                    placeholder="e.g. STU-001"
+                    value={profileId}
+                    onChange={(e) => setProfileId(e.target.value)}
+                    required
+                    className="input-modern border-2 focus:border-primary"
+                  />
+                </div>
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
                   Email Address
@@ -152,18 +205,28 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        <div className="mt-8 grid grid-cols-3 gap-3">
+        <div className="mt-6">
+          <p className="mb-3 text-center text-xs font-medium text-muted-foreground">
+            Choose a demo account to try TicTrack
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
             { role: "Student", email: "student@it.com", pass: "student123" },
+            { role: "Teacher", email: "teacher@it.com", pass: "teacher123" },
             { role: "IT Staff", email: "it@it.com", pass: "it123" },
             { role: "Reviewer", email: "reviewer@it.com", pass: "reviewer123" },
           ].map((cred) => (
-            <div key={cred.role} className="p-3 bg-muted/30 rounded-2xl border border-border/50 text-center">
-              <p className="text-[10px] font-bold text-primary uppercase mb-1">{cred.role}</p>
-              <p className="text-[9px] text-muted-foreground truncate">{cred.email}</p>
-              <p className="text-[9px] font-mono text-foreground mt-0.5">{cred.pass}</p>
-            </div>
+            <button
+              key={cred.role}
+              type="button"
+              onClick={() => fillDemoAccount(cred.email, cred.pass)}
+              className="rounded-xl border border-border bg-muted/40 p-2.5 text-center transition hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <p className="mb-1 text-[11px] font-bold text-primary">{cred.role}</p>
+              <p className="text-[9px] text-muted-foreground">Use demo account</p>
+            </button>
           ))}
+          </div>
         </div>
       </div>
     </div>

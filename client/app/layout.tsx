@@ -7,9 +7,9 @@ const roboto = Roboto({ weight: ["400", "500", "700"], subsets: ["latin"], varia
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "TikTrack - Device Support Portal",
-  description: "Manage and track device repair tickets efficiently with TikTrack",
-  generator: "TikTrack",
+  title: "TicTrack - Device Support Portal",
+  description: "Submit, manage, and track device support tickets efficiently",
+  generator: "TicTrack",
   icons: {
     icon: "/ElSewedy Logo.png",
     shortcut: "/ElSewedy Logo.png",
@@ -32,7 +32,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${roboto.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <UserThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >

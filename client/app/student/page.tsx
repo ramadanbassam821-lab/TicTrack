@@ -25,6 +25,7 @@ export default function StudentPortal() {
   const [isLoading, setIsLoading] = useState(true)
   const [editingTicket, setEditingTicket] = useState<Ticket | null>(null)
   const [activeTab, setActiveTab] = useState("overview")
+  const [loadError, setLoadError] = useState("")
 
   // Filter State
   const [searchId, setSearchId] = useState("")
@@ -41,9 +42,15 @@ export default function StudentPortal() {
 
   useEffect(() => {
     const loadTickets = async () => {
-      const data = await getTickets()
-      setTickets(data)
-      setIsLoading(false)
+      try {
+        const data = await getTickets()
+        setTickets(data)
+        setLoadError("")
+      } catch {
+        setLoadError("We couldn't refresh your tickets. Please check your connection and try again.")
+      } finally {
+        setIsLoading(false)
+      }
     }
     loadTickets()
     const interval = setInterval(loadTickets, 5000) // Increased interval for backend efficiency
@@ -175,33 +182,46 @@ export default function StudentPortal() {
 
       <main id="main-scroll-container" className="flex-1 overflow-y-auto custom-scrollbar relative">
         <ScrollToTopButton scrollContainerSelector="#main-scroll-container" />
-        <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-8 py-5">
+        <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6">
             <GreetingBanner />
             <div className="flex items-center justify-between gap-6">
               <div>
-                <h1 className="text-2xl font-black text-foreground tracking-tighter uppercase italic">
-                  {activeTab === 'overview' ? 'Terminal Overview' :
-                    activeTab === 'tickets' ? 'Service Records' : 'Knowledge Base'}
+                <p className="mb-1 text-xs font-medium text-muted-foreground">
+                  Student / {activeTab === 'overview' ? 'Overview' : activeTab === 'tickets' ? 'My tickets' : 'Common issues'}
+                </p>
+                <h1 className="text-2xl font-bold text-foreground">
+                  {activeTab === 'overview' ? 'Support overview' :
+                    activeTab === 'tickets' ? 'My tickets' : 'Common issues'}
                 </h1>
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Student Access / Command Center</p>
               </div>
-              <div className="flex items-center gap-4">
-                {activeTab === 'tickets' && (
-                  <Link href="/student/new-ticket">
-                    <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all rounded-xl h-11 px-6">
-                      <Plus className="w-4 h-4" />
-                      <span className="uppercase font-black text-xs tracking-widest">Execute New Request</span>
-                    </Button>
-                  </Link>
-                )}
+              <div className="flex items-center gap-2 sm:gap-4">
+                <Link href="/student/new-ticket">
+                  <Button className="h-11 gap-2 rounded-xl px-4 sm:px-6">
+                    <Plus className="w-4 h-4" />
+                    <span className="hidden sm:inline">Create ticket</span>
+                    <span className="sm:hidden">Create</span>
+                  </Button>
+                </Link>
                 <ModeToggle />
               </div>
             </div>
           </div>
         </header>
 
-        <div className="p-8 max-w-7xl mx-auto w-full">
+        <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+          {loadError && (
+            <div role="alert" className="mb-6 flex flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-destructive">{loadError}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.reload()}
+              >
+                Try again
+              </Button>
+            </div>
+          )}
           {activeTab !== 'common-issues' && (
             <StudentFilterPanel
               searchId={searchId}

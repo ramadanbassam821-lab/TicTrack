@@ -43,6 +43,7 @@ import {
     Area,
 } from "recharts"
 import { CountUp } from "@/components/ui/count-up"
+import Link from "next/link"
 
 interface StatCardProps {
     title: string
@@ -144,14 +145,20 @@ export default function StudentOverview({ tickets }: { tickets: Ticket[] }) {
 
     if (tickets.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-40 gap-6 bg-muted/20 rounded-[3rem] border-2 border-dashed border-border/50 animate-in fade-in duration-700">
-                <div className="w-20 h-20 rounded-2xl bg-card flex items-center justify-center border-2 border-border/50 skew-x-12">
-                    <Unplug className="w-10 h-10 text-muted-foreground animate-pulse" />
+            <div className="flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-border bg-muted/20 px-6 py-16 text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-card">
+                    <Unplug className="w-7 h-7 text-muted-foreground" />
                 </div>
                 <div className="text-center">
-                    <h3 className="text-xl font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">No Service Signals Detected</h3>
-                    <p className="font-bold text-muted-foreground/60 uppercase tracking-widest text-[10px]">Your personal record database is currently empty</p>
+                    <h3 className="mb-2 text-xl font-bold">No tickets yet</h3>
+                    <p className="text-sm text-muted-foreground">Create your first support ticket when you need help.</p>
                 </div>
+                <Link
+                    href="/student/new-ticket"
+                    className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"
+                >
+                    Create ticket
+                </Link>
             </div>
         )
     }

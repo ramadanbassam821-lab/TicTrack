@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import Link from "next/link"
 import {
     LayoutDashboard,
     TicketIcon,
@@ -8,7 +9,8 @@ import {
     LogOut,
     User,
     Menu,
-    X
+    X,
+    Plus
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
@@ -68,6 +70,14 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
 
     return (
         <>
+            {isOpen && (
+                <button
+                    type="button"
+                    aria-label="Close navigation"
+                    className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden"
+                    onClick={() => setIsOpen(false)}
+                />
+            )}
             <Button
                 type="button"
                 variant="ghost"
@@ -109,6 +119,14 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                             />
                         ))}
                     </div>
+                    <Link
+                        href="/student/new-ticket"
+                        onClick={() => setIsOpen(false)}
+                        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <Plus className="h-4 w-4" />
+                        Create ticket
+                    </Link>
                 </div>
             </div>
 

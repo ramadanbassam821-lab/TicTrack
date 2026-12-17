@@ -63,12 +63,8 @@ export default function StudentFilterPanel({
     onSortOrderChange
 }: StudentFilterPanelProps) {
     return (
-        <div className="relative mb-12 group">
-            {/* Background Glow Effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-primary/5 to-primary/20 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000" />
-
-            {/* Main Console Container */}
-            <div className="relative bg-white/40 dark:bg-zinc-900/40 backdrop-blur-3xl border border-white/20 dark:border-white/5 rounded-[2.5rem] p-8 overflow-hidden">
+        <div className="relative mb-8">
+            <div className="relative rounded-2xl border border-border bg-card p-4 sm:p-6">
                 <div className="space-y-8">
                     {/* Header Command Bar */}
                     <div className="flex flex-col md:flex-row items-center gap-6">
@@ -77,7 +73,7 @@ export default function StudentFilterPanel({
                                 <Search className="w-6 h-6 text-primary animate-pulse" />
                             </div>
                             <Input
-                                placeholder="EXECUTE SYSTEM SEARCH / ID OR DESCRIPTION..."
+                                placeholder="Search ticket ID or description"
                                 value={searchId}
                                 onChange={(e) => onSearchIdChange(e.target.value)}
                                 className="h-16 pl-16 pr-8 bg-white/50 dark:bg-black/50 border-2 border-transparent focus:border-primary/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50"

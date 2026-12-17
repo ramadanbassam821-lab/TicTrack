@@ -100,8 +100,15 @@ interface TicketListProps {
 }
 
 export default function TicketList({ filteredTickets, onEdit, groupBy, isLoading }: TicketListProps) {
-  const handleReopen = (ticketId: string) => {
-    updateTicket(ticketId, { status: "reopened", notes: "Ticket reopened by student." })
+  const [actionMessage, setActionMessage] = useState("")
+  const handleReopen = async (ticketId: string) => {
+    setActionMessage("")
+    try {
+      await updateTicket(ticketId, { status: "reopened", notes: "Ticket reopened by student." })
+      setActionMessage(`Ticket ${ticketId} was reopened successfully.`)
+    } catch {
+      setActionMessage(`Ticket ${ticketId} could not be reopened. Please try again.`)
+    }
   }
 
   const groupedTickets = useMemo(() => {
@@ -141,16 +148,21 @@ export default function TicketList({ filteredTickets, onEdit, groupBy, isLoading
 
   return (
     <div className="space-y-8">
+      {actionMessage && (
+        <div role="status" aria-live="polite" className="rounded-xl border border-border bg-card px-4 py-3 text-sm">
+          {actionMessage}
+        </div>
+      )}
       {filteredTickets.length === 0 ? (
-        <Card className="border-4 border-dashed border-border/50 bg-muted/20 rounded-[3rem]">
-          <CardContent className="py-24">
-            <div className="text-center flex flex-col items-center gap-6">
-              <div className="w-24 h-24 bg-card rounded-3xl flex items-center justify-center border-2 border-border/50">
-                <Search className="w-12 h-12 text-muted-foreground" />
+        <Card className="border border-dashed border-border bg-muted/20 rounded-2xl">
+          <CardContent className="py-16">
+            <div className="text-center flex flex-col items-center gap-4">
+              <div className="w-14 h-14 bg-card rounded-xl flex items-center justify-center border border-border">
+                <Search className="w-6 h-6 text-muted-foreground" />
               </div>
-              <h2 className="text-3xl font-black text-foreground tracking-tighter">NO MATCHING DISPATCHES</h2>
-              <p className="text-lg text-muted-foreground font-bold max-w-md">
-                Try adjusting your search terms or filters to find the ticket you're looking for.
+              <h2 className="text-xl font-bold text-foreground">No matching tickets</h2>
+              <p className="text-sm text-muted-foreground max-w-md">
+                Clear or adjust the filters to see more tickets.
               </p>
             </div>
           </CardContent>

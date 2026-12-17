@@ -93,12 +93,19 @@ export default function CommonIssues() {
   const [activeCategory, setActiveCategory] = useState("all")
   const [issues, setIssues] = useState<CommonIssue[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState("")
 
   useEffect(() => {
     const loadIssues = async () => {
-      const data = await getCommonIssues()
-      setIssues(data)
-      setIsLoading(false)
+      try {
+        const data = await getCommonIssues()
+        setIssues(data)
+        setLoadError("")
+      } catch {
+        setLoadError("We couldn't load the troubleshooting guides. Please try again.")
+      } finally {
+        setIsLoading(false)
+      }
     }
     loadIssues()
   }, [])
@@ -113,18 +120,17 @@ export default function CommonIssues() {
   }, [issues, searchQuery, activeCategory])
 
   return (
-    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-4 max-w-xl">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-2 max-w-xl">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-primary rounded-2xl">
-              <Wrench className="w-6 h-6 text-white" />
+            <div className="p-2.5 bg-primary rounded-xl">
+              <Wrench className="w-5 h-5 text-white" />
             </div>
-            <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">Knowledge Base</h2>
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Common issues</h2>
           </div>
-          <p className="text-lg text-muted-foreground font-bold leading-relaxed">
-            Search our technician-curated database for instant self-service resolutions.
-            <span className="text-primary italic"> Faster than filing a ticket.</span>
+          <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
+            Search for a quick fix before submitting a support ticket.
           </p>
         </div>
 
@@ -135,36 +141,65 @@ export default function CommonIssues() {
             placeholder="Search for fixes..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-14 pl-12 pr-4 bg-card border-2 border-border/50 focus:border-primary/30 rounded-2xl font-bold text-sm outline-none transition-all"
+            aria-label="Search common issues"
+            className="w-full h-12 pl-12 pr-4 bg-card border border-border focus:border-primary rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
 
-      <Tabs defaultValue="all" value={activeCategory} onValueChange={setActiveCategory} className="space-y-8">
-        <TabsList className="bg-muted/50 p-1.5 rounded-2xl h-16 border-2 border-border/20">
-          <TabsTrigger value="all" className="rounded-xl px-10 font-black uppercase text-xs tracking-widest data-[state=active]:bg-zinc-900 data-[state=active]:text-white transition-all h-full">
-            All Protocols
+      {loadError && (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-destructive">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="rounded-lg border border-border bg-background px-3 py-2 font-medium"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
+      <Tabs defaultValue="all" value={activeCategory} onValueChange={setActiveCategory} className="space-y-5">
+        <TabsList className="h-auto w-full flex-wrap justify-start rounded-xl border border-border bg-muted/50 p-1 sm:w-auto">
+          <TabsTrigger value="all" className="flex-1 rounded-lg px-3 sm:flex-none">
+            All
           </TabsTrigger>
-          <TabsTrigger value="hardware" className="rounded-xl px-10 font-black uppercase text-xs tracking-widest data-[state=active]:bg-zinc-900 data-[state=active]:text-white transition-all h-full">
-            Hardware Fixes
+          <TabsTrigger value="hardware" className="flex-1 rounded-lg px-3 sm:flex-none">
+            Hardware
           </TabsTrigger>
-          <TabsTrigger value="software" className="rounded-xl px-10 font-black uppercase text-xs tracking-widest data-[state=active]:bg-zinc-900 data-[state=active]:text-white transition-all h-full">
-            Software Fixes
+          <TabsTrigger value="software" className="flex-1 rounded-lg px-3 sm:flex-none">
+            Software
           </TabsTrigger>
         </TabsList>
 
         <div className="grid grid-cols-1 gap-6">
-          {filteredIssues.length > 0 ? (
+          {isLoading ? (
+            <div className="space-y-4" aria-label="Loading common issues">
+              {[1, 2, 3].map((item) => (
+                <div key={item} className="h-32 animate-pulse rounded-2xl border border-border bg-muted/40" />
+              ))}
+            </div>
+          ) : filteredIssues.length > 0 ? (
             filteredIssues.map((issue, idx) => (
               <CommonIssueCard key={issue.id || issue.issue} issue={issue} index={idx} />
             ))
           ) : (
-            <div className="text-center py-24 bg-muted/20 border-4 border-dashed rounded-[3rem] border-border/50">
-              <div className="w-20 h-20 bg-card rounded-2xl flex items-center justify-center mx-auto mb-6 border-2 border-border/50 text-muted-foreground">
-                <AlertCircle className="w-10 h-10" />
+            <div className="rounded-2xl border border-dashed border-border bg-muted/20 py-16 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground">
+                <Search className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-black tracking-tight text-foreground uppercase">Discovery Failed</h3>
-              <p className="text-muted-foreground font-bold mt-2">No matching resolution protocols found for "{searchQuery}"</p>
+              <h3 className="text-lg font-bold text-foreground">No matching fixes</h3>
+              <p className="mt-2 px-4 text-sm text-muted-foreground">
+                Try a different search or category.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setSearchQuery(""); setActiveCategory("all") }}
+                className="mt-5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+              >
+                Clear search
+              </button>
             </div>
           )}
         </div>
