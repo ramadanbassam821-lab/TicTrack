@@ -110,8 +110,8 @@ export default function AwaitingApprovalPage() {
         <div className="min-h-screen bg-zinc-950 font-sans text-white">
             <div className="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
                 <div className="p-8 pb-4">
-                    <h2 className="text-3xl font-black tracking-tighter uppercase italic text-white">Pending verifications</h2>
-                    <p className="text-[10px] font-black text-amber-500 uppercase tracking-[0.3em] mt-1 animated-pulse">Action Required</p>
+                    <h2 className="text-3xl font-black tracking-tighter uppercase italic text-white">{ "Pending verifications" }</h2>
+                    <p className="text-[10px] font-black text-amber-500 uppercase tracking-[0.3em] mt-1 animated-pulse">{ "Action Required" }</p>
                 </div>
                 <AdminFilterPanel
                     searchQuery={searchQuery}

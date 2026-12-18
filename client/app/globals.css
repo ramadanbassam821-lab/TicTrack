@@ -3,6 +3,41 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] button {
+  direction: rtl;
+}
+
+html[dir="rtl"] [dir="ltr"],
+html[dir="rtl"] .tabular-nums,
+html[dir="rtl"] code,
+html[dir="rtl"] pre {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="rtl"] aside.fixed,
+html[dir="rtl"] aside[class*="fixed"] {
+  left: auto !important;
+  right: 0 !important;
+  border-left-width: 1px;
+  border-right-width: 0;
+}
+
+html[dir="rtl"] button.fixed,
+html[dir="rtl"] [aria-label="Main menu"].fixed,
+html[dir="rtl"] [aria-label="القائمة الرئيسية"].fixed {
+  left: auto !important;
+  right: 1rem;
+}
+
 
 :root {
 
@@ -153,6 +188,34 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* RTL support for navigation, forms, and controls */
+  html[dir="rtl"] body {
+    text-align: right;
+    font-family: var(--font-roboto), var(--font-inter), sans-serif;
+  }
+
+  html[dir="rtl"] .fixed.left-0,
+  html[dir="rtl"] aside.fixed.inset-y-0.left-0 {
+    right: 0;
+    left: auto;
+    border-right: 0;
+    border-left-width: 1px;
+  }
+
+  html[dir="rtl"] [class*="left-4"] {
+    right: 1rem;
+    left: auto;
+  }
+
+  html[dir="rtl"] .ml-80 {
+    margin-left: 0;
+    margin-right: 20rem;
+  }
+
+  html[dir="rtl"] table {
+    direction: rtl;
   }
 
   body {

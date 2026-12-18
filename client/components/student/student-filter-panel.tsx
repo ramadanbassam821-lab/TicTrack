@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
+import { useI18n } from "@/lib/i18n"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
 import { Card, CardContent } from "@/components/ui/card"
@@ -62,6 +63,7 @@ export default function StudentFilterPanel({
     sortOrder,
     onSortOrderChange
 }: StudentFilterPanelProps) {
+    const { t } = useI18n()
     return (
         <div className="relative mb-8">
             <div className="relative rounded-2xl border border-border bg-card p-4 sm:p-6">
@@ -73,7 +75,7 @@ export default function StudentFilterPanel({
                                 <Search className="w-6 h-6 text-primary animate-pulse" />
                             </div>
                             <Input
-                                placeholder="Search ticket ID or description"
+                                placeholder={t("searchTickets")}
                                 value={searchId}
                                 onChange={(e) => onSearchIdChange(e.target.value)}
                                 className="h-16 pl-16 pr-8 bg-white/50 dark:bg-black/50 border-2 border-transparent focus:border-primary/50 rounded-2xl font-black text-sm uppercase tracking-widest transition-all placeholder:text-muted-foreground/50"

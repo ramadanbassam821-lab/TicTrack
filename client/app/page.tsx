@@ -10,8 +10,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Users, Wrench, ArrowRight } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useI18n } from "@/lib/i18n"
+import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 export default function LoginPage() {
+  const { t } = useI18n()
+  const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [fullName, setFullName] = useState("")
@@ -38,6 +44,12 @@ export default function LoginPage() {
     }
   }, [])
 
+  const fillDemoAccount = (email: string, password: string) => {
+    setEmail(email)
+    setPassword(password)
+    setError("")
+  }
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
@@ -54,12 +66,6 @@ export default function LoginPage() {
       localStorage.removeItem("rememberMe")
     }
 
-    const fillDemoAccount = (email: string, password: string) => {
-      setEmail(email)
-      setPassword(password)
-      setError("")
-    }
-
     if (fullName.trim()) {
       localStorage.setItem("profileName", fullName.trim())
     }
@@ -70,18 +76,12 @@ export default function LoginPage() {
     setTimeout(() => {
       if (email === "student@it.com" && password === "student123") {
         localStorage.setItem("currentUser", email)
-        window.location.href = `/student?email=${encodeURIComponent(email)}`
-      } else if (email === "teacher@it.com" && password === "teacher123") {
-        localStorage.setItem("currentUser", email)
-        window.location.href = "/teacher"
+        router.push(`/student?email=${encodeURIComponent(email)}`)
       } else if (email === "it@it.com" && password === "it123") {
         localStorage.setItem("currentUser", email)
-        window.location.href = `/it?user=admin`
-      } else if (email === "reviewer@it.com" && password === "reviewer123") {
-        localStorage.setItem("currentUser", email)
-        window.location.href = `/admin/approval`
+        router.push(`/it?user=admin`)
       } else {
-        setError("Invalid email or password")
+        setError(t("invalidLogin"))
         setLoading(false)
       }
     }, 800)
@@ -90,16 +90,17 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 relative">
       {/* Theme Toggle */}
-      <div className="absolute top-6 right-6 z-50">
+      <div className="absolute top-6 right-6 z-50 flex items-center gap-2 rtl:left-6 rtl:right-auto">
         <ModeToggle />
+        <LanguageSwitcher />
       </div>
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white mb-6 overflow-hidden border-2 border-primary/20">
-            <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-2" />
+            <Image src="/ElSewedy Logo.png" alt="ElSewedy Logo" width={96} height={96} className="w-full h-full object-contain p-2" priority />
           </div>
-          <h1 className="text-4xl font-black tracking-tight text-foreground mb-2">IT PORTAL</h1>
-          <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">Device Repair Management</p>
+          <h1 className="text-4xl font-black tracking-tight text-foreground mb-2">{t("itPortal")}</h1>
+          <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">{t("deviceSupport")}</p>
         </div>
 
         <Card className="border-2 border-border bg-card overflow-hidden rounded-3xl">
@@ -109,12 +110,12 @@ export default function LoginPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="fullName" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
-                    Full Name
+                    {t("fullName")}
                   </Label>
                   <Input
                     id="fullName"
                     type="text"
-                    placeholder="Enter your name"
+                    placeholder={t("namePlaceholder")}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     required
@@ -123,12 +124,12 @@ export default function LoginPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="profileId" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
-                    Student / Teacher ID
+                    {t("userId")}
                   </Label>
                   <Input
                     id="profileId"
                     type="text"
-                    placeholder="e.g. STU-001"
+                    placeholder={t("idPlaceholder")}
                     value={profileId}
                     onChange={(e) => setProfileId(e.target.value)}
                     required
@@ -138,7 +139,7 @@ export default function LoginPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
-                  Email Address
+                  {t("email")}
                 </Label>
                 <Input
                   id="email"
@@ -152,7 +153,7 @@ export default function LoginPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-1">
-                  Password
+                  {t("password")}
                 </Label>
                 <Input
                   id="password"
@@ -177,7 +178,7 @@ export default function LoginPage() {
                   htmlFor="remember"
                   className="text-sm font-medium text-muted-foreground cursor-pointer select-none"
                 >
-                  Remember me
+                  {t("remember")}
                 </label>
               </div>
 
@@ -196,7 +197,7 @@ export default function LoginPage() {
                   <div className="w-6 h-6 border-3 border-primary-foreground border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
-                    SIGN IN
+                    {t("signIn")}
                     <ArrowRight className="w-5 h-5" />
                   </>
                 )}
@@ -207,14 +208,12 @@ export default function LoginPage() {
 
         <div className="mt-6">
           <p className="mb-3 text-center text-xs font-medium text-muted-foreground">
-            Choose a demo account to try TicTrack
+            {t("demoPrompt")}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
-            { role: "Student", email: "student@it.com", pass: "student123" },
-            { role: "Teacher", email: "teacher@it.com", pass: "teacher123" },
-            { role: "IT Staff", email: "it@it.com", pass: "it123" },
-            { role: "Reviewer", email: "reviewer@it.com", pass: "reviewer123" },
+            { role: t("student"), email: "student@it.com", pass: "student123" },
+            { role: t("itRole"), email: "it@it.com", pass: "it123" },
           ].map((cred) => (
             <button
               key={cred.role}
@@ -223,7 +222,7 @@ export default function LoginPage() {
               className="rounded-xl border border-border bg-muted/40 p-2.5 text-center transition hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <p className="mb-1 text-[11px] font-bold text-primary">{cred.role}</p>
-              <p className="text-[9px] text-muted-foreground">Use demo account</p>
+              <p className="text-[9px] text-muted-foreground">{t("useDemo")}</p>
             </button>
           ))}
           </div>

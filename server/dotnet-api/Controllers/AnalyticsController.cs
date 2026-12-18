@@ -32,11 +32,11 @@ namespace TicTrack.Api.Controllers
             if (_cachedStats != null && _lastCacheTime.HasValue 
                 && (DateTime.UtcNow - _lastCacheTime.Value).TotalSeconds < CacheDurationSeconds)
             {
-                Response.Headers.Add("X-Cache", "HIT");
+                Response.Headers["X-Cache"] = "HIT";
                 return Ok(_cachedStats);
             }
 
-            Response.Headers.Add("X-Cache", "MISS");
+            Response.Headers["X-Cache"] = "MISS";
 
             var tickets = await _context.Tickets.ToListAsync();
             var now = DateTime.UtcNow;

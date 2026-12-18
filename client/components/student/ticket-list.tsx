@@ -25,6 +25,7 @@ import { format } from "date-fns"
 import { useVirtualScroll } from "@/hooks/use-virtual-scroll"
 import { LoadingLogo, LoadingTicketSkeleton } from "@/components/ui/loading-logo"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { TicketPriorityBadge, TicketStatusBadge } from "@/components/ticket-status-badge"
 
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
@@ -235,7 +236,7 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
     <LazyTicketItem key={ticket.id} minHeight={500}>
       <Card
         className={cn(
-          "border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden group hover:scale-[1.01]  relative font-roboto",
+          "border border-border/70 transition-all duration-300 rounded-2xl overflow-hidden group hover:border-primary/25 hover:shadow-lg hover:shadow-black/5 relative font-roboto bg-card",
           status.className
         )}
         style={{ animationDelay: `${(index % 20) * 50}ms` }}
@@ -243,8 +244,8 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
         {/* Background Glow Effect based on status */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
-        <CardContent className="p-10 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-10">
+        <CardContent className="p-5 sm:p-7 relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6">
             <div className="flex items-center gap-6">
               <div className="h-20 w-20 bg-black text-white rounded-3xl flex flex-col items-center justify-center border-b-6 border-white/20">
                 <span className="text-[10px] font-black opacity-60">ID#</span>
@@ -255,24 +256,18 @@ function TicketItem({ ticket, index, onEdit, handleReopen }: { ticket: Ticket, i
                   <div className={cn("w-3 h-3 rounded-full animate-pulse", status.dotColor)} />
                   <h3 className={cn("text-xs font-black tracking-widest uppercase", status.textColor)}>{status.label}</h3>
                 </div>
-                <div className="text-3xl font-black text-zinc-900 dark:text-white tracking-tighter">
-                  Repair Ticket <span className="text-zinc-400 font-bold font-mono">#{ticket.id}</span>
+                <div className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                  {ticket.issueDescription || "Support ticket"} <span className="block mt-1 text-sm text-muted-foreground font-mono">#{ticket.id}</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Badge className="h-10 px-5 text-sm font-black bg-white text-black border-2 border-zinc-200 rounded-xl uppercase">
-                {ticket.issueCategory}
-              </Badge>
-              <Badge className={cn(
-                "h-10 px-5 text-sm font-black rounded-xl uppercase text-white border-0",
-                ticket.priority === 'critical' ? 'bg-red-600 animate-pulse' :
-                  ticket.priority === 'high' ? 'bg-red-500' :
-                    ticket.priority === 'medium' ? 'bg-black' : 'bg-zinc-400'
-              )}>
-                {ticket.priority} PRIORITY
-              </Badge>
+              <TicketStatusBadge status={ticket.status} />
+              <TicketPriorityBadge priority={ticket.priority} />
+              <span className="text-xs text-muted-foreground">
+                Updated {new Date(ticket.updatedAt).toLocaleString()}
+              </span>
 
               {/* Action Buttons */}
               <div className="flex gap-2 ml-4">

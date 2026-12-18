@@ -22,6 +22,7 @@ import {
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import WorkflowTreeModal from "@/components/it/workflow-tree-modal"
+import { TicketPriorityBadge, TicketStatusBadge } from "@/components/ticket-status-badge"
 
 const workflowStages: { status: TicketStatus; label: string; icon: any }[] = [
   { status: "open", label: "Open", icon: AlertCircle },
@@ -150,10 +151,10 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
   return (
     <>
       <Card className={cn(
-        "relative overflow-hidden border-2 transition-all duration-500 group cursor-pointer font-roboto",
+        "relative overflow-hidden border transition-all duration-300 group cursor-pointer font-roboto bg-card",
         expanded
-          ? cn("rounded-3xl mb-8 border-red-600/40", status.cardClass.replace("bg-", "bg-opacity-90 bg-"))
-          : cn("rounded-2xl  mb-3", status.cardClass),
+          ? "rounded-2xl mb-6 border-primary/30 shadow-md"
+          : "rounded-2xl mb-3 border-border/80 hover:border-primary/30 hover:shadow-md",
         isOverdue && "border-red-600/50 bg-red-950/10"
       )}>
 
@@ -172,9 +173,7 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
                 <div className="px-3 py-1 bg-red-600 text-white rounded-lg font-black text-xs tracking-wider font-mono">
                   {ticket.id}
                 </div>
-                <Badge className={cn("px-3 py-1 rounded-lg font-bold text-[10px] tracking-wide border-none", status.color)}>
-                  {status.label}
-                </Badge>
+                <TicketStatusBadge status={ticket.status} compact />
                 {isOverdue && (
                   <Badge className="px-3 py-1 bg-red-600 text-white rounded-lg font-bold text-[10px] tracking-wide animate-pulse">
                     OVERDUE
@@ -183,9 +182,10 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
               </div>
 
               { }
-              <h3 className="text-3xl md:text-4xl font-black text-foreground tracking-tight leading-none group-hover:text-red-500 transition-colors">
-                {ticket.studentName}
+              <h3 className="text-xl md:text-2xl font-bold text-foreground tracking-tight leading-snug">
+                {ticket.issueDescription || "Support ticket"}
               </h3>
+              <p className="text-sm text-muted-foreground">{ticket.studentName}</p>
 
               { }
               <div className="flex items-center gap-3 text-muted-foreground text-xs font-medium">
@@ -200,12 +200,11 @@ export default function TicketCard({ ticket, onUpdate }: TicketCardProps) {
 
             { }
             <div className="flex items-center gap-3">
-              <div className={cn(
-                "hidden md:flex flex-col items-end px-4 py-2 border-2 rounded-xl",
-                priority.color
-              )}>
-                <span className="text-[9px] font-black uppercase tracking-wider opacity-60">Priority</span>
-                <span className="text-sm font-black uppercase tracking-tight">{priority.label}</span>
+              <div className="hidden md:flex flex-col items-end gap-1">
+                <TicketPriorityBadge priority={ticket.priority} compact />
+                <span className="text-[11px] text-muted-foreground">
+                  Updated {new Date(ticket.updatedAt).toLocaleString()}
+                </span>
               </div>
 
               <div className={cn(

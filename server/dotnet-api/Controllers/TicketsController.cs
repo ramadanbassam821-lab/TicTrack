@@ -36,10 +36,10 @@ namespace TicTrack.Api.Controllers
             var totalCount = await _context.Tickets.CountAsync();
 
             // Add pagination headers for client consumption
-            Response.Headers.Add("X-Total-Count", totalCount.ToString());
-            Response.Headers.Add("X-Page", page.ToString());
-            Response.Headers.Add("X-Page-Size", pageSize.ToString());
-            Response.Headers.Add("X-Total-Pages", Math.Ceiling((double)totalCount / pageSize).ToString());
+            Response.Headers["X-Total-Count"] = totalCount.ToString();
+            Response.Headers["X-Page"] = page.ToString();
+            Response.Headers["X-Page-Size"] = pageSize.ToString();
+            Response.Headers["X-Total-Pages"] = Math.Ceiling((double)totalCount / pageSize).ToString();
 
             return Ok(tickets);
         }
@@ -193,6 +193,8 @@ namespace TicTrack.Api.Controllers
                 if (propertyName.ToLower() == "status")
                 {
                     // Normalize "in-progress" to "InProgress" and "waiting-external" to "WaitingExternal"
+                    if (propertyValue == null) continue;
+
                     var normalizedValue = propertyValue.Replace("-", "");
                     if (Enum.TryParse<TicketStatus>(normalizedValue, true, out var status))
                         ticket.Status = status;

@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import {
-    LayoutDashboard,
     TicketIcon,
     Wrench,
     LogOut,
@@ -14,6 +13,10 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import { useI18n } from "@/lib/i18n"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 interface SidebarItemProps {
     id: string
@@ -56,11 +59,12 @@ interface StudentSidebarProps {
 
 export default function StudentSidebar({ activeTab, onTabChange }: StudentSidebarProps) {
     const [isOpen, setIsOpen] = useState(false)
+    const { t } = useI18n()
+    const router = useRouter()
 
     const navItems = [
-        { id: "overview", label: "Dashboard", icon: LayoutDashboard },
-        { id: "tickets", label: "My Tickets", icon: TicketIcon },
-        { id: "common-issues", label: "Common Issues", icon: Wrench },
+        { id: "tickets", label: t("myTickets"), icon: TicketIcon },
+        { id: "common-issues", label: t("commonIssues"), icon: Wrench },
     ]
 
     const handleTabChange = (id: string) => {
@@ -82,7 +86,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label={isOpen ? "Close student navigation" : "Open student navigation"}
+                aria-label={isOpen ? t("back") : t("mainMenu")}
                 aria-expanded={isOpen}
                 className="fixed top-4 left-4 z-50 lg:hidden bg-background/80 backdrop-blur-md border border-border rounded-xl"
                 onClick={() => setIsOpen(!isOpen)}
@@ -97,10 +101,10 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
             <div className="p-8">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center border border-border overflow-hidden">
-                        <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
+                        <Image src="/ElSewedy Logo.png" alt="ElSewedy Logo" width={40} height={40} className="w-full h-full object-contain p-1" />
                     </div>
                     <div>
-                        <h1 className="text-xl font-black text-foreground tracking-tighter">Student Portal</h1>
+                        <h1 className="text-xl font-black text-foreground tracking-tighter">{t("studentPortal")}</h1>
                         <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] leading-none">Support Hub</p>
                     </div>
                 </div>
@@ -108,7 +112,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
 
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-8">
                 <div>
-                    <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Main Menu</h2>
+                    <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">{t("mainMenu")}</h2>
                     <div className="space-y-1">
                         {navItems.map(item => (
                             <SidebarItem
@@ -125,7 +129,7 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                         className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <Plus className="h-4 w-4" />
-                        Create ticket
+                        {t("createTicket")}
                     </Link>
                 </div>
             </div>
@@ -136,15 +140,15 @@ export default function StudentSidebar({ activeTab, onTabChange }: StudentSideba
                         <User className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm font-bold text-foreground truncate uppercase">Student</p>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">Access</p>
+                        <p className="text-sm font-bold text-foreground truncate uppercase">{t("student")}</p>
+                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">{t("access")}</p>
                     </div>
                     <button
                         type="button"
-                        aria-label="Log out"
+                        aria-label={t("logout")}
                         onClick={() => {
                             localStorage.removeItem("currentUser")
-                            window.location.href = "/"
+                            router.push("/")
                         }}
                         className="text-muted-foreground hover:text-destructive transition-colors"
                     >

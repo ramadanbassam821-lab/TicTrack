@@ -1,5 +1,7 @@
 "use client"
 
+import { redirect } from "next/navigation"
+
 import { useState, useEffect, useMemo } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -35,6 +37,7 @@ import { GreetingBanner } from "@/components/ui/greeting-banner"
 import { WelcomeScreen } from "@/components/ui/welcome-screen"
 
 export default function AdminOverviewPage() {
+    redirect("/it")
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [isInitialLoading, setIsInitialLoading] = useState(true)
 
@@ -143,7 +146,7 @@ export default function AdminOverviewPage() {
                     </CardHeader>
                     <CardContent className="p-10 flex items-center justify-center">
                         <div className="h-[300px] w-full">
-                            <ResponsiveContainer width="100%" height="100%">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 800, height: 300 }}>
                                 <PieChart>
                                     <Pie
                                         data={approvalPieData}

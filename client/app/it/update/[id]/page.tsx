@@ -19,6 +19,8 @@ import { getTicketById, updateTicket } from "@/lib/api/tickets"
 import type { Ticket, TicketStatus, Priority } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { useFireworksStore } from "@/lib/fireworks-store"
+import { TicketPriorityBadge, TicketStatusBadge } from "@/components/ticket-status-badge"
+import { useI18n } from "@/lib/i18n"
 
 const statusOptions = [
     { value: "open", label: "Open", icon: ShieldAlert, color: "bg-red-600", desc: "Ticket created, awaiting action" },
@@ -37,6 +39,7 @@ const priorityOptions = [
 ]
 
 export default function UpdateTicketPage() {
+    const { t } = useI18n()
     const params = useParams()
     const router = useRouter()
     const [ticket, setTicket] = useState<Ticket | null>(null)
@@ -172,6 +175,8 @@ export default function UpdateTicketPage() {
                                     <Badge variant="outline" className="text-muted-foreground border-border bg-muted/50">
                                         {ticket.id}
                                     </Badge>
+                                    <TicketStatusBadge status={ticket.status} compact />
+                                    <TicketPriorityBadge priority={ticket.priority} compact />
                                 </div>
                                 <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">
                                     <User className="w-3 h-3" />
@@ -214,10 +219,60 @@ export default function UpdateTicketPage() {
             </header>
 
             <main className="container mx-auto px-6 py-8 pb-32 max-w-7xl">
+                <div className="mb-8 rounded-2xl border border-border bg-card p-5 shadow-sm">
+                    <div className="mb-4 flex items-center justify-between gap-4">
+                        <div>
+                            <p className="text-sm font-semibold text-foreground">{t("ticketProgress")}</p>
+                            <p className="text-xs text-muted-foreground">#{ticket.id} · Updated {new Date(ticket.updatedAt).toLocaleString()}</p>
+                        </div>
+                        <TicketStatusBadge status={status} />
+                    </div>
+                    <div className="grid grid-cols-4 gap-2" aria-label="Ticket status progress">
+                        {[
+                            { key: "open", label: t("open") },
+                            { key: "in-progress", label: t("underRepair") },
+                            { key: "waiting-external", label: t("waitingExternal") },
+                            { key: "resolved", label: t("resolved") },
+                        ].map((step, index) => {
+                            const stageIndex = ["open", "in-progress", "waiting-external", "resolved", "closed"].indexOf(status)
+                            const stepIndex = ["open", "in-progress", "waiting-external", "resolved"].indexOf(step.key)
+                            const complete = stageIndex >= stepIndex
+                            return (
+                                <div key={step.key} className="relative">
+                                    {index > 0 && <div className={cn("absolute end-1/2 top-2 h-0.5 w-full", complete ? "bg-primary" : "bg-border")} />}
+                                    <div className="relative z-10 flex flex-col items-center gap-2">
+                                        <span className={cn("h-4 w-4 rounded-full border-2", complete ? "border-primary bg-primary" : "border-border bg-background")} />
+                                        <span className={cn("text-center text-[11px] sm:text-xs", complete ? "font-semibold text-foreground" : "text-muted-foreground")}>{step.label}</span>
+                                    </div>
+                                </div>
+                            )
+                        })}
+                    </div>
+                </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                     { }
                     <div className="lg:col-span-2 space-y-8">
+
+                        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+                            <div className="mb-5 flex items-center gap-3">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                                    {ticket.studentName?.charAt(0) || "U"}
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-foreground">{ticket.studentName}</p>
+                                    <p className="text-xs text-muted-foreground">{new Date(ticket.createdAt).toLocaleString()}</p>
+                                </div>
+                            </div>
+                            <p className="whitespace-pre-wrap text-[15px] leading-7 text-foreground">{ticket.issueDescription}</p>
+                            {ticket.tags && ticket.tags.length > 0 && (
+                                <div className="mt-5 flex flex-wrap gap-2">
+                                    {ticket.tags.map((tag) => (
+                                        <span key={tag} className="rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">{tag}</span>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
 
                         { }
                         <div className="bg-card/50 backdrop-blur-md rounded-[2rem] border border-border p-8">
@@ -456,7 +511,8 @@ export default function UpdateTicketPage() {
                         </div>
 
                         { }
-                        <div className="bg-card/80 rounded-[2rem] border border-border p-6">
+                        <div className="bg-card rounded-2xl border border-border p-6 shadow-sm">
+                            <h3 className="mb-4 text-sm font-bold text-foreground">{t("ticketSummary")}</h3>
                             <div className="flex items-center gap-4 mb-4">
                                 <div className="w-12 h-12 bg-gradient-to-br from-muted to-background rounded-full flex items-center justify-center border border-border">
                                     <User className="w-5 h-5 text-muted-foreground" />
@@ -468,20 +524,36 @@ export default function UpdateTicketPage() {
                             </div>
 
                             <div className="space-y-3 text-sm font-medium">
+                                <div className="flex items-center justify-between border-b border-border/50 pb-3">
+                                    <span className="text-muted-foreground">{t("status")}</span>
+                                    <TicketStatusBadge status={ticket.status} compact />
+                                </div>
+                                <div className="flex items-center justify-between border-b border-border/50 pb-3">
+                                    <span className="text-muted-foreground">{t("priority")}</span>
+                                    <TicketPriorityBadge priority={ticket.priority} compact />
+                                </div>
                                 <div className="flex justify-between border-b border-border/50 pb-2">
-                                    <span className="text-muted-foreground/60">Department</span>
+                                    <span className="text-muted-foreground/60">{t("category")}</span>
+                                    <span className="text-foreground/80 capitalize">{ticket.issueCategory}</span>
+                                </div>
+                                <div className="flex justify-between border-b border-border/50 pb-2">
+                                    <span className="text-muted-foreground/60">{t("date")}</span>
+                                    <span className="text-foreground/80">{new Date(ticket.createdAt).toLocaleDateString()}</span>
+                                </div>
+                                <div className="flex justify-between border-b border-border/50 pb-2">
+                                    <span className="text-muted-foreground/60">{t("department")}</span>
                                     <span className="text-foreground/80">{ticket.department}</span>
                                 </div>
                                 <div className="flex justify-between border-b border-border/50 pb-2">
-                                    <span className="text-muted-foreground/60">Year</span>
+                                    <span className="text-muted-foreground/60">{t("year")}</span>
                                     <span className="text-foreground/80 capitalize">{ticket.year}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-muted-foreground/60">Device</span>
+                                    <span className="text-muted-foreground/60">{t("device")}</span>
                                     <span className="text-foreground/80 text-right">{ticket.deviceType}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-muted-foreground/60">Host Name</span>
+                                    <span className="text-muted-foreground/60">{t("hostName")}</span>
                                     <span className="text-foreground/80 text-right font-mono text-xs">{ticket.hostName || "N/A"}</span>
                                 </div>
                             </div>

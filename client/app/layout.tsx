@@ -21,6 +21,7 @@ import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import Fireworks from "@/components/ui/fireworks"
 import { UserThemeProvider } from "@/components/theme-provider"
+import { I18nProvider } from "@/lib/i18n"
 
 export default function RootLayout({
   children,
@@ -28,8 +29,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <body className={`${inter.variable} ${roboto.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <I18nProvider>
         <UserThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -40,6 +42,7 @@ export default function RootLayout({
           <Analytics />
           <Fireworks />
         </UserThemeProvider>
+        </I18nProvider>
       </body>
     </html>
   )

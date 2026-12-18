@@ -20,6 +20,9 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import { useI18n } from "@/lib/i18n"
+import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 interface SidebarItemProps {
     id: string
@@ -78,18 +81,20 @@ interface ITSidebarProps {
 
 export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSidebarProps) {
     const [isOpen, setIsOpen] = useState(false)
+    const { t } = useI18n()
+    const router = useRouter()
 
     const mainItems = [
-        { id: "overview", label: "Dashboard", icon: Zap },
-        { id: "overdue", label: "Overdue", icon: AlertCircle, urgent: true, count: statusCounts.overdue },
+        { id: "overview", label: t("dashboard"), icon: Zap },
+        { id: "overdue", label: t("overdue"), icon: AlertCircle, urgent: true, count: statusCounts.overdue },
     ]
 
     const statusItems = [
-        { id: "open", label: "Open / New", icon: ShieldAlert, count: statusCounts.open },
-        { id: "reopened", label: "Reopened", icon: RotateCcw, count: statusCounts.reopened },
-        { id: "in-progress", label: "Under Repair", icon: Wrench, count: statusCounts["in-progress"] },
-        { id: "resolved", label: "Resolved", icon: CheckCircle2, count: statusCounts.resolved },
-        { id: "closed", label: "Archived", icon: Archive, count: statusCounts.closed },
+        { id: "open", label: t("open"), icon: ShieldAlert, count: statusCounts.open },
+        { id: "reopened", label: t("reopened"), icon: RotateCcw, count: statusCounts.reopened },
+        { id: "in-progress", label: t("underRepair"), icon: Wrench, count: statusCounts["in-progress"] },
+        { id: "resolved", label: t("resolved"), icon: CheckCircle2, count: statusCounts.resolved },
+        { id: "closed", label: t("archived"), icon: Archive, count: statusCounts.closed },
     ]
 
     const isAllDispatchActive = activeTab === "all" || statusItems.some(item => item.id === activeTab)
@@ -112,7 +117,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                 <div className="p-8">
                     <div className="flex items-center gap-3 mb-2">
                         <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-red-600/20 overflow-hidden">
-                            <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
+                            <Image src="/ElSewedy Logo.png" alt="ElSewedy Logo" width={40} height={40} className="w-full h-full object-contain p-1" />
                         </div>
                         <div>
                             <h1 className="text-xl font-black text-foreground tracking-tighter italic">IT COMMAND</h1>
@@ -122,7 +127,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2 custom-scrollbar">
-                    <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Command Center</h2>
+                    <h2 className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">{t("commandCenter")}</h2>
 
                     <div className="space-y-1">
                         {mainItems.map(item => (
@@ -136,7 +141,7 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
 
                         <SidebarItem
                             id="all"
-                            label="All Tickets"
+                            label={t("allTickets")}
                             icon={LayoutDashboard}
                             active={isAllDispatchActive}
                             onClick={() => onTabChange("all")}
@@ -165,12 +170,12 @@ export default function ITSidebar({ activeTab, onTabChange, statusCounts }: ITSi
                         </div>
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-bold text-foreground truncate">ADMIN_ALPHA</p>
-                            <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">Technician</p>
+                            <p className="text-[10px] font-black text-red-500 uppercase tracking-widest">{t("technician")}</p>
                         </div>
                         <button
                             onClick={() => {
                                 localStorage.removeItem("currentUser")
-                                window.location.href = "/"
+                                router.push("/")
                             }}
                             className="text-zinc-500 hover:text-red-500 transition-colors"
                         >

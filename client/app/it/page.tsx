@@ -1,39 +1,37 @@
 "use client"
 
 import { useState, useMemo, useEffect, useRef } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Plus, Bell, Command, Search, ShieldAlert, ChevronDown, Wrench, Activity, Layers } from "lucide-react"
+import { Bell, Command, Search, ShieldAlert, ChevronDown, Wrench, Activity } from "lucide-react"
 import { cn } from "@/lib/utils"
 import LazyTicketCard from "@/components/it/lazy-ticket-card"
-import DashboardOverview from "@/components/it/dashboard-overview"
 import { getTickets } from "@/lib/api/tickets"
 import { getDashboardStats } from "@/lib/api/analytics"
 import type { Ticket } from "@/lib/types"
 import { requestNotificationPermission } from "@/lib/notification"
 import { Spinner } from "@/components/ui/spinner"
 import ITSidebar from "@/components/it/it-sidebar"
-import ProtocolCanvas from "@/components/it/protocol-canvas"
-import ExportTicketsModal from "@/components/it/export-tickets-modal"
-import ITFilterPanel from "@/components/it/it-filter-panel"
-import { RefreshCcw, Download } from "lucide-react"
+import { RefreshCcw } from "lucide-react"
+import TicketFilterChips, { type TicketChipStatus } from "@/components/ticket-filter-chips"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 import { GreetingBanner } from "@/components/ui/greeting-banner"
 import { WelcomeScreen } from "@/components/ui/welcome-screen"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
 const OVERDUE_THRESHOLD = 15 * 60 * 1000
 
 export default function ITDashboard() {
+  const router = useRouter()
   const [tickets, setTickets] = useState<Ticket[]>([])
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeTab, setActiveTab] = useState("all")
   const [refreshKey, setRefreshKey] = useState(0)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
   const [hasNotificationPermission, setHasNotificationPermission] = useState(false)
   const [showNotificationPrompt, setShowNotificationPrompt] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
-  const [showExportModal, setShowExportModal] = useState(false)
-  const [viewMode, setViewMode] = useState<"feed" | "protocols">("feed")
   const [statusCounts, setStatusCounts] = useState({
     all: 0, open: 0, "in-progress": 0, "waiting-external": 0, resolved: 0, closed: 0, overdue: 0, reopened: 0
   })
@@ -50,8 +48,15 @@ export default function ITDashboard() {
   })
   const [groupBy, setGroupBy] = useState("none")
   const [sortOrder, setSortOrder] = useState("newest")
+  const [statusChip, setStatusChip] = useState<TicketChipStatus>("all")
 
   const notifiedTicketIds = useRef<Set<string>>(new Set())
+
+  useEffect(() => {
+    if (localStorage.getItem("currentUser") === "student@it.com") {
+      router.replace("/student")
+    }
+  }, [router])
 
   useEffect(() => {
     setIsMounted(true)
@@ -181,6 +186,14 @@ export default function ITDashboard() {
       )
     }
 
+    if (statusChip !== "all") {
+      if (statusChip === "resolved") {
+        list = list.filter(t => t.status === "resolved" || t.status === "closed")
+      } else {
+        list = list.filter(t => t.status === statusChip)
+      }
+    }
+
     if (priorityFilter !== "all") {
       list = list.filter(t => t.priority === priorityFilter)
     }
@@ -215,7 +228,7 @@ export default function ITDashboard() {
       const dateB = new Date(b.createdAt).getTime()
       return sortOrder === "newest" ? dateB - dateA : dateA - dateB
     })
-  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange, sortOrder])
+  }, [tickets, activeTab, searchQuery, priorityFilter, categoryFilter, gradeFilter, tagFilter, dateRange, sortOrder, statusChip])
 
   const handleTicketUpdate = async () => {
     const data = await getTickets()
@@ -235,6 +248,7 @@ export default function ITDashboard() {
     setDateRange({ from: undefined, to: undefined })
     setGroupBy("none")
     setSortOrder("newest")
+    setStatusChip("all")
   }
 
   return (
@@ -264,7 +278,7 @@ export default function ITDashboard() {
               </div>
               <div className="space-y-1">
                 <h2 className="text-xl font-black tracking-tighter uppercase italic">
-                  {activeTab === 'overview' ? 'Management Dashboard' :
+                  {activeTab === 'overview' ? 'Minimal Dashboard' :
                     activeTab === 'overdue' ? 'Overdue Feed' :
                       activeTab === 'all' ? 'All Tickets Feed' :
                         `All Tickets / ${activeTab.replace('-', ' ')}`}
@@ -288,42 +302,6 @@ export default function ITDashboard() {
               Sync Stream
             </Button>
 
-            <div className="flex p-1 bg-muted rounded-2xl border-2 border-border gap-1">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setViewMode("feed")}
-                className={cn(
-                  "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
-                  viewMode === 'feed' ? "bg-background text-foreground" : "text-muted-foreground hover:bg-background/50"
-                )}
-              >
-                <Search className="w-4 h-4" />
-                Tickets Feed
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setViewMode("protocols")}
-                className={cn(
-                  "h-10 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all gap-3",
-                  viewMode === 'protocols' ? "bg-red-600 text-white shadow-red-600/20" : "text-muted-foreground hover:bg-red-600/10 hover:text-red-500"
-                )}
-              >
-                <Layers className="w-4 h-4" />
-                Protocol Canvas
-              </Button>
-            </div>
-
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setShowExportModal(true)}
-              className="h-12 px-6 rounded-xl border-2 border-border bg-muted/50 font-black text-xs uppercase tracking-widest hover:bg-green-600 hover:border-green-600 hover:text-white transition-all gap-3"
-            >
-              <Download className="w-5 h-5" />
-              Export Data
-            </Button>
 
             {showNotificationPrompt && (
               <Button
@@ -336,6 +314,7 @@ export default function ITDashboard() {
               </Button>
             )}
             <div className="h-12 w-[1px] bg-border/50 mx-2" />
+            <LanguageSwitcher />
             <ModeToggle />
           </div>
         </header>
@@ -344,39 +323,23 @@ export default function ITDashboard() {
         <div className="flex-1 p-8 relative z-10">
           <div className="max-w-7xl mx-auto space-y-10">
 
-            {viewMode === 'protocols' && (
-              <ProtocolCanvas onUpdate={handleTicketUpdate} />
-            )}
-
-            {viewMode === 'feed' && (
-              <>
+            <>
                 <div className="animate-in fade-in slide-in-from-top-4 duration-500">
-                  <ITFilterPanel
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    priorityFilter={priorityFilter}
-                    onPriorityFilterChange={setPriorityFilter}
-                    categoryFilter={categoryFilter}
-                    onCategoryFilterChange={setCategoryFilter}
-                    gradeFilter={gradeFilter}
-                    onGradeFilterChange={setGradeFilter}
-                    tagFilter={tagFilter}
-                    onTagFilterChange={setTagFilter}
-                    dateRange={dateRange}
-                    onDateRangeChange={setDateRange}
-                    onReset={resetFilters}
-                    groupBy={groupBy}
-                    onGroupByChange={setGroupBy}
-                    sortOrder={sortOrder}
-                    onSortOrderChange={setSortOrder}
-                  />
+                  <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <TicketFilterChips
+                      value={statusChip}
+                      onChange={setStatusChip}
+                      counts={{
+                        all: tickets.length,
+                        open: tickets.filter((ticket) => ticket.status === "open").length,
+                        "in-progress": tickets.filter((ticket) => ticket.status === "in-progress").length,
+                        resolved: tickets.filter((ticket) => ticket.status === "resolved" || ticket.status === "closed").length,
+                      }}
+                    />
+                    <span className="text-sm text-muted-foreground">{filteredTickets.length} tickets</span>
+                  </div>
                 </div>
 
-                {activeTab === "overview" ? (
-                  <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-                    <DashboardOverview tickets={filteredTickets} />
-                  </div>
-                ) : (
                   <div className="space-y-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
@@ -465,19 +428,11 @@ export default function ITDashboard() {
                       </div>
                     )}
                   </div>
-                )}
               </>
-            )}
           </div>
         </div>
       </main>
 
-
-      <ExportTicketsModal
-        isOpen={showExportModal}
-        onClose={() => setShowExportModal(false)}
-        tickets={filteredTickets}
-      />
     </div >
   )
 }

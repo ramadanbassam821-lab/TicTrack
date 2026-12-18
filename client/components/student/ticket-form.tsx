@@ -30,6 +30,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/lib/i18n"
 
 const ticketSchema = z.object({
   studentName: z.string().min(2, "Name must be at least 2 characters"),
@@ -134,6 +135,7 @@ const INSTRUCTORS = [
 ]
 
 export default function TicketForm({ onTicketCreated, initialData, editingTicketId, submitterType = "student" }: TicketFormProps) {
+  const { t } = useI18n()
   const [currentStep, setCurrentStep] = useState(1)
   const [showSuccess, setShowSuccess] = useState(false)
   const [submittedTicketId, setSubmittedTicketId] = useState<string>()
@@ -146,6 +148,7 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
 
   const [tagSearch, setTagSearch] = useState("")
   const [allTags, setAllTags] = useState<string[]>([])
+  const [commonIssues, setCommonIssues] = useState<Array<{ issue: string; fixSteps: string[]; category: string }>>([])
 
   useEffect(() => {
     // Fetch tags from backend API
@@ -156,6 +159,11 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         if (response.ok) {
           const tags = await response.json()
           setAllTags(tags)
+        }
+        const issuesResponse = await fetch(`${apiBaseUrl}/commonissues`)
+        if (issuesResponse.ok) {
+          const issues = await issuesResponse.json()
+          setCommonIssues(Array.from(issues?.value || issues || []) as Array<{ issue: string; fixSteps: string[]; category: string }>)
         }
       } catch (error) {
         console.error('Failed to fetch tags:', error)
@@ -204,12 +212,35 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
         form.setValue("studentName", nameFromEmail, { shouldValidate: false })
       }
     }
-  }, [initialData, editingTicketId, form])
+  }, [initialData, editingTicketId, form, submitterType])
 
   const { watch, setValue, trigger } = form
   const watchedValues = watch()
   const watchedYear = watchedValues.year
   const selectedTags = watchedValues.tags || []
+  const deflectionQuery = (
+    watchedValues.customIssueTitle?.trim() ||
+    watchedValues.issueDescription?.trim() ||
+    ""
+  ).toLowerCase()
+  const deflectedIssues = useMemo(() => {
+    if (deflectionQuery.length < 3) return []
+    const stopWords = new Set(["the", "and", "for", "with", "not", "cant", "can't", "doesnt", "doesn't", "my", "please", "help"])
+    const queryWords = deflectionQuery
+      .replace(/[^\p{L}\p{N}\s-]/gu, " ")
+      .split(/\s+/)
+      .filter((word) => word.length > 2 && !stopWords.has(word))
+    if (queryWords.length === 0) return []
+    return commonIssues
+      .map((issue) => {
+        const haystack = `${issue.issue} ${(issue.fixSteps || []).join(" ")}`.toLowerCase()
+        const score = queryWords.reduce((total, word) => total + (haystack.includes(word) ? 1 : 0), 0)
+        return { ...issue, score }
+      })
+      .filter((issue) => issue.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+  }, [commonIssues, deflectionQuery])
 
   const filteredTags = useMemo(() => {
     return allTags.filter(tag =>
@@ -981,6 +1012,37 @@ export default function TicketForm({ onTicketCreated, initialData, editingTicket
                       ))}
                     </div>
                   </div>
+
+                  {deflectedIssues.length > 0 && (
+                    <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 dark:border-blue-900 dark:bg-blue-950/20" role="status">
+                      <div className="mb-3">
+                        <h2 className="font-bold text-blue-950 dark:text-blue-100">{t("deflectionTitle")}</h2>
+                        <p className="mt-1 text-sm text-blue-800/75 dark:text-blue-200/70">{t("deflectionHint")}</p>
+                      </div>
+                      <div className="space-y-2">
+                        {deflectedIssues.map((issue) => (
+                          <button
+                            key={issue.issue}
+                            type="button"
+                            onClick={() => {
+                              setValue("issueDescription", issue.fixSteps.join(" "), { shouldValidate: true })
+                              setValue("issueCategory", issue.category === "hardware" ? "hardware" : "software", { shouldValidate: true })
+                              if (!selectedTags.includes(issue.issue)) {
+                                setValue("tags", [...selectedTags, issue.issue], { shouldValidate: true })
+                              }
+                            }}
+                            className="flex w-full items-start justify-between gap-4 rounded-xl border border-blue-100 bg-background px-4 py-3 text-start shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-blue-900 dark:hover:bg-blue-950/40"
+                          >
+                            <span>
+                              <span className="block font-semibold text-foreground">{issue.issue}</span>
+                              <span className="mt-1 block line-clamp-2 text-sm text-muted-foreground">{issue.fixSteps[0]}</span>
+                            </span>
+                            <ChevronRight className="mt-1 h-4 w-4 shrink-0 rtl:rotate-180" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   { }
                   <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">

@@ -17,9 +17,7 @@ export function GreetingBanner() {
         setDisplayName(name.charAt(0).toUpperCase() + name.slice(1))
 
         if (email.includes("student")) setRole("Student")
-        else if (email.includes("reviewer")) setRole("Financial Manager")
-        else if (email.includes("it")) setRole("IT Staff")
-        else if (email.includes("teacher")) setRole("Teacher")
+        else if (email.includes("it")) setRole("Admin")
         else setRole("Authorized Personnel")
 
         const now = new Date()

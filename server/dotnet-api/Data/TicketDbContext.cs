@@ -27,6 +27,7 @@ namespace TicTrack.Api.Data
             modelBuilder.Entity<Ticket>(entity =>
             {
                 entity.Property(t => t.Id).ValueGeneratedNever();
+                entity.Property(t => t.RepairCost).HasPrecision(18, 2);
                 entity.OwnsOne(t => t.ReportFile);
 
                 var tagsProperty = entity.Property(t => t.Tags);

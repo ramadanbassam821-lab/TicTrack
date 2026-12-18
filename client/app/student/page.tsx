@@ -11,7 +11,6 @@ import type { Ticket } from "@/lib/types"
 import TicketForm from "@/components/student/ticket-form"
 
 import StudentSidebar from "@/components/student/student-sidebar"
-import StudentOverview from "@/components/student/student-overview"
 import StudentFilterPanel from "@/components/student/student-filter-panel"
 import { useEffect } from "react"
 import { getTickets } from "@/lib/api/tickets"
@@ -19,12 +18,18 @@ import { ModeToggle } from "@/components/mode-toggle"
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button"
 import { GreetingBanner } from "@/components/ui/greeting-banner"
 import { WelcomeScreen } from "@/components/ui/welcome-screen"
+import { useI18n } from "@/lib/i18n"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useRouter } from "next/navigation"
+import TicketFilterChips, { type TicketChipStatus } from "@/components/ticket-filter-chips"
 
 export default function StudentPortal() {
+  const { t } = useI18n()
+  const router = useRouter()
   const [tickets, setTickets] = useState<Ticket[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [editingTicket, setEditingTicket] = useState<Ticket | null>(null)
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeTab, setActiveTab] = useState("tickets")
   const [loadError, setLoadError] = useState("")
 
   // Filter State
@@ -41,13 +46,22 @@ export default function StudentPortal() {
   })
 
   useEffect(() => {
+    if (localStorage.getItem("currentUser") === "student@it.com") {
+      localStorage.setItem("studentRole", "student")
+    }
+    if (localStorage.getItem("currentUser") === "student@it.com") {
+      // Students are allowed only on the student portal.
+    }
+  }, [])
+
+  useEffect(() => {
     const loadTickets = async () => {
       try {
         const data = await getTickets()
         setTickets(data)
         setLoadError("")
       } catch {
-        setLoadError("We couldn't refresh your tickets. Please check your connection and try again.")
+        setLoadError(t("refreshFailed"))
       } finally {
         setIsLoading(false)
       }
@@ -55,7 +69,7 @@ export default function StudentPortal() {
     loadTickets()
     const interval = setInterval(loadTickets, 5000) // Increased interval for backend efficiency
     return () => clearInterval(interval)
-  }, [])
+  }, [t])
 
   const allTags = useMemo(() => {
     const tags = new Set<string>()
@@ -75,7 +89,11 @@ export default function StudentPortal() {
       }
       if (priorityFilter !== "all" && ticket.priority !== priorityFilter) return false
       if (categoryFilter !== "all" && (ticket.issueCategory || "").toLowerCase() !== categoryFilter.toLowerCase()) return false
-      if (statusFilter !== "all" && ticket.status !== statusFilter) return false
+      if (statusFilter === "resolved") {
+        if (ticket.status !== "resolved" && ticket.status !== "closed") return false
+      } else if (statusFilter !== "all" && ticket.status !== statusFilter) {
+        return false
+      }
       if (tagFilter !== "all" && (!ticket.tags || !ticket.tags.includes(tagFilter))) return false
 
       if (dateRange.from) {
@@ -112,7 +130,7 @@ export default function StudentPortal() {
 
   const handleLogout = () => {
     localStorage.removeItem("currentUser")
-    window.location.href = "/"
+    router.push("/")
   }
 
   const handleCloseEdit = () => {
@@ -156,10 +174,11 @@ export default function StudentPortal() {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
               <div className="flex-1">
-                <h1 className="text-xl font-bold text-foreground">Edit Support Ticket</h1>
-                <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">Update Dispatch #{editingTicket.id}</p>
+                <h1 className="text-xl font-bold text-foreground">{t("editTicket")}</h1>
+                <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">{t("updateDispatch")} #{editingTicket.id}</p>
               </div>
               <ModeToggle />
+              <LanguageSwitcher />
             </div>
           </div>
         </header>
@@ -188,19 +207,19 @@ export default function StudentPortal() {
             <div className="flex items-center justify-between gap-6">
               <div>
                 <p className="mb-1 text-xs font-medium text-muted-foreground">
-                  Student / {activeTab === 'overview' ? 'Overview' : activeTab === 'tickets' ? 'My tickets' : 'Common issues'}
+                  {t("student")} /                   {activeTab === 'tickets' ? t("myTickets") : t("commonIssues")}
                 </p>
                 <h1 className="text-2xl font-bold text-foreground">
-                  {activeTab === 'overview' ? 'Support overview' :
-                    activeTab === 'tickets' ? 'My tickets' : 'Common issues'}
+                  {activeTab === 'tickets' ? t("myTickets") : t("commonIssues")}
                 </h1>
               </div>
               <div className="flex items-center gap-2 sm:gap-4">
+                <LanguageSwitcher />
                 <Link href="/student/new-ticket">
                   <Button className="h-11 gap-2 rounded-xl px-4 sm:px-6">
                     <Plus className="w-4 h-4" />
-                    <span className="hidden sm:inline">Create ticket</span>
-                    <span className="sm:hidden">Create</span>
+                    <span className="hidden sm:inline">{t("createTicket")}</span>
+                    <span className="sm:hidden">{t("create")}</span>
                   </Button>
                 </Link>
                 <ModeToggle />
@@ -218,8 +237,25 @@ export default function StudentPortal() {
                 size="sm"
                 onClick={() => window.location.reload()}
               >
-                Try again
+                {t("tryAgain")}
               </Button>
+            </div>
+          )}
+          {activeTab !== 'common-issues' && (
+            <div className="mb-4 flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+              <TicketFilterChips
+                value={statusFilter as TicketChipStatus}
+                onChange={(value) => setStatusFilter(value)}
+                counts={{
+                  all: tickets.length,
+                  open: tickets.filter((ticket) => ticket.status === "open").length,
+                  "in-progress": tickets.filter((ticket) => ticket.status === "in-progress").length,
+                  resolved: tickets.filter((ticket) => ticket.status === "resolved" || ticket.status === "closed").length,
+                }}
+              />
+              <div className="hidden text-sm text-muted-foreground sm:block">
+                {filteredTickets.length} of {tickets.length} tickets
+              </div>
             </div>
           )}
           {activeTab !== 'common-issues' && (
@@ -246,8 +282,6 @@ export default function StudentPortal() {
               onSortOrderChange={setSortOrder}
             />
           )}
-
-          {activeTab === 'overview' && <StudentOverview tickets={filteredTickets} />}
 
           {activeTab === 'tickets' && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">

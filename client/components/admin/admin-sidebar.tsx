@@ -4,38 +4,35 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
-    PieChart,
     CheckSquare,
-    History,
     LogOut,
-    ShieldCheck,
     LayoutDashboard
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useI18n } from "@/lib/i18n"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 const sidebarItems = [
     {
         icon: LayoutDashboard,
-        label: "Dashboard",
-        href: "/admin/overview",
+        label: "tickets",
+        href: "/it",
         color: "text-zinc-100",
     },
     {
         icon: CheckSquare,
-        label: "Awaiting Approval",
+        label: "awaitingApproval",
         href: "/admin/approval",
         color: "text-red-500",
-    },
-    {
-        icon: History,
-        label: "Approval History",
-        href: "/admin/history",
-        color: "text-zinc-400",
     },
 ]
 
 export function AdminSidebar() {
     const pathname = usePathname()
+    const { t } = useI18n()
+    const router = useRouter()
 
     return (
         <aside className="fixed left-0 top-0 bottom-0 w-80 bg-[#09090b] border-r border-zinc-800 z-50 flex flex-col">
@@ -43,7 +40,7 @@ export function AdminSidebar() {
             <div className="h-24 flex items-center px-8 border-b border-zinc-800">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-red-600/20 overflow-hidden">
-                        <img src="/ElSewedy Logo.png" alt="ElSewedy Logo" className="w-full h-full object-contain p-1" />
+                        <Image src="/ElSewedy Logo.png" alt="ElSewedy Logo" width={40} height={40} className="w-full h-full object-contain p-1" />
                     </div>
                     <div>
                         <h1 className="text-xl font-black text-white tracking-tighter italic leading-none">FINANCE</h1>
@@ -76,7 +73,7 @@ export function AdminSidebar() {
                                     "w-5 h-5 transition-colors",
                                     isActive ? "text-red-500" : "text-zinc-600 group-hover:text-zinc-400"
                                 )} />
-                                <span className="font-bold tracking-wide uppercase text-xs">{item.label}</span>
+                                <span className="font-bold tracking-wide uppercase text-xs">{t(item.label as "tickets" | "awaitingApproval")}</span>
                             </div>
                         </Link>
                     )
@@ -84,17 +81,18 @@ export function AdminSidebar() {
             </nav>
 
             { }
-            <div className="p-4 border-t border-zinc-800">
+            <div className="p-4 border-t border-zinc-800 space-y-3">
+                <LanguageSwitcher className="w-full justify-center bg-zinc-900" />
                 <Button
                     variant="ghost"
                     className="w-full justify-start gap-3 h-12 text-zinc-500 hover:text-red-500 hover:bg-red-950/20 px-4 rounded-xl"
                     onClick={() => {
                         localStorage.removeItem("currentUser")
-                        window.location.href = "/"
+                        router.push("/")
                     }}
                 >
                     <LogOut className="w-5 h-5" />
-                    <span className="font-bold uppercase text-xs tracking-wider">Logout System</span>
+                    <span className="font-bold uppercase text-xs tracking-wider">{t("logoutSystem")}</span>
                 </Button>
             </div>
         </aside>

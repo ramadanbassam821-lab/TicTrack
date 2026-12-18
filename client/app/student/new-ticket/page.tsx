@@ -5,8 +5,13 @@ import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import TicketForm from "@/components/student/ticket-form"
 import { ModeToggle } from "@/components/mode-toggle"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useI18n } from "@/lib/i18n"
+import { useRouter } from "next/navigation"
 
 export default function NewTicketPage() {
+  const { t } = useI18n()
+  const router = useRouter()
   return (
     <div className="min-h-screen bg-muted/30 relative">
       { }
@@ -24,17 +29,18 @@ export default function NewTicketPage() {
               </Button>
             </Link>
             <div className="flex-1">
-              <h1 className="text-xl font-bold text-foreground">Create Support Ticket</h1>
-              <p className="text-xs text-muted-foreground font-medium">Get help with your school device</p>
+              <h1 className="text-xl font-bold text-foreground">{t("createSupportTicket")}</h1>
+              <p className="text-xs text-muted-foreground font-medium">{t("getHelp")}</p>
             </div>
             <ModeToggle />
+            <LanguageSwitcher />
           </div>
         </div>
       </header>
 
       { }
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 max-w-none">
-        <TicketForm onTicketCreated={() => (window.location.href = "/student")} />
+        <TicketForm onTicketCreated={() => router.push("/student")} />
       </main>
     </div>
   )
